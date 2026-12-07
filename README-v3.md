@@ -12,7 +12,7 @@
 ## AI 助教面板
 
 - 右上角“AI 助教”打开。支持任何 OpenAI 兼容接口（`POST {Base URL}/chat/completions`）。
-- 在“设置”里填 Base URL、API Key、模型名。**这些只保存在当前浏览器的 localStorage 里**，不要分享 Key，也不要在公共电脑上保存。
+- 设置里已预填 DeepSeek 的 Base URL（`https://api.deepseek.com`，不必加 `/v1`）和模型名 `deepseek-flash`。只需在当前浏览器里填一次 API Key；已经保存过自己设置的不会被覆盖。**Key 只保存在这个浏览器的 localStorage 里**，不要分享，也不要在公共电脑上保存，更不要写进网站源码。
 - 每次提问会发送：系统提示（说明本站）＋当前卡片全部内容＋该卡所在讲义小节的原文（`data/notes-text.js`，由 poppler 从 PDF 提取，公式可能错位）＋同一张卡最近两次问答。
 - 提问记录自动保存在浏览器里，“提问目录”按章节和卡片归类，可回看、删除、导出 Markdown / JSON。
 

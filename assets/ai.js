@@ -22,12 +22,15 @@
   };
 
   // ---------------------------------------------------------------- settings / history
-  const defaults = { baseUrl: "", apiKey: "", model: "", stream: true };
-  let settings = Object.assign({}, defaults, ls.get(SKEY, {}));
+  const defaults = { baseUrl: "https://api.deepseek.com", apiKey: "", model: "deepseek-flash", stream: true };
+  const stored = ls.get(SKEY, null);
+  let settings = Object.assign({}, defaults, (stored && typeof stored === "object") ? stored : {});
   let history = ls.get(HKEY, []);
   if (!Array.isArray(history)) history = [];
   const saveHistory = () => ls.set(HKEY, history);
   const configured = () => !!(settings.baseUrl && settings.apiKey && settings.model);
+  const onlyKeyMissing = () => !!(settings.baseUrl && settings.model && !settings.apiKey);
+  const configHint = () => onlyKeyMissing() ? "只需在设置里填一次 DeepSeek API Key" : "还没有设置服务，先到「设置」填写。";
 
   function endpoint(base) {
     let u = String(base || "").trim().replace(/\/+$/, "");
@@ -74,7 +77,8 @@
     const head = [
       "你是一个学习网站里的数学助教。网站是 SAS（Sequences and Series，数列与级数）课程的离线预习站，内容依据 Yi Zhang 的讲义 J1SASZhang202425（四章：基础、数列、级数、幂级数），讲次参考 Haoren Xiong 的课件。",
       "网站把讲义里的每个定义、定理、推论、引理做成一张卡片，编号与讲义一致（如 Def 13、Thm 14）。每张卡的结构是：讲义原文、中文学习层、精讲、例题原文、例题分析（自编）、五问。",
-      "回答要求：用中文；数学公式用 LaTeX，行内写 $...$，独立公式写 $$...$$；可以用简单的 Markdown（标题、列表、加粗）。",
+      "回答要求：用中文；数学公式用标准 LaTeX，行内写 $...$，独立公式写 $$...$$；可以用简单的 Markdown（标题、列表、加粗）。",
+      "数学符号：所有数学符号和表达式都要严格放进 $...$ 或 $$...$$，不能出现未闭合的定界符。不要在公式外直接写裸的 LaTeX 命令，也不要把 Unicode 符号和 LaTeX 混用（例如不要一边写 ε、一边写 \\varepsilon）。记号必须与当前卡片和讲义一致（如 \\mathbb{N} 从 1 开始、用 \\varepsilon、a_n、\\lim_{n\\to\\infty}）；下标、上标、绝对值、不等号方向、量词顺序（如先写 $\\forall\\varepsilon>0$，再写 $\\exists N$）都要写对。输出前先自查一遍符号。",
       "以讲义为准：引用定义、定理时用讲义编号；讲义里没有的内容要说明是你自己的补充；不确定就直说，不要编造讲义编号、页码或原文。",
       "学生在预习，解释时先说直觉，再给严谨表述；若学生问证明，给出关键步骤，不必长篇。"
     ].join("\n");
@@ -115,9 +119,47 @@
     flushPara(); flushList();
     return out.join("").replace(/\u0000(\d+)\u0000/g, (m, i) => store[+i]);
   }
+  function splitIncompleteMath(src) {
+    const s = String(src || "");
+    let i = 0;
+    const n = s.length;
+    while (i < n) {
+      if (s.startsWith("$$", i)) {
+        const j = s.indexOf("$$", i + 2);
+        if (j < 0) return { body: s.slice(0, i), tail: s.slice(i) };
+        i = j + 2; continue;
+      }
+      if (s.startsWith("\\[", i)) {
+        const j = s.indexOf("\\]", i + 2);
+        if (j < 0) return { body: s.slice(0, i), tail: s.slice(i) };
+        i = j + 2; continue;
+      }
+      if (s.startsWith("\\(", i)) {
+        const j = s.indexOf("\\)", i + 2);
+        if (j < 0) return { body: s.slice(0, i), tail: s.slice(i) };
+        i = j + 2; continue;
+      }
+      if (s[i] === "$") {
+        const j = s.indexOf("$", i + 1);
+        if (j < 0) return { body: s.slice(0, i), tail: s.slice(i) };
+        i = j + 1; continue;
+      }
+      i += 1;
+    }
+    return { body: s, tail: "" };
+  }
   function renderAnswer(el, text, final) {
-    el.innerHTML = md(text);
-    if (final && window.SAS_MATH) window.SAS_MATH.renderAI(el);
+    const { body, tail } = splitIncompleteMath(text);
+    el.innerHTML = md(body) + (tail ? `<code class="math-pending">${esc(tail)}</code>` : "");
+    if (window.SAS_MATH && (final || body)) window.SAS_MATH.renderAI(el);
+  }
+  function scrollPanelTo(el, align) {
+    const scroller = views.ask;
+    if (!el || !scroller) return;
+    const s = scroller.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const pad = 8;
+    scroller.scrollTop += align === "start" ? (r.top - s.top - pad) : (r.bottom - s.bottom + pad);
   }
 
   // ---------------------------------------------------------------- errors
@@ -213,7 +255,7 @@
     panel.id = "ai-panel";
     panel.setAttribute("aria-label", "AI 助教");
     panel.innerHTML = `
-      <div class="ai-top"><h2>AI 助教</h2><button class="btn btn-quiet btn-small" type="button" data-ai-close aria-label="收起 AI 面板">收起</button></div>
+      <div class="ai-top"><h2>AI 助教</h2><button class="btn btn-small" type="button" data-ai-close aria-label="关闭 AI 面板">关闭</button></div>
       <div class="ai-tabs" role="tablist">
         <button type="button" role="tab" id="ai-tab-ask" aria-controls="ai-view-ask" aria-selected="true">提问</button>
         <button type="button" role="tab" id="ai-tab-dir" aria-controls="ai-view-dir" aria-selected="false">提问目录</button>
@@ -227,9 +269,9 @@
       <div class="ai-view" id="ai-view-set" role="tabpanel" aria-labelledby="ai-tab-set" hidden>
         <form id="ai-form" novalidate>
           <p class="key-note">API Key 只保存在这个浏览器的 localStorage 里，不会上传到别处；不要把它分享给别人，也不要在公共电脑上保存。</p>
-          <div class="form-row"><label for="ai-base">Base URL</label><input id="ai-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1"><small>OpenAI 兼容接口的地址，一般以 /v1 结尾；会自动补上 /chat/completions。</small></div>
-          <div class="form-row"><label for="ai-key">API Key</label><input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..."></div>
-          <div class="form-row"><label for="ai-model">模型名</label><input id="ai-model" type="text" autocomplete="off" spellcheck="false" placeholder="例如 gpt-4o-mini"></div>
+          <div class="form-row"><label for="ai-base">Base URL</label><input id="ai-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.deepseek.com"><small>已预填 DeepSeek：https://api.deepseek.com（不必加 /v1）。也可以改成其他 OpenAI 兼容地址；会自动补上 /chat/completions。</small></div>
+          <div class="form-row"><label for="ai-key">API Key</label><input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="在此填写 DeepSeek API Key"></div>
+          <div class="form-row"><label for="ai-model">模型名</label><input id="ai-model" type="text" autocomplete="off" spellcheck="false" placeholder="deepseek-flash"></div>
           <label class="check"><input id="ai-stream" type="checkbox"> 流式输出（边生成边显示；若服务不支持会自动按普通方式显示）</label>
           <label class="check"><input id="ai-show" type="checkbox"> 显示 Key</label>
           <div class="dir-tools"><button class="btn btn-primary" type="submit">保存</button><button class="btn" type="button" id="ai-test">测试连接</button><button class="btn btn-quiet" type="button" id="ai-clear-set">清除设置</button></div>
@@ -258,6 +300,9 @@
     toggleBtns.forEach((b) => b.addEventListener("click", () => (isOpen() ? close() : open())));
     panel.querySelector("[data-ai-close]").addEventListener("click", () => close());
     tabs.forEach((t) => t.addEventListener("click", () => showTab(t.id.replace("ai-tab-", ""))));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen() && !e.defaultPrevented) close();
+    });
     sendBtn.addEventListener("click", send);
     stopBtn.addEventListener("click", () => controller && controller.abort());
     input.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
@@ -266,18 +311,20 @@
   }
 
   const isOpen = () => document.body.classList.contains("ai-open");
-  function open(tab) {
+  function open(tab, opts) {
     document.body.classList.add("ai-open");
     toggleBtns.forEach((b) => b.setAttribute("aria-expanded", "true"));
     try { sessionStorage.setItem(OPEN_KEY, "1"); } catch { /* ignore */ }
-    showTab(tab || (configured() ? "ask" : "set"));
+    showTab(tab || (configured() ? "ask" : "set"), opts);
   }
   function close() {
     document.body.classList.remove("ai-open");
     toggleBtns.forEach((b) => b.setAttribute("aria-expanded", "false"));
     try { sessionStorage.removeItem(OPEN_KEY); } catch { /* ignore */ }
   }
-  function showTab(name) {
+  function showTab(name, opts) {
+    const keepPin = !!(opts && opts.keepPin);
+    if (name === "ask" && !keepPin) { pinned = null; viewingCard = null; }
     tabs.forEach((t) => t.setAttribute("aria-selected", String(t.id === "ai-tab-" + name)));
     Object.entries(views).forEach(([k, v]) => { v.hidden = k !== name; });
     panel.querySelector("#ai-ask").hidden = name !== "ask";
@@ -301,7 +348,7 @@
     if (window.SAS_MATH) window.SAS_MATH.render(ctxBox);
     const key = c ? c.id : "_course";
     if (!busy && shownCard !== key) renderThread(key);
-    if (!configured()) panel.querySelector("#ai-status").textContent = "还没有设置服务，先到「设置」填写。";
+    if (!configured()) panel.querySelector("#ai-status").textContent = configHint();
     else if (!busy) panel.querySelector("#ai-status").textContent = `模型：${settings.model}`;
   }
   function msgHTML(item) {
@@ -314,7 +361,7 @@
     thread.innerHTML = items.length ? items.map(msgHTML).join("") : `<p class="help">这张卡还没有提问记录。可以问：这个条件为什么需要？能举个反例吗？证明的关键一步是什么？</p>`;
     items.forEach((it) => { const el = thread.querySelector(`[data-item="${CSS.escape(it.id)}"] .msg-a`); if (el) renderAnswer(el, it.a, true); });
     const target = focusId ? thread.querySelector(`[data-item="${CSS.escape(focusId)}"]`) : thread.lastElementChild;
-    if (target) target.scrollIntoView({ block: focusId ? "start" : "end" });
+    if (target) scrollPanelTo(target, focusId ? "start" : "end");
   }
 
   async function send() {
@@ -322,7 +369,7 @@
     const q = input.value.trim();
     const status = panel.querySelector("#ai-status");
     if (!q) { input.focus(); return; }
-    if (!configured()) { status.textContent = "请先在「设置」里填写 Base URL、API Key 和模型名。"; showTab("set"); return; }
+    if (!configured()) { status.textContent = onlyKeyMissing() ? "只需在设置里填一次 DeepSeek API Key" : "请先在「设置」里填写 Base URL、API Key 和模型名。"; showTab("set"); return; }
     const id = contextCard();
     const c = BY_ID[id] || null;
     const cardKey = c ? c.id : "_course";
@@ -332,7 +379,7 @@
     const box = thread.lastElementChild;
     const ans = box.querySelector(".msg-a");
     ans.innerHTML = `<p class="help">正在请求……</p>`;
-    box.scrollIntoView({ block: "end" });
+    scrollPanelTo(box, "end");
     const prior = history.filter((h) => (h.cardId || "_course") === cardKey && !h.partial).slice(-2);
     const messages = [{ role: "system", content: systemPrompt(c) }];
     prior.forEach((h) => { messages.push({ role: "user", content: h.q }); messages.push({ role: "assistant", content: h.a }); });
@@ -430,7 +477,7 @@
     const h = history.find((x) => x.id === id);
     if (!h) return;
     viewingCard = h.cardId && BY_ID[h.cardId] ? h.cardId : null;
-    showTab("ask");
+    showTab("ask", { keepPin: true });
     renderThread(h.cardId || "_course", id);
     if (h.cardId && h.chapter === chId) {
       const el = document.getElementById(h.cardId);
@@ -505,7 +552,7 @@
   function askAbout(cardId) {
     pinned = BY_ID[cardId] ? cardId : null;
     viewingCard = null;
-    open(configured() ? "ask" : "set");
+    open(configured() ? "ask" : "set", { keepPin: true });
     if (configured()) input.focus({ preventScroll: true });
   }
   function init() {
@@ -520,5 +567,5 @@
     }, { passive: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  window.SAS_AI = { open, close, askAbout, _systemPrompt: (id) => systemPrompt(BY_ID[id] || null), _md: md, _endpoint: endpoint, _checkUrl: checkUrl };
+  window.SAS_AI = { open, close, askAbout, _systemPrompt: (id) => systemPrompt(BY_ID[id] || null), _md: md, _endpoint: endpoint, _checkUrl: checkUrl, _splitIncompleteMath: splitIncompleteMath, _defaults: { baseUrl: defaults.baseUrl, model: defaults.model } };
 })();
