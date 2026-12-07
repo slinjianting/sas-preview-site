@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-language-mode="bilingual">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <title>SAS 序列与级数 · 预习</title>
+  <link rel="stylesheet" href="./assets/katex/katex.min.css?v=20261203-1">
+  <link rel="stylesheet" href="./assets/sas-v3.css?v=20261203-1">
+  <script src="./assets/courses.js?v=20261203-1"></script>
+  <script src="./assets/sas.js?v=20261203-1"></script>
+  <script src="./assets/katex/katex.min.js?v=20261203-1"></script>
+  <script src="./assets/katex/auto-render.min.js?v=20261203-1"></script>
+  <script src="./assets/math.js?v=20261203-1"></script>
+  <script src="./data/cards.js?v=20261203-1"></script>
+  <script src="./data/notes-text.js?v=20261203-1"></script>
+  <script src="./assets/nav.js?v=20261203-1"></script>
+  <script src="./assets/hub.js?v=20261203-1"></script>
+  <script src="./assets/ai.js?v=20261203-1"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <button class="btn btn-small" id="drawer-toggle" type="button" aria-controls="rail" aria-expanded="false">目录</button>
+    <a class="brand" href="./index.html">SAS 预习</a>
+    <span class="crumb">课程总图</span>
+    <div class="top-actions">
+      <div data-theme-control></div>
+      <button class="btn btn-small" type="button" data-ai-toggle aria-controls="ai-panel" aria-expanded="false">AI 助教</button>
+    </div>
+  </header>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="课程导航"></aside>
+    <main id="content">
+
+      <div class="measure">
+        <div class="page-head">
+          <div class="kicker">Sequences and Series　预习站 v3</div>
+          <h1>数列与级数</h1>
+          <div class="en-title en-only" lang="en">Sequences and Series, after Yi Zhang's lecture notes (J1SASZhang202425)</div>
+          <p class="lede">讲义四章里每一个定义、定理、推论、引理都有自己的一张卡，编号和讲义一致，共 84 张（含 7 张未编号正文卡）。</p>
+          <div class="resume"><a class="btn btn-primary" id="resume-link" href="./ch1.html">从头开始预习</a><span class="hint" id="resume-hint"></span></div>
+        </div>
+        <ul class="ch-list"><li><a href="./ch1.html"><span class="ch-num">1</span><span>基础：集合、序、域与实数</span><span class="ch-prog" data-prog="ch1"></span>
+          <span class="ch-en en-only" lang="en">Foundations: sets, order, fields and the real numbers</span><span class="ch-meta">讲义 §1.1–§1.4，p.5–14；4 站，25 张卡，3 道练习</span></a></li><li><a href="./ch2.html"><span class="ch-num">2</span><span>数列</span><span class="ch-prog" data-prog="ch2"></span>
+          <span class="ch-en en-only" lang="en">Sequences</span><span class="ch-meta">讲义 §2.1–§2.12，p.15–27；7 站，28 张卡，4 道练习</span></a></li><li><a href="./ch3.html"><span class="ch-num">3</span><span>级数</span><span class="ch-prog" data-prog="ch3"></span>
+          <span class="ch-en en-only" lang="en">Series</span><span class="ch-meta">讲义 §3.1–§3.6，p.29–40；4 站，19 张卡，6 道练习</span></a></li><li><a href="./ch4.html"><span class="ch-num">4</span><span>幂级数</span><span class="ch-prog" data-prog="ch4"></span>
+          <span class="ch-en en-only" lang="en">Power series</span><span class="ch-meta">讲义 §4.1–§4.7，p.41–48；3 站，12 张卡，3 道练习</span></a></li></ul>
+        <section class="hub-block"><h2>怎么用一张卡</h2>
+          <ol class="steps">
+            <li>先读<strong>精讲</strong>：讲义原文（衬线字体）、中文学习层、精讲。顶栏可切换“中英对照 / 只看中文 / 只看英文原文”。</li>
+            <li>再看<strong>例题原文</strong>：完整抄自讲义，不用另开 PDF。</li>
+            <li>自己想一遍后展开<strong>例题分析</strong>（自编）。</li>
+            <li>最后用<strong>五问</strong>自测：先答，再展开参考答案。</li>
+            <li>有疑问就点“就这张卡问 AI”，右侧面板会带上这张卡和对应讲义小节一起提问；问过的问题按章节、卡片自动归档。</li>
+          </ol>
+          <p class="help">标有 <span class="pending">待确认</span> 的地方是 PDF 文本可能有误、或我按上下文补全的内容，请对照原 PDF。</p>
+        </section>
+        <section class="hub-block"><h2>按讲次看（Xiong 课件）</h2><h3 class="lec-h">第 1 讲 · 实数　<span class="help">课件 p.2–12</span></h3><p class="help">讲次范围按课件实际内容标注：课件 L1 包含域、序、上确界与完备性（讲义 §1.2–§1.4），不只是 §1.3–§1.4。</p><table class="lec"><thead><tr><th>课件页</th><th>内容</th><th>讲义对应</th></tr></thead><tbody><tr><td>p.3</td><td>域的定义（加法、乘法公理）</td><td>§1.3 · <a href="./ch1.html#def-10">Def 10</a></td></tr><tr><td>p.4</td><td>线性有序域</td><td>§1.3 · <a href="./ch1.html#def-11">Def 11</a>（序的定义见 §1.2 <a href="./ch1.html#def-3">Def 3</a>、<a href="./ch1.html#def-4">Def 4</a>）</td></tr><tr><td>p.5</td><td>上界与上确界</td><td>§1.2 · <a href="./ch1.html#def-5">Def 5</a>、<a href="./ch1.html#def-6">Def 6</a><br><span class="pending">待确认</span>课件还约定“X 无上界时 sup X := ∞，sup ∅ := −∞”；讲义 Def 5–6 要求 E 非空且有上界，这条约定在讲义中的对应处待确认。</td></tr><tr><td>p.6</td><td>\(\sqrt{2}\) 不是有理数</td><td>§1.2 · <a href="./ch1.html#lemma-1">Lemma 1</a></td></tr><tr><td>p.7</td><td>完备性公理（最小上界性）；实数域</td><td>§1.2 · <a href="./ch1.html#def-7">Def 7</a>；§1.4 · <a href="./ch1.html#def-12">Def 12</a></td></tr><tr><td>p.8–9</td><td>有理数集 \(\mathbb{Q}\) 没有最小上界性</td><td>§1.2 · Example 8（按内容对应）</td></tr><tr><td>p.10</td><td>阿基米德性质</td><td>§1.4 · <a href="./ch1.html#thm-6">Thm 6</a></td></tr><tr><td>p.11</td><td>\(\mathbb{Q}\) 在 \(\mathbb{R}\) 中稠密</td><td>§1.4 · <a href="./ch1.html#thm-7">Thm 7</a></td></tr><tr><td>p.12</td><td>绝对值与三角不等式</td><td><br><span class="pending">待确认</span>讲义里没有找到与之对应的带编号条目，对应小节待确认。</td></tr></tbody></table><h3 class="lec-h">第 2 讲 · 数列、趋于无穷与收敛　<span class="help">课件 p.13–20</span></h3><p class="help">课件 L2 大致对应讲义 §2.1–§2.3。</p><table class="lec"><thead><tr><th>课件页</th><th>内容</th><th>讲义对应</th></tr></thead><tbody><tr><td>p.13</td><td>实数数列的定义</td><td><a href="./ch2.html#note-seq">§2.1 开头（未编号定义）</a></td></tr><tr><td>p.14</td><td>趋于无穷</td><td>§2.2 · <a href="./ch2.html#def-14">Def 14</a></td></tr><tr><td>p.15</td><td>趋于无穷的比较定理</td><td><br><span class="pending">待确认</span>讲义里没有找到对应的带编号条目，待确认。</td></tr><tr><td>p.16</td><td>收敛数列的定义</td><td>§2.1 · <a href="./ch2.html#def-13">Def 13</a></td></tr><tr><td>p.17</td><td>\(a_n&gt;0\) 且 \(a_n\to\infty\) 时 \(1/a_n\to 0\)</td><td><br><span class="pending">待确认</span>讲义里没有找到对应的带编号条目，待确认。</td></tr><tr><td>p.18</td><td>极限唯一性；有界数列的定义</td><td>§2.3.1 · <a href="./ch2.html#thm-10">Thm 10</a>；§2.3.2 · <a href="./ch2.html#def-15">Def 15</a></td></tr><tr><td>p.19</td><td>收敛数列有界；极限的四则运算</td><td>§2.3.2 · <a href="./ch2.html#thm-11">Thm 11</a>；§2.3.3 · <a href="./ch2.html#thm-12">Thm 12</a></td></tr><tr><td>p.20</td><td>部分运算律的证明</td><td>§2.3.3 · <a href="./ch2.html#thm-12">Thm 12</a> 的证明</td></tr></tbody></table><p class="help"><span class="pending">待确认</span>第 3 讲及以后：待确认：本学期尚未提供课件，暂不标注讲次，也不推测内容。</p></section>
+      </div>
+      <footer class="footer measure">讲义：Yi Zhang, Sequences and Series（J1SASZhang202425）。衬线字体的段落是讲义原文；中文、精讲、例题分析和五问是学习层（自编），以 PDF 为准。学习进度、AI 设置和提问记录只保存在当前浏览器。</footer>
+    </main>
+  </div>
+</body>
+</html>

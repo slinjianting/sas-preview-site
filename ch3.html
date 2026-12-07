@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN" data-language-mode="bilingual">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <title>第 3 章 级数 · SAS 预习</title>
+  <link rel="stylesheet" href="./assets/katex/katex.min.css?v=20261203-1">
+  <link rel="stylesheet" href="./assets/sas-v3.css?v=20261203-1">
+  <script>window.SAS_CHAPTER_ID = "ch3";</script>
+  <script src="./assets/courses.js?v=20261203-1"></script>
+  <script src="./assets/sas.js?v=20261203-1"></script>
+  <script src="./assets/katex/katex.min.js?v=20261203-1"></script>
+  <script src="./assets/katex/auto-render.min.js?v=20261203-1"></script>
+  <script src="./assets/math.js?v=20261203-1"></script>
+  <script src="./data/cards.js?v=20261203-1"></script>
+  <script src="./data/notes-text.js?v=20261203-1"></script>
+  <script src="./assets/nav.js?v=20261203-1"></script>
+  <script src="./assets/chapter.js?v=20261203-1"></script>
+  <script src="./assets/ai.js?v=20261203-1"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <button class="btn btn-small" id="drawer-toggle" type="button" aria-controls="rail" aria-expanded="false">目录</button>
+    <a class="brand" href="./index.html">SAS 预习</a>
+    <span class="crumb">第 3 章 · 级数</span>
+    <div class="top-actions">
+      <div data-theme-control></div>
+      <button class="btn btn-small" type="button" data-ai-toggle aria-controls="ai-panel" aria-expanded="false">AI 助教</button>
+    </div>
+  </header>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="课程导航"></aside>
+    <main id="content">
+
+      <div class="measure">
+      <section class="chapter" id="overview" data-section="overview">
+        <div class="page-head">
+          <div class="kicker">第 3 章　讲义 §3.1–§3.6，p.29–40</div>
+          <h1>级数</h1>
+          <div class="en-title en-only" lang="en">Series</div>
+          <p class="lede">本章把级数看成部分和数列，讨论比较判别、绝对收敛与重排、乘积，以及比值、根值、交错与凝聚判别法。</p>
+          <p class="help">本章共 19 张卡：4 定义，14 定理，另有 1 张未编号正文卡。编号与讲义一致。每张卡的顺序是：精讲 → 例题原文 → 例题分析 → 五问。</p>
+        </div>
+        <div class="ov-st"><a href="#series-conv">12　级数、比较检验与标准例子</a><ul class="card-index"><li><a href="#def-20">Def 20</a></li><li><a href="#note-series-props">§3.1.1 正文</a></li><li><a href="#thm-23">Thm 23</a></li><li><a href="#thm-24">Thm 24</a></li><li><a href="#thm-25">Thm 25</a></li></ul></div>
+        <div class="ov-st"><a href="#assoc-abs">13　分组、绝对收敛与条件收敛</a><ul class="card-index"><li><a href="#thm-26">Thm 26</a></li><li><a href="#thm-27">Thm 27</a></li><li><a href="#def-21">Def 21</a></li><li><a href="#def-22">Def 22</a></li></ul></div>
+        <div class="ov-st"><a href="#rearrange-product">14　级数的重排与乘积</a><ul class="card-index"><li><a href="#thm-28">Thm 28</a></li><li><a href="#thm-29">Thm 29</a></li><li><a href="#thm-30">Thm 30</a></li><li><a href="#def-23">Def 23</a></li></ul></div>
+        <div class="ov-st"><a href="#series-tests">15　比式、根式、交错与凝聚检验</a><ul class="card-index"><li><a href="#thm-31">Thm 31</a></li><li><a href="#thm-32">Thm 32</a></li><li><a href="#thm-33">Thm 33</a></li><li><a href="#thm-34">Thm 34</a></li><li><a href="#thm-35">Thm 35</a></li><li><a href="#thm-36">Thm 36</a></li></ul></div>
+      </section>
+      <section class="chapter" id="series-conv" data-section="series-conv">
+        <header class="station-head">
+          <div class="meta"><span>站 12</span><span>§3.1</span><span>p.29–31</span></div>
+          <h2>级数、比较检验与标准例子</h2>
+          <div class="en-title en-only" lang="en">Series, comparison and standard examples</div>
+          <p class="station-q">无穷求和怎样回到已经学过的数列极限？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-20" data-card="def-20">
+<header class="card-head"><span class="card-label">Def 20</span><h3 class="card-title">级数的收敛与发散</h3><div class="card-title-en en-only" lang="en">Convergent and divergent series</div><div class="card-src">讲义 §3.1，p.29</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(\{a_k\}\) be a sequence of real numbers; put \(s_n=\sum_{k=1}^{n}a_k\) (partial sums). We say the series \(\sum_{k=1}^{\infty}a_k\) converges if \(\{s_n\}\) converges. If a series does not converge, then it is called divergent. The series is said to diverge to \(\infty\) or \(-\infty\) if \(\{s_n\}\) diverges to \(\infty\) or \(-\infty\), respectively. We write \(\sum_{k=1}^{\infty}a_k=c\) if \(\lim s_n=c\) with \(c\in[-\infty,\infty]\), and call \(c\) the value of the series.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>令部分和 \(s_n=\sum_{k=1}^n a_k\)。若 \(\{s_n\}\) 收敛，称级数 \(\sum a_k\) 收敛，否则发散；\(s_n\to\pm\infty\) 时称级数发散到 \(\pm\infty\)。若 \(\lim s_n=c\in[-\infty,\infty]\)，记 \(\sum a_k=c\)，称 \(c\) 为级数的值。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>级数的一切问题都转化为部分和数列 \(\{s_n\}\) 的问题，所以第 2 章的工具（单调收敛、Cauchy 准则、夹逼）全部可用。注意“值”可以是 \(\pm\infty\)，但只有值为实数时才叫收敛。<br>（讲义原文写作 \(\lim_{k\to\infty}s_n\)，应为 \(\lim_{n\to\infty}s_n\)，属笔误。）</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-34"><div class="ex-head">Example 34 <span class="muted">（p.31）</span></div><div class="orig" lang="en">Show the following series converges, and find its value: \(\sum_{k=1}^{\infty}\frac{a}{k(k+n_0)}\) with \(n_0\in\mathbb N\) and \(a\in\mathbb R\).</div></div>
+<div class="ex-item" id="ex-35"><div class="ex-head">Example 35 <span class="muted">（p.31）</span></div><div class="orig" lang="en">(Geometric series) The series \(\sum_{k=1}^{\infty}r^{k-1}\) is called the geometric series. From the formula \(\sum_{k=1}^{n}r^{k-1}=\frac{1-r^n}{1-r}\) (\(r\neq1\)), we see that the geometric series converges if \(|r|\lt1\) with \(\sum_{k=1}^{\infty}r^{k-1}=\lim_{n\to\infty}\frac{1-r^n}{1-r}=\frac1{1-r}\). The geometric series diverges if \(|r|\ge1\).</div></div>
+<div class="ex-item" id="ex-37"><div class="ex-head">Example 37 <span class="muted">（p.32）</span></div><div class="orig" lang="en">(Alternating harmonic series) The series \(\sum_{k=1}^{\infty}(-1)^{k-1}\frac1k=1-\frac12+\frac13-\frac14+\cdots\) is called the alternating harmonic series. Show that the alternating harmonic series converges.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 34</div><div class="analysis">裂项：\(\frac{1}{k(k+n_0)}=\frac1{n_0}(\frac1k-\frac1{k+n_0})\)。部分和中大部分项抵消，剩 \(\frac a{n_0}(1+\frac12+\cdots+\frac1{n_0})\) 减去趋于 \(0\) 的尾项，所以值为 \(\frac a{n_0}\sum_{j=1}^{n_0}\frac1j\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 35</div><div class="analysis">部分和有闭式，直接取极限；\(|r|\lt1\) 时 \(r^n\to0\)（例 26(ii)）。\(|r|\ge1\) 时通项不趋于 0，通项检验即得发散。几何级数是比较判别法最常用的“尺子”。</div></div>
+<div class="ex-item"><div class="ex-head">Example 37</div><div class="analysis">证明 \(s_{2n}\) 不减、\(s_{2n-1}\) 不增，且 \(\frac12=s_2\le s_{2n}\le s_{2n-1}\le s_1=1\)；由单调收敛定理两者都收敛，再由 \(s_{2n}-s_{2n-1}=-\frac1{2n}\to0\) 得整体收敛。这正是 Leibniz 判别法的证明模板。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">级数收敛是对哪个数列说的？</span></summary><p class="a">部分和数列 \(\{s_n\}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\sum a_k=\infty\) 算收敛吗？</span></summary><p class="a">不算，它是发散到 \(\infty\)，但仍可写出“值”。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样从部分和恢复通项？</span></summary><p class="a">\(a_n=s_n-s_{n-1}\)（\(n\ge2\)）。</p></details></li>
+<li><details><summary><span class="q a-hint">几何级数 \(\sum r^{k-1}\) 何时收敛？</span></summary><p class="a">\(|r|\lt1\)，值为 \(\frac1{1-r}\)（例 35）。</p></details></li>
+<li><details><summary><span class="q a-hint">求级数的值常用什么技巧？</span></summary><p class="a">裂项相消，如例 34 中 \(\frac{1}{k(k+n_0)}=\frac1{n_0}(\frac1k-\frac1{k+n_0})\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-20">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Note" id="note-series-props" data-card="note-series-props">
+<header class="card-head"><span class="card-label">§3.1.1 正文</span><h3 class="card-title">级数的基本性质与通项检验</h3><div class="card-title-en en-only" lang="en">Elementary properties; the null test</div><div class="card-src">讲义 §3.1，p.29（未编号内容）</div></header>
+<section class="blk"><div class="blk-h"><h4>正文精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>The following assertions follow immediately from their counterparts for convergent sequences:
+If \(\sum_{k=1}^{\infty}a_k\) converges, then its value is unique.
+If \(\sum a_k\) and \(\sum b_k\) converge, then so does \(\sum(a_k+b_k)\), and \(\sum(a_k+b_k)=\sum a_k+\sum b_k\).
+If \(\sum a_k\) converges, then so does \(\sum ca_k\), and \(\sum ca_k=c\sum a_k\).
+If \(a_k\ge0\), then \(\sum a_k\) either converges or diverges to \(\infty\).
+If \(\sum_{k=1}^{\infty}a_k\) converges, then \(a_k\to0\) as \(k\to\infty\).
+The last item implies that if \(\{a_k\}\) does not converge to \(0\), then the series does not converge. Sometimes, this is referred to as the null test. Note also that it can happen that \(\{a_k\}\) converges to \(0\) but the series does not converge.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>由数列结论直接得到：收敛级数的值唯一；收敛级数可逐项相加、可乘常数；非负项级数要么收敛要么发散到 \(\infty\)；若 \(\sum a_k\) 收敛则 \(a_k\to0\)。最后一条的逆否形式叫通项检验（null test）：\(a_k\not\to0\) 则级数发散。但 \(a_k\to0\) 不保证收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义未编号的性质列表。“非负项级数 = 部分和不减”是后面比较判别法的基础。通项检验只能判发散，不能判收敛（调和级数是反例，见例 36）。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-36"><div class="ex-head">Example 36 <span class="muted">（p.31）</span></div><div class="orig" lang="en">(Harmonic series) The series \(\sum_{k=1}^{\infty}\frac1k\) is called the harmonic series. We have seen that the nondecreasing sequence of its partial sums \(\{\sum_{k=1}^{n}\frac1k\}\) is not bounded above, and thus does not converge. In fact, \(\sum_{k=1}^{\infty}\frac1k=\infty\). Note that the sequence \(\{\frac1k\}\) converges to \(0\), but the harmonic series diverges.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 36</div><div class="analysis">通项趋于 0 不能保证收敛的标准反例。无界性来自例 20 的分组估计 \(s_{2^n}\ge1+\frac n2\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">为什么收敛级数的通项趋于 \(0\)？</span></summary><p class="a">\(a_n=s_n-s_{n-1}\to C-C=0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">通项检验能证明收敛吗？</span></summary><p class="a">不能，只能证明发散。</p></details></li>
+<li><details><summary><span class="q a-hint">\(a_k\to0\) 但级数发散的例子？</span></summary><p class="a">调和级数 \(\sum\frac1k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">非负项级数为什么只有两种结局？</span></summary><p class="a">部分和不减，由单调收敛定理：有界则收敛，无界则趋于 \(\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">两个发散级数之和一定发散吗？</span></summary><p class="a">不一定，例如 \(\sum1\) 与 \(\sum(-1)\) 相加为 \(\sum0\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="note-series-props">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-23" data-card="thm-23">
+<header class="card-head"><span class="card-label">Thm 23</span><h3 class="card-title">比较判别法</h3><div class="card-title-en en-only" lang="en">Comparison test</div><div class="card-src">讲义 §3.1，p.30</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider two series \(\sum_{k=1}^{\infty}a_k\) and \(\sum_{k=1}^{\infty}b_k\) such that \(0\le a_k\le b_k\) for all \(k\).
+(a) If \(\sum b_k\) converges, then so does \(\sum a_k\).
+(b) If \(\sum a_k\) diverges, then so does \(\sum b_k\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(0\le a_k\le b_k\)。(a) 若 \(\sum b_k\) 收敛，则 \(\sum a_k\) 收敛；(b) 若 \(\sum a_k\) 发散，则 \(\sum b_k\) 发散。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>只适用于<strong>非负项</strong>。证明：部分和满足 \(s_n^a\le s_n^b\)，部分和不减，用单调收敛定理。讲义说细节可略。(b) 是 (a) 的逆否。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">适用的前提？</span></summary><p class="a">\(0\le a_k\le b_k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(a) 的证明用到哪条定理？</span></summary><p class="a">单调收敛定理（部分和不减且有上界）。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 与 (a) 的关系？</span></summary><p class="a">逆否命题。</p></details></li>
+<li><details><summary><span class="q a-hint">“小的发散”能推出“大的发散”吗？</span></summary><p class="a">能，就是 (b)；但“大的发散”推不出“小的发散”。</p></details></li>
+<li><details><summary><span class="q a-hint">常用的比较对象？</span></summary><p class="a">几何级数和 \(p\)-级数 \(\sum\frac1{k^p}\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-23">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-24" data-card="thm-24">
+<header class="card-head"><span class="card-label">Thm 24</span><h3 class="card-title">比较判别法（极限形式）</h3><div class="card-title-en en-only" lang="en">Comparison test (limit form)</div><div class="card-src">讲义 §3.1，p.30</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If the terms of \(\sum_{k=1}^{\infty}a_k\) and \(\sum_{k=1}^{\infty}b_k\) are all positive, and if \(\lim_{k\to\infty}\frac{a_k}{b_k}=l\in(0,\infty)\), then \(\sum a_k\) converges if and only if \(\sum b_k\) converges.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(a_k,b_k\gt0\) 且 \(\lim\frac{a_k}{b_k}=l\in(0,\infty)\)，则 \(\sum a_k\) 与 \(\sum b_k\) 同敛散。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>从某项起 \(\frac l2b_k\le a_k\le\frac{3l}2b_k\)，再用 Thm 23 和 Thm 25（去掉前有限项不影响敛散）。实用技巧：看通项的“主导阶”，选 \(b_k=\frac1{k^p}\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-32"><div class="ex-head">Example 32 <span class="muted">（p.30）</span></div><div class="orig" lang="en">Show the convergence of the series \(\sum_{k=1}^{\infty}\frac{k+3}{k^3+2k^2+3k+1}\).</div></div>
+<div class="ex-item" id="ex-33"><div class="ex-head">Example 33 <span class="muted">（p.30）</span></div><div class="orig" lang="en">Show the divergence of the series \(\sum_{k=1}^{\infty}\sqrt{\frac{k+4}{k^2+3k+1}}\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 32</div><div class="analysis">主导阶 \(\frac{k}{k^3}=\frac1{k^2}\)。取 \(b_k=\frac1{k^2}\)，\(\frac{a_k}{b_k}\to1\in(0,\infty)\)，而 \(\sum\frac1{k^2}\) 收敛（例 38），由 Thm 24 收敛。也可直接放缩 \(\frac{k+3}{k^3+\cdots}\le\frac{4k}{k^3}\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 33</div><div class="analysis">主导阶 \(\sqrt{\frac k{k^2}}=\frac1{\sqrt k}\)。与 \(\sum\frac1{\sqrt k}\)（\(p=\frac12\le1\)，发散）比较，用 Thm 23(b) 或 Thm 24。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(l\) 必须满足什么？</span></summary><p class="a">\(0\lt l\lt\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(l=0\) 时还能得到什么？</span></summary><p class="a">只能推出：\(\sum b_k\) 收敛 ⇒ \(\sum a_k\) 收敛（本定理不直接给出，需用 Thm 23）。</p></details></li>
+<li><details><summary><span class="q a-hint">证明中的关键不等式？</span></summary><p class="a">足够大的 \(k\) 有 \(\frac l2b_k\le a_k\le\frac{3l}2b_k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">例 32 选什么 \(b_k\)？</span></summary><p class="a">\(b_k=\frac1{k^2}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">例 33 选什么 \(b_k\)？</span></summary><p class="a">\(b_k=\frac1{\sqrt k}\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-24">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-25" data-card="thm-25">
+<header class="card-head"><span class="card-label">Thm 25</span><h3 class="card-title">去掉前有限项</h3><div class="card-title-en en-only" lang="en">Dropping finitely many terms</div><div class="card-src">讲义 §3.1，p.30</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(M\ge1\) be a natural number. Then the series \(\sum_{k=1}^{\infty}a_k\) converges if and only if the series \(\sum_{k=1}^{\infty}a_{M+k}\) (i.e., the series \(\sum_{k=M+1}^{\infty}a_k\)) converges.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>对自然数 \(M\ge1\)，\(\sum_{k=1}^\infty a_k\) 收敛当且仅当 \(\sum_{k=M+1}^\infty a_k\) 收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>证明：\(s_{n+M}-\sum_{k=1}^{M}a_k=\sum_{j=1}^{n}a_{M+j}\)，左边与右边同时收敛或同时发散。敛散性只看“尾巴”，但级数的<strong>值</strong>会改变。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">证明的关键等式？</span></summary><p class="a">\(s_{n+M}-\sum_{k=1}^M a_k=\sum_{j=1}^n a_{M+j}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">去掉前 \(M\) 项后值会变吗？</span></summary><p class="a">会，差 \(\sum_{k=1}^M a_k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">它让比较判别法的条件如何放宽？</span></summary><p class="a">\(0\le a_k\le b_k\) 只需从某项起成立。</p></details></li>
+<li><details><summary><span class="q a-hint">改变有限项会影响敛散吗？</span></summary><p class="a">不会。</p></details></li>
+<li><details><summary><span class="q a-hint">例 45 中哪里用到？</span></summary><p class="a">从 \(k=3\) 开始比较 \(\frac1{k(\ln k)^p}\ge\frac1k\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-25">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="series-conv" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="assoc-abs" data-section="assoc-abs">
+        <header class="station-head">
+          <div class="meta"><span>站 13</span><span>§3.2–§3.3</span><span>p.32–34</span></div>
+          <h2>分组、绝对收敛与条件收敛</h2>
+          <div class="en-title en-only" lang="en">Grouping, absolute and conditional convergence</div>
+          <p class="station-q">加括号或取绝对值会怎样改变级数？</p>
+        </header>
+<article class="card card-kind-Theorem" id="thm-26" data-card="thm-26">
+<header class="card-head"><span class="card-label">Thm 26</span><h3 class="card-title">级数的一种结合律</h3><div class="card-title-en en-only" lang="en">A kind of associative law for series</div><div class="card-src">讲义 §3.2，p.32</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider the series \(\sum_{k=1}^{\infty}a_k\). (Grouping: \(b_1=(a_1+\cdots+a_{n_1})\), \(b_2=(a_{n_1+1}+\cdots+a_{n_2})\), …, where \(\{n_k\}\) is any increasing sequence of natural numbers; the associative law applies if \(\sum b_k\) and \(\sum a_k\) have the same value.)
+(a) If \(a_k\ge0\) for all \(k\in\mathbb N\), then the associative law applies to \(\sum a_k\).
+(b) If \(\sum a_k\) converges, then the associative law applies to \(\sum a_k\).
+In general, the associative law does not hold for series. The sequence obtained by grouping can converge, while the original sequence does not.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>把相邻项加括号分组得 \(\sum b_k\)。(a) 非负项级数可任意加括号，值不变；(b) 收敛级数可任意加括号，值不变。一般级数不行：加括号后可能收敛而原级数发散。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>加括号后的部分和是原部分和的子列，所以 (b) 由 Thm 17 直接得到；(a) 还需单调性处理发散到 \(\infty\) 的情形。反例：\((1-1)+(1-1)+\cdots=0\)，原级数发散。例 38 用 (a) 证明 \(p\)-级数收敛。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-38"><div class="ex-head">Example 38 <span class="muted">（p.32）</span></div><div class="orig" lang="en">(p-Harmonic series) For any parameter \(0\lt p\lt\infty\), the series \(\sum_{k=1}^{\infty}\frac1{k^p}=1+\frac1{2^p}+\frac1{3^p}+\frac1{4^p}+\cdots\) is called the \(p\)-harmonic series. The 1-harmonic series is simply the harmonic series. Show that the \(p\)-harmonic series converges if \(p\gt1\) and diverges if \(p\le1\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 38</div><div class="analysis">\(p\le1\)：\(\frac1{k^p}\ge\frac1k\)，比较判别法得发散。\(p\gt1\)：按 \(2^k\) 分组，第 \(k+1\) 组之和 \(\le\frac{2^k}{(2^k)^p}=(2^{1-p})^k\)，分组级数被几何级数控制而收敛，再由 Thm 26(a) 推回原级数。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">加括号后的部分和与原部分和什么关系？</span></summary><p class="a">是原部分和的子列 \(s_{n_k}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 为什么成立？</span></summary><p class="a">收敛数列的子列收敛于同一极限（Thm 17）。</p></details></li>
+<li><details><summary><span class="q a-hint">反例是什么？</span></summary><p class="a">\(\sum(-1)^{k-1}\) 发散，但两两加括号得 \(0+0+\cdots\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么非负项级数可以？</span></summary><p class="a">部分和不减，子列极限等于整个数列的极限（含 \(\infty\)）。</p></details></li>
+<li><details><summary><span class="q a-hint">例 38 怎样用它？</span></summary><p class="a">把 \(p\)-级数按 \(2^k\) 分组，证明分组后收敛，再用 (a) 推回原级数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-26">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-27" data-card="thm-27">
+<header class="card-head"><span class="card-label">Thm 27</span><h3 class="card-title">绝对收敛 ⇒ 收敛</h3><div class="card-title-en en-only" lang="en">Absolute convergence implies convergence</div><div class="card-src">讲义 §3.3，p.33</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If the series \(\sum_{k=1}^{\infty}|a_k|\) converges, then so does the series \(\sum_{k=1}^{\infty}a_k\).
+Note that the above is only a sufficient condition for convergence of a series.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\sum|a_k|\) 收敛，则 \(\sum a_k\) 收敛。这只是充分条件。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>用 Cauchy 准则：\(|\sum_{k=m+1}^{n}a_k|\le\sum_{k=m+1}^{n}|a_k|\)。也可用正负部 \(a_k=a_k^+-a_k^-\)，二者都被 \(|a_k|\) 控制。逆命题错：交错调和级数收敛但不绝对收敛。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">证明用到的关键不等式？</span></summary><p class="a">\(|\sum_{k=m+1}^n a_k|\le\sum_{k=m+1}^n|a_k|\)。</p></details></li>
+<li><details><summary><span class="q a-hint">用的是哪条收敛准则？</span></summary><p class="a">Cauchy 准则（Thm 20）。</p></details></li>
+<li><details><summary><span class="q a-hint">逆命题成立吗？</span></summary><p class="a">不成立，\(\sum\frac{(-1)^{k-1}}k\) 是反例。</p></details></li>
+<li><details><summary><span class="q a-hint">正负部方法怎么做？</span></summary><p class="a">\(0\le a_k^\pm\le|a_k|\)，由比较判别法两者收敛，相减。</p></details></li>
+<li><details><summary><span class="q a-hint">这条定理的实际意义？</span></summary><p class="a">对一般项级数，先试着判断绝对值级数（可用非负项的各种判别法）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-27">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-21" data-card="def-21">
+<header class="card-head"><span class="card-label">Def 21</span><h3 class="card-title">绝对收敛</h3><div class="card-title-en en-only" lang="en">Absolutely convergent series</div><div class="card-src">讲义 §3.3，p.33</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A series \(\sum_{k=1}^{\infty}a_k\) is said to be absolutely convergent if the series \(\sum_{k=1}^{\infty}|a_k|\) converges.
+For a real number \(a\), let \(a^+=\max\{0,a\}\) and \(a^-=\max\{0,-a\}\). Then \(|a|=a^++a^-\) and \(a=a^+-a^-\). Hence, \(\sum a_n\) absolutely converges if and only if \(\sum a_n^+\) and \(\sum a_n^-\) both converge.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\sum|a_k|\) 收敛，称 \(\sum a_k\) 绝对收敛。记正部 \(a^+=\max\{0,a\}\)、负部 \(a^-=\max\{0,-a\}\)，则 \(|a|=a^++a^-\)，\(a=a^+-a^-\)；绝对收敛当且仅当 \(\sum a_n^+\) 与 \(\sum a_n^-\) 都收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>绝对收敛的级数“行为良好”：可以任意重排（Thm 28）、可以做 Cauchy 乘积（Thm 30）。正负部的刻画是 Riemann 重排定理（Thm 29）证明的出发点。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">绝对收敛的定义？</span></summary><p class="a">\(\sum|a_k|\) 收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">\(a^+\) 和 \(a^-\) 的定义？</span></summary><p class="a">\(a^+=\max\{0,a\}\)，\(a^-=\max\{0,-a\}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">用正负部怎样刻画绝对收敛？</span></summary><p class="a">\(\sum a^+_n\) 与 \(\sum a^-_n\) 都收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">绝对收敛有哪些好处？</span></summary><p class="a">可重排不改值（Thm 28）；可做乘积（Thm 30）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\sum\frac{(-1)^k}{k^2}\) 绝对收敛吗？</span></summary><p class="a">是，\(\sum\frac1{k^2}\) 收敛。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-21">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-22" data-card="def-22">
+<header class="card-head"><span class="card-label">Def 22</span><h3 class="card-title">条件收敛</h3><div class="card-title-en en-only" lang="en">Conditionally convergent series</div><div class="card-src">讲义 §3.3，p.34</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A series \(\sum_{k=1}^{\infty}a_k\) is said to be conditionally convergent if it converges but the series \(\sum_{k=1}^{\infty}|a_k|\) diverges.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\sum a_k\) 收敛但 \(\sum|a_k|\) 发散，称它条件收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>条件收敛的级数依赖于项的顺序：Riemann 定理（Thm 29）说重排后可以得到任意值。此时 \(\sum a^+_n\) 与 \(\sum a^-_n\) 都发散到 \(\infty\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-39"><div class="ex-head">Example 39 <span class="muted">（p.34）</span></div><div class="orig" lang="en">The alternating harmonic series \(\sum_{k=1}^{\infty}(-1)^{k-1}\frac1k\) is conditionally convergent.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 39</div><div class="analysis">收敛来自例 37；绝对值级数是调和级数，发散。两点合起来就是 Def 22。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">条件收敛需要满足哪两点？</span></summary><p class="a">\(\sum a_k\) 收敛；\(\sum|a_k|\) 发散。</p></details></li>
+<li><details><summary><span class="q a-hint">典型例子？</span></summary><p class="a">交错调和级数（例 39）。</p></details></li>
+<li><details><summary><span class="q a-hint">条件收敛时正部级数、负部级数怎样？</span></summary><p class="a">都发散到 \(\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">条件收敛的级数能随便重排吗？</span></summary><p class="a">不能，重排可能改变值（例 40、Thm 29）。</p></details></li>
+<li><details><summary><span class="q a-hint">判断条件收敛的常见路线？</span></summary><p class="a">Leibniz 判别法证收敛 + 比较判别法证绝对值级数发散。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-22">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="assoc-abs" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="rearrange-product" data-section="rearrange-product">
+        <header class="station-head">
+          <div class="meta"><span>站 14</span><span>§3.4–§3.5</span><span>p.34–37</span></div>
+          <h2>级数的重排与乘积</h2>
+          <div class="en-title en-only" lang="en">Rearrangements and products of series</div>
+          <p class="station-q">项的顺序或乘积阵列怎样影响和？</p>
+        </header>
+<article class="card card-kind-Theorem" id="thm-28" data-card="thm-28">
+<header class="card-head"><span class="card-label">Thm 28</span><h3 class="card-title">Dirichlet 重排定理</h3><div class="card-title-en en-only" lang="en">Dirichlet (rearrangement)</div><div class="card-src">讲义 §3.4，p.34</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(\sum_{n=1}^{\infty}a_n\) be an absolutely convergent series of real numbers. If \(\{b_n\}\) is a rearrangement of \(\{a_n\}\) (\(b_n=a_{\sigma(n)}\), \(\sigma:\mathbb N\to\mathbb N\) a bijection), then the following assertions hold.
+(a) \(\sum_{n=1}^{\infty}b_n\) is an absolutely convergent series.
+(b) \(\sum_{n=1}^{\infty}b_n=\sum_{n=1}^{\infty}a_n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\sum a_n\) 绝对收敛，\(\{b_n\}\) 是 \(\{a_n\}\) 的重排（\(b_n=a_{\sigma(n)}\)，\(\sigma\) 是 \(\mathbb N\) 的双射），则 (a) \(\sum b_n\) 绝对收敛；(b) \(\sum b_n=\sum a_n\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>绝对收敛 = 可以随意交换顺序。讲义紧接着用例 40 说明“绝对收敛”这个条件不能去掉。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">“重排”的精确定义？</span></summary><p class="a">\(b_n=a_{\sigma(n)}\)，\(\sigma\) 为 \(\mathbb N\) 到自身的双射。</p></details></li>
+<li><details><summary><span class="q a-hint">定理的前提？</span></summary><p class="a">\(\sum a_n\) 绝对收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">只假设收敛行不行？</span></summary><p class="a">不行，例 40 给出值变成一半的重排。</p></details></li>
+<li><details><summary><span class="q a-hint">(a) 的直观理由？</span></summary><p class="a">\(\sum|b_n|\) 的每个部分和都不超过 \(\sum|a_n|\)。</p></details></li>
+<li><details><summary><span class="q a-hint">和 Thm 29 的关系？</span></summary><p class="a">一正一反：绝对收敛可任意重排；条件收敛重排可得任意值。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-28">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-29" data-card="thm-29">
+<header class="card-head"><span class="card-label">Thm 29</span><h3 class="card-title">Riemann 重排定理</h3><div class="card-title-en en-only" lang="en">Riemann rearrangement theorem</div><div class="card-src">讲义 §3.4，p.35</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If the series \(\sum_{n=1}^{\infty}a_n\) is conditionally convergent and \(\gamma\in[-\infty,\infty]\) is any real number, then there exists a rearrangement \(\{b_n\}\) of the sequence \(\{a_n\}\) so that \(\sum_{n=1}^{\infty}b_n=\gamma\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\sum a_n\) 条件收敛，则对任意 \(\gamma\in[-\infty,\infty]\)，存在重排 \(\{b_n\}\) 使 \(\sum b_n=\gamma\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>思路：正部、负部级数都发散到 \(\infty\)，而 \(a_n\to0\)。先取正项直到超过 \(\gamma\)，再取负项直到低于 \(\gamma\)，交替进行；由于 \(a_n\to0\)，振幅越来越小，部分和收敛到 \(\gamma\)。（讲义原文 “any real number” 而 \(\gamma\) 可取 \(\pm\infty\)。）</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-40"><div class="ex-head">Example 40 <span class="muted">（p.34，节选）</span></div><div class="orig" lang="en">Consider the alternating harmonic series \(\sum_{k=1}^{\infty}(-1)^{k-1}\frac1k=\sum a_k\) with \(a_k=(-1)^{k-1}\frac1k\). We know that it is conditionally convergent, so that we may put \(\sum_{k=1}^{\infty}(-1)^{k-1}\frac1k=A\) for some \(A\in\mathbb R\). We have seen from the proof of the convergence of alternating harmonic series that \(A\ge\frac12\). Let \(\gamma=\frac A2\). Let us show that there is a rearrangement of this alternating harmonic series, say \(\sum b_k\) with \(b_k=a_{\sigma(k)}\) for the rearrangement \(\sigma\) such that \(\sum_{k=1}^{\infty}b_k=\frac A2\neq A\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 40</div><div class="analysis">重排为“一正两负”：\(1,-\frac12,-\frac14,\frac13,-\frac16,-\frac18,\dots\)。把每三项中前两项合并 \(\frac1{2k-1}-\frac1{4k-2}=\frac1{4k-2}\)，得 \(s_{3k}=\frac12s_{2k}\to\frac A2\)；再处理 \(s_{3k+1},s_{3k+2}\)。说明 Thm 28 中“绝对收敛”不能去掉。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">前提是什么？</span></summary><p class="a">级数条件收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">构造中用到的两个事实？</span></summary><p class="a">\(\sum a^+_n=\sum a^-_n=\infty\)，以及 \(a_n\to0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\gamma\) 可以是 \(\infty\) 吗？</span></summary><p class="a">可以，讲义写 \(\gamma\in[-\infty,\infty]\)。</p></details></li>
+<li><details><summary><span class="q a-hint">例 40 是本定理的什么情形？</span></summary><p class="a">交错调和级数重排后值变为 \(\frac A2\)。</p></details></li>
+<li><details><summary><span class="q a-hint">这说明了什么？</span></summary><p class="a">条件收敛级数的值依赖于求和顺序。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-29">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-30" data-card="thm-30">
+<header class="card-head"><span class="card-label">Thm 30</span><h3 class="card-title">Cauchy 乘积定理</h3><div class="card-title-en en-only" lang="en">Cauchy (product of series)</div><div class="card-src">讲义 §3.5，p.35–36</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Assume \(\sum_{n=1}^{\infty}a_n\), \(\sum_{n=1}^{\infty}b_n\) are absolutely convergent series of real numbers. Then for each bijection \(s\mapsto(n_s,k_s)\) from \(\mathbb N\) onto \(\mathbb N\times\mathbb N\), \(\sum_{s=1}^{\infty}a_{n_s}b_{k_s}\) is absolutely convergent, and
+\[\sum_{s=1}^{\infty}a_{n_s}b_{k_s}=\left(\sum_{n=1}^{\infty}a_n\right)\left(\sum_{n=1}^{\infty}b_n\right).\]</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\sum a_n,\sum b_n\) 都绝对收敛，则对 \(\mathbb N\) 到 \(\mathbb N\times\mathbb N\) 的任意双射 \(s\mapsto(n_s,k_s)\)，\(\sum_s a_{n_s}b_{k_s}\) 绝对收敛，且等于 \((\sum a_n)(\sum b_n)\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>所有乘积项 \(a_nb_k\) 排成无穷方阵，按任何顺序求和都得乘积。特别地沿对角线分组得到 Cauchy 乘积（Def 23）。讲义还提到 Mertens 定理（一个绝对收敛即可）和 Abel 定理，但不证明。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">定理要求两个级数满足什么？</span></summary><p class="a">都绝对收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">“每种求和顺序”是怎样形式化的？</span></summary><p class="a">\(\mathbb N\) 到 \(\mathbb N\times\mathbb N\) 的双射 \(s\mapsto(n_s,k_s)\)。</p></details></li>
+<li><details><summary><span class="q a-hint">沿对角线求和得到什么？</span></summary><p class="a">\(\sum_{n\ge2}\sum_{k=1}^{n-1}a_kb_{n-k}\)，即 Cauchy 乘积。</p></details></li>
+<li><details><summary><span class="q a-hint">Mertens 定理放宽了什么条件？</span></summary><p class="a">两个都收敛、至少一个绝对收敛即可（讲义只陈述不证明）。</p></details></li>
+<li><details><summary><span class="q a-hint">只假设两个都收敛行不行？</span></summary><p class="a">不行，例 41：\(a_n=b_n=\frac{(-1)^{n-1}}{\sqrt n}\) 的 Cauchy 乘积发散。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-30">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-23" data-card="def-23">
+<header class="card-head"><span class="card-label">Def 23</span><h3 class="card-title">Cauchy 乘积</h3><div class="card-title-en en-only" lang="en">Cauchy product</div><div class="card-src">讲义 §3.5，p.37</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>The series \(\sum_{n=2}^{\infty}\sum_{k=1}^{n-1}a_kb_{n-k}\) is called the Cauchy product of \(\sum_{n=1}^{\infty}a_n\) and \(\sum_{n=1}^{\infty}b_n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>级数 \(\sum_{n=2}^\infty\sum_{k=1}^{n-1}a_kb_{n-k}\) 称为 \(\sum a_n\) 与 \(\sum b_n\) 的 Cauchy 乘积。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>即把方阵 \(a_ib_j\) 按 \(i+j=n\) 的对角线分组求和。这里下标从 1 开始，所以外层从 \(n=2\) 开始；幂级数乘法（§4.3.2）用的是从 0 开始的同一想法。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-41"><div class="ex-head">Example 41 <span class="muted">（p.37）</span> <span class="pending" title="例 41 讲义写 Σ1/(√n√n)=1，实为 (n−1)/n，疑似笔误（结论不受影响）">待确认</span></div><div class="orig" lang="en">Let \(a_n=b_n=(-1)^{n-1}\frac1{\sqrt n}\) for all \(n\ge1\). We will see in a subsequent section that \(\sum a_n\) and \(\sum b_n\) conditionally converge. Now for \(n\ge2\), \(\sum_{k=1}^{n-1}a_kb_{n-k}=(-1)^{n-2}\sum_{k=1}^{n-1}\frac1{\sqrt k\sqrt{n-k}}\) so that \(\left|\sum_{k=1}^{n-1}a_kb_{n-k}\right|=\sum_{k=1}^{n-1}\frac1{\sqrt k\sqrt{n-k}}\gt\sum_{k=1}^{n-1}\frac1{\sqrt n\sqrt n}=1\). This implies that the series \(\sum_{n=2}^{\infty}\sum_{k=1}^{n-1}a_kb_{n-k}\) does not converge.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 41</div><div class="analysis">关键是 Cauchy 乘积的第 \(n\) 项绝对值不趋于 0，然后用通项检验。每一项 \(\frac1{\sqrt k\sqrt{n-k}}\gt\frac1n\)，共 \(n-1\) 项。<span class="pending">待确认</span> 讲义写 \(\sum_{k=1}^{n-1}\frac1{\sqrt n\sqrt n}=1\)，但这个和其实是 \(\frac{n-1}{n}\)，可能是笔误。结论不受影响：\(\frac{n-1}n\ge\frac12\)，通项仍不趋于 0。（更紧的估计：\(\sqrt k\sqrt{n-k}\le\frac n2\)，所以和 \(\ge\frac{2(n-1)}n\ge1\)。）</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">第 \(n\) 组包含哪些乘积？</span></summary><p class="a">所有 \(a_kb_{n-k}\)，\(k=1,\dots,n-1\)，即下标和为 \(n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么外层从 \(n=2\) 开始？</span></summary><p class="a">因为两个下标都从 1 开始，最小和是 2。</p></details></li>
+<li><details><summary><span class="q a-hint">什么条件下 Cauchy 乘积等于两级数之积？</span></summary><p class="a">两者绝对收敛（Thm 30），或 Mertens 条件。</p></details></li>
+<li><details><summary><span class="q a-hint">两者收敛时 Cauchy 乘积一定收敛吗？</span></summary><p class="a">不一定，见例 41。</p></details></li>
+<li><details><summary><span class="q a-hint">和幂级数乘法的联系？</span></summary><p class="a">\(c_n=a_0b_n+\cdots+a_nb_0\) 就是 Cauchy 乘积的系数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-23">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="rearrange-product" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="series-tests" data-section="series-tests">
+        <header class="station-head">
+          <div class="meta"><span>站 15</span><span>§3.6</span><span>p.37–40</span></div>
+          <h2>比式、根式、交错与凝聚检验</h2>
+          <div class="en-title en-only" lang="en">Ratio, root, alternating and condensation tests</div>
+          <p class="station-q">怎样给具体级数选择检验？</p>
+        </header>
+<article class="card card-kind-Theorem" id="thm-31" data-card="thm-31">
+<header class="card-head"><span class="card-label">Thm 31</span><h3 class="card-title">d'Alembert 判别法</h3><div class="card-title-en en-only" lang="en">d'Alembert</div><div class="card-src">讲义 §3.6，p.37</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider the series \(\sum_{n=1}^{\infty}a_n\), where \(a_n\gt0\) for all \(n\ge1\).
+(a) If for some \(N\ge1\) and \(l\in(0,1)\), \(\frac{a_{n+1}}{a_n}\le l\) for all \(n\ge N\), then \(\sum a_n\) converges.
+(b) If for some \(N\ge1\), \(\frac{a_{n+1}}{a_n}\ge1\) for all \(n\ge N\), then \(\sum a_n\) diverges.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(a_n\gt0\)。(a) 若从某个 \(N\) 起 \(\frac{a_{n+1}}{a_n}\le l\lt1\)，则级数收敛；(b) 若从某个 \(N\) 起 \(\frac{a_{n+1}}{a_n}\ge1\)，则级数发散。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>(a)：\(a_n\le a_Nl^{n-N}\)，与几何级数比较。(b)：\(a_n\ge a_N\gt0\)，通项不趋于 \(0\)。注意 (a) 要求比值被一个<strong>固定的</strong> \(l\lt1\) 压住，“\(\frac{a_{n+1}}{a_n}\lt1\)”不够（调和级数）。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">(a) 与哪个级数比较？</span></summary><p class="a">几何级数 \(\sum l^n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 为什么发散？</span></summary><p class="a">\(a_n\ge a_N\gt0\)，通项不趋于 \(0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">只知道 \(\frac{a_{n+1}}{a_n}\lt1\) 够吗？</span></summary><p class="a">不够，调和级数满足它但发散。</p></details></li>
+<li><details><summary><span class="q a-hint">和比值判别法（Thm 32）的关系？</span></summary><p class="a">比值判别法是它的极限形式。</p></details></li>
+<li><details><summary><span class="q a-hint">需要 \(a_n\gt0\) 的原因？</span></summary><p class="a">比值才有意义，并且是非负项比较。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-31">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-32" data-card="thm-32">
+<header class="card-head"><span class="card-label">Thm 32</span><h3 class="card-title">比值判别法</h3><div class="card-title-en en-only" lang="en">Ratio test</div><div class="card-src">讲义 §3.6，p.37</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose the terms of the series \(\sum_{k=1}^{\infty}a_k\) are all strictly positive and \(\lim_{k\to\infty}\frac{a_{k+1}}{a_k}=l\). (Here \(l\) is allowed to be \(\infty\).)
+(a) If \(l\lt1\), then the series converges.
+(b) If \(l\gt1\), then the series diverges.
+If in the above ratio test, \(l=1\), then the test is inconclusive in general, and the series \(\sum a_k\) may diverge or converge. (Check \(\sum\frac1{k^2}\) and \(\sum\frac1k\).)</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(a_k\gt0\) 且 \(\lim\frac{a_{k+1}}{a_k}=l\)（可为 \(\infty\)）。(a) \(l\lt1\) 收敛；(b) \(l\gt1\) 发散。\(l=1\) 时一般无法判断（对比 \(\sum\frac1{k^2}\) 与 \(\sum\frac1k\)）。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>由 Thm 31 得到：\(l\lt1\) 时取 \(l\lt l_1\lt1\)，从某项起比值 \(\le l_1\)。适合含阶乘、指数的通项。<br>v2 的 待确认 项“\(\ell=1\) 无法判断”已在讲义 p.37 Thm 32 之后找到原文，已解决。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-42"><div class="ex-head">Example 42 <span class="muted">（p.37）</span></div><div class="orig" lang="en">Show that the series \(\sum_{k=1}^{\infty}\frac{(k!)^2}{(2k)!}\) converges.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 42</div><div class="analysis">比值：\(\frac{a_{k+1}}{a_k}=\frac{(k+1)^2}{(2k+1)(2k+2)}\to\frac14\lt1\)，由比值判别法收敛。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(l=1\) 时能下结论吗？</span></summary><p class="a">不能，\(\sum\frac1{k^2}\) 收敛而 \(\sum\frac1k\) 发散，比值极限都是 1。</p></details></li>
+<li><details><summary><span class="q a-hint">\(l\lt1\) 时怎样归结为 Thm 31？</span></summary><p class="a">取 \(l\lt l_1\lt1\)，从某项起 \(\frac{a_{k+1}}{a_k}\le l_1\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(l=\infty\) 时？</span></summary><p class="a">发散（属于 \(l\gt1\)）。</p></details></li>
+<li><details><summary><span class="q a-hint">什么样的通项适合用比值法？</span></summary><p class="a">含 \(k!\)、\(r^k\)、\((2k)!\) 等，比值能约分的。</p></details></li>
+<li><details><summary><span class="q a-hint">例 42 的比值极限是多少？</span></summary><p class="a">\(\frac{(k+1)^2}{(2k+1)(2k+2)}\to\frac14\lt1\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-32">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-33" data-card="thm-33">
+<header class="card-head"><span class="card-label">Thm 33</span><h3 class="card-title">Cauchy 根值判别法</h3><div class="card-title-en en-only" lang="en">Cauchy (root criterion)</div><div class="card-src">讲义 §3.6，p.38</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider \(\sum_{n=1}^{\infty}a_n\) with \(a_n\ge0\) for all \(n\ge1\).
+(a) If for some \(N\ge1\), it holds that \((a_n)^{1/n}\le l\lt1\) for all \(n\ge N\), then \(\sum a_n\) is convergent.
+(b) If for some \(N\ge1\), \((a_n)^{1/n}\ge1\) for all \(n\ge N\), then \(\sum a_n\) diverges.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(a_n\ge0\)。(a) 若从某个 \(N\) 起 \(a_n^{1/n}\le l\lt1\)，则级数收敛；(b) 若从某个 \(N\) 起 \(a_n^{1/n}\ge1\)，则级数发散。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>(a)：\(a_n\le l^n\)，与几何级数比较；(b)：\(a_n\ge1\)，通项不趋于 \(0\)。由 Lemma 5，根值法比比值法适用范围更广。Cauchy–Hadamard 定理的证明用的正是本定理。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">(a) 的比较对象？</span></summary><p class="a">\(a_n\le l^n\)，几何级数。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 为什么发散？</span></summary><p class="a">\(a_n\ge1\)，通项不趋于 \(0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">需要 \(a_n\gt0\) 吗？</span></summary><p class="a">只需 \(a_n\ge0\)（根式有意义）。</p></details></li>
+<li><details><summary><span class="q a-hint">与比值法哪个更强？</span></summary><p class="a">根值法（Lemma 5）。</p></details></li>
+<li><details><summary><span class="q a-hint">后面在哪里被引用？</span></summary><p class="a">Cauchy–Hadamard 定理（Thm 38）的证明。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-33">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-34" data-card="thm-34">
+<header class="card-head"><span class="card-label">Thm 34</span><h3 class="card-title">根值判别法</h3><div class="card-title-en en-only" lang="en">Root test</div><div class="card-src">讲义 §3.6，p.38</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose that the terms of the series \(\sum_{k=1}^{\infty}a_k\) are all nonnegative and the following limit exists: \(\lim_{k\to\infty}\sqrt[k]{a_k}=l\). (Here \(l\) may be \(\infty\), but it cannot be negative.)
+(a) If \(l\lt1\), then the series converges.
+(b) If \(l\gt1\), then the series diverges.
+If in the above statement of root test \(l=1\), then the root test is inconclusive, i.e., \(\sum a_k\) may diverge or converge. (Check \(\sum\frac1{k^2}\) and \(\sum\frac1k\).)</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(a_k\ge0\) 且 \(\lim\sqrt[k]{a_k}=l\)（可为 \(\infty\)）。(a) \(l\lt1\) 收敛；(b) \(l\gt1\) 发散；\(l=1\) 无法判断。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>Thm 33 的极限形式。适合通项是“某个式子的 \(k\) 次方”的情形。\(l=1\) 的不确定性同样已在讲义原文中写明。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-43"><div class="ex-head">Example 43 <span class="muted">（p.38）</span></div><div class="orig" lang="en">Let \(r\gt0\). Decide for what values of \(r\) the series \(\sum_{k=1}^{\infty}kr^k\) converges.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 43</div><div class="analysis">\(\sqrt[k]{kr^k}=k^{1/k}r\to r\)。\(r\lt1\) 收敛，\(r\gt1\) 发散；\(r=1\) 时根值法失效，但通项 \(k\not\to0\)，发散。所以当且仅当 \(0\lt r\lt1\) 收敛。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(l=1\) 时？</span></summary><p class="a">无法判断，\(\sum\frac1{k^2}\)、\(\sum\frac1k\) 都有 \(l=1\)。</p></details></li>
+<li><details><summary><span class="q a-hint">什么样的通项适合根值法？</span></summary><p class="a">形如 \((\cdots)^k\) 的，如 \(k r^k\)、\((\frac{k}{2k+1})^k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(l\) 不会是负数？</span></summary><p class="a">\(a_k\ge0\)，\(\sqrt[k]{a_k}\ge0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">例 43 中 \(\sqrt[k]{kr^k}\) 的极限？</span></summary><p class="a">\(k^{1/k}r\to r\)（用例 25）。</p></details></li>
+<li><details><summary><span class="q a-hint">例 43 的结论？</span></summary><p class="a">\(r\lt1\) 收敛；\(r\ge1\) 时通项不趋于 0，发散。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-34">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-35" data-card="thm-35">
+<header class="card-head"><span class="card-label">Thm 35</span><h3 class="card-title">Leibniz 交错级数判别法</h3><div class="card-title-en en-only" lang="en">Leibniz (alternating series test)</div><div class="card-src">讲义 §3.6，p.38</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>The series \(\sum_{k=1}^{\infty}(-1)^{k-1}a_k\) converges if the sequence \(\{a_k\}\) is nonincreasing and converges to \(0\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\{a_k\}\) 不增且趋于 \(0\)，则交错级数 \(\sum(-1)^{k-1}a_k\) 收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>证法与例 37 相同：偶数项部分和递增、奇数项部分和递减，且 \(s_{2n}\le s_{2n-1}\)，两者都收敛；差 \(a_{2n}\to0\)，所以极限相同。注意两个条件缺一不可。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-44"><div class="ex-head">Example 44 <span class="muted">（p.39）</span></div><div class="orig" lang="en">(Alternating p-harmonic series) The series \(\sum_{k=1}^{\infty}(-1)^{k-1}\frac1{k^p}=1-\frac1{2^p}+\frac1{3^p}-\frac1{4^p}+\cdots\), for any parameter \(0\lt p\lt\infty\) is called the alternating \(p\)-harmonic series. By the alternating series test, the alternating \(p\)-harmonic series converges for all \(0\lt p\lt\infty\). Furthermore, it is conditionally convergent for \(0\lt p\le1\), absolutely convergent for \(p\gt1\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 44</div><div class="analysis">\(\frac1{k^p}\) 不增趋于 0，Leibniz 判别法给出收敛；是否绝对收敛看 \(\sum\frac1{k^p}\)（例 38）。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">两个条件是什么？</span></summary><p class="a">\(\{a_k\}\) 不增；\(a_k\to0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(s_{2n}\) 和 \(s_{2n-1}\) 各有什么单调性？</span></summary><p class="a">\(s_{2n}\) 不减，\(s_{2n-1}\) 不增。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么它们的极限相同？</span></summary><p class="a">\(s_{2n-1}-s_{2n}=a_{2n}\to0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">能判断绝对收敛吗？</span></summary><p class="a">不能，只能判收敛；绝对收敛要另看 \(\sum a_k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">例 44 的结论？</span></summary><p class="a">交错 \(p\)-级数对所有 \(p\gt0\) 收敛；\(p\le1\) 条件收敛，\(p\gt1\) 绝对收敛。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-35">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-36" data-card="thm-36">
+<header class="card-head"><span class="card-label">Thm 36</span><h3 class="card-title">Cauchy 凝聚判别法</h3><div class="card-title-en en-only" lang="en">Cauchy condensation</div><div class="card-src">讲义 §3.6，p.39</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider \(\sum_{k=1}^{\infty}a_k\). Suppose \(\{a_k\}\) is a nonincreasing sequence of nonnegative numbers. Then \(\sum_{k=1}^{\infty}a_k\) converges if and only if \(\sum_{k=1}^{\infty}2^ka_{2^k}\) converges.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\{a_k\}\) 是不增的非负数列，则 \(\sum a_k\) 收敛当且仅当 \(\sum 2^ka_{2^k}\) 收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>把 \(a_{2^{k-1}+1},\dots,a_{2^k}\) 这 \(2^{k-1}\) 项看成一组，用单调性上下放缩。好处：把 \(\frac1{k^p}\)、\(\frac1{k(\ln k)^p}\) 变成几何级数或 \(p\)-级数。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-45"><div class="ex-head">Example 45 <span class="muted">（p.40，节选）</span></div><div class="orig" lang="en">Consider the series \(\sum_{k=2}^{\infty}\frac1{k(\ln k)^p}\) for any parameter \(-\infty\lt p\lt\infty\). … So to sum up, \(\sum_{k=2}^{\infty}\frac1{k(\ln k)^p}\) converges if \(p\gt1\) and diverges if \(-\infty\lt p\le1\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 45</div><div class="analysis">\(p\le0\)：从 \(k=3\) 起 \(\frac1{k(\ln k)^p}\ge\frac1k\)，发散。\(p\gt0\)：通项不增，用凝聚判别法得 \(\frac1{(\ln2)^p}\sum\frac1{k^p}\)，故 \(p\gt1\) 收敛、\(p\le1\) 发散。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">前提是什么？</span></summary><p class="a">\(a_k\ge0\) 且不增。</p></details></li>
+<li><details><summary><span class="q a-hint">对 \(\sum\frac1{k^p}\) 凝聚后得到什么？</span></summary><p class="a">\(\sum 2^k\cdot2^{-kp}=\sum(2^{1-p})^k\)，几何级数，\(p\gt1\) 收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">证明的分组方式？</span></summary><p class="a">第 \(k\) 组是 \(2^{k-1}\lt i\le2^k\)，共 \(2^{k-1}\) 项。</p></details></li>
+<li><details><summary><span class="q a-hint">例 45 凝聚后得到什么？</span></summary><p class="a">\(\frac1{(\ln2)^p}\sum\frac1{k^p}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">不单调时能用吗？</span></summary><p class="a">不能，证明里的上下放缩依赖单调性。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-36">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="series-tests" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="practice" data-section="practice">
+        <header class="station-head"><div class="meta"><span>练习</span><span>6 题</span></div><h2>练习与复盘</h2></header>
+        <div class="prac"><h3>8. 几何级数与调和级数</h3><div class="src">Examples 35–36 · p.31</div>
+          <p class="p-en en-only" lang="en">When does \(\sum _{k=1}^{\infty} r^{k-1}\) converge, and why does the harmonic series show that the null test is not sufficient?</p><p class="zh-only">\(\sum _{k=1}^{\infty} r^{k-1}\) 何时收敛？调和级数怎样说明零项检验不够？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">The geometric series converges if and only if \(|r|\lt 1\), with value \(1/(1-r)\), and diverges for \(|r|\ge 1\). The harmonic series has \(1/k\to 0\) but diverges to \(\infty\), so \(a_{k}\to 0\) is necessary but not sufficient.</p><p class="zh-only">几何级数当且仅当 \(|r|\lt 1\) 时收敛，值为 \(1/(1-r)\)；\(|r|\ge 1\) 时发散。调和级数满足 \(1/k\to 0\) 却发散到 \(\infty\)，所以通项趋于 0 只是必要而非充分。</p></details></div>
+        <div class="prac"><h3>9. p-调和级数</h3><div class="src">Example 38 · p.32–33</div>
+          <p class="p-en en-only" lang="en">For which \(p\in (0,\infty )\) does \(\sum 1/k^{p}\) converge?</p><p class="zh-only">对哪些 \(p\in (0,\infty )\)，\(\sum 1/k^{p}\) 收敛？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">It converges for \(p\gt 1\) and diverges for \(0\lt p\le 1\). The case \(p=1\) is the harmonic series.</p><p class="zh-only">\(p\gt 1\) 时收敛，\(0\lt p\le 1\) 时发散。\(p=1\) 就是调和级数。</p></details></div>
+        <div class="prac"><h3>10. 条件收敛与重排</h3><div class="src">Definition 22 · Theorems 28–29 · Example 40 · p.34–35</div>
+          <p class="p-en en-only" lang="en">Contrast Dirichlet’\(s\) and Riemann’\(s\) theorems, and recall the value obtained in Example 40.</p><p class="zh-only">对比 Dirichlet 定理与 Riemann 定理，并回忆例 40 得到的值。</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">Dirichlet: an absolutely convergent series remains absolutely convergent under any rearrangement and keeps the same value. Riemann: a conditionally convergent series can be rearranged to any \(\gamma \in [-\infty ,\infty ]\). Example 40 rearranges the alternating harmonic series from value \(A\) to \(A/2\).</p><p class="zh-only">Dirichlet：绝对收敛级数的任意重排仍绝对收敛，且值不变。Riemann：条件收敛级数可被重排到任意 \(\gamma \in [-\infty ,\infty ]\)。例 40 把交错调和级数的值从 \(A\) 重排成 \(A/2\)。</p></details></div>
+        <div class="prac"><h3>11. 定义 23 的 Cauchy 乘积</h3><div class="src">Definition 23 · Example 41 · p.36–37</div>
+          <p class="p-en en-only" lang="en">Write the Cauchy product in the form of Definition 23, and explain why the product in Example 41 diverges.</p><p class="zh-only">按定义 23 写出 Cauchy 乘积，并说明例 41 中的乘积为何发散。</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">The Cauchy product is \(\sum _{n=2}^{\infty} (\sum _{k=1}^{n-1} a_{k} b_{n-k})\). In Example 41, \(a_{n}=b_{n}=(-1)^{n-1}/\sqrt{n}\) and the absolute value of the n-th diagonal term is greater than 1, so the general term does not tend to 0.</p><p class="zh-only">Cauchy 乘积是 \(\sum _{n=2}^{\infty} (\sum _{k=1}^{n-1} a_{k} b_{n-k})\)。例 41 中 \(a_{n}=b_{n}=(-1)^{n-1}/\sqrt{n}\)，对角项的绝对值大于 1，故通项不趋于 0。</p></details></div>
+        <div class="prac"><h3>12. 比式检验在 \(\ell =1\)</h3><div class="src">Theorem 32 · p.37–38</div>
+          <p class="p-en en-only" lang="en">What does the ratio test conclude when \(\lim a_{k+1}/a_{k}=1\)? Which two series do the notes suggest checking?</p><p class="zh-only">当 \(\lim a_{k+1}/a_{k}=1\) 时，比式检验给出什么结论？讲义建议对照哪两个级数？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">The test is inconclusive in general. The notes point to \(\sum 1/k^{2}\), which converges, and \(\sum 1/k\), which diverges.</p><p class="zh-only">一般没有结论。讲义让人对照收敛的 \(\sum 1/k^{2}\) 与发散的 \(\sum 1/k\)。</p></details></div>
+        <div class="prac"><h3>13. 凝聚定理与对数级数</h3><div class="src">Theorem 36 · Example 45 · p.39–40</div>
+          <p class="p-en en-only" lang="en">State Cauchy’\(s\) condensation theorem, and decide when \(\sum _{k=2}^{\infty}\) 1/(k(ln \(k)^{p})\) converges.</p><p class="zh-only">叙述 Cauchy 凝聚定理，并判断 \(\sum _{k=2}^{\infty}\) 1/(k(ln \(k)^{p})\) 何时收敛。</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">If \(\{a_{k}\}\) is nonincreasing and nonnegative, then \(\sum a_{k}\) converges if and only if \(\sum 2^{k} a_{2^{k}}\) converges. Example 45: the logarithmic series converges for \(p\gt 1\) and diverges for \(-\infty \lt p\le 1\).</p><p class="zh-only">若 \(\{a_{k}\}\) 不增且非负，则 \(\sum a_{k}\) 收敛当且仅当 \(\sum 2^{k} a_{2^{k}}\) 收敛。例 45：该对数级数在 \(p\gt 1\) 时收敛，在 \(-\infty \lt p\le 1\) 时发散。</p></details></div>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="practice-ch3" aria-pressed="false">标记练习已完成</button></div>
+      </section>
+      </div>
+      <footer class="footer measure">讲义：Yi Zhang, Sequences and Series（J1SASZhang202425）。衬线字体的段落是讲义原文；中文、精讲、例题分析和五问是学习层（自编），以 PDF 为准。学习进度、AI 设置和提问记录只保存在当前浏览器。</footer>
+    </main>
+  </div>
+</body>
+</html>

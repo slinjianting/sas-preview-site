@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN" data-language-mode="bilingual">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <title>第 4 章 幂级数 · SAS 预习</title>
+  <link rel="stylesheet" href="./assets/katex/katex.min.css?v=20261203-1">
+  <link rel="stylesheet" href="./assets/sas-v3.css?v=20261203-1">
+  <script>window.SAS_CHAPTER_ID = "ch4";</script>
+  <script src="./assets/courses.js?v=20261203-1"></script>
+  <script src="./assets/sas.js?v=20261203-1"></script>
+  <script src="./assets/katex/katex.min.js?v=20261203-1"></script>
+  <script src="./assets/katex/auto-render.min.js?v=20261203-1"></script>
+  <script src="./assets/math.js?v=20261203-1"></script>
+  <script src="./data/cards.js?v=20261203-1"></script>
+  <script src="./data/notes-text.js?v=20261203-1"></script>
+  <script src="./assets/nav.js?v=20261203-1"></script>
+  <script src="./assets/chapter.js?v=20261203-1"></script>
+  <script src="./assets/ai.js?v=20261203-1"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <button class="btn btn-small" id="drawer-toggle" type="button" aria-controls="rail" aria-expanded="false">目录</button>
+    <a class="brand" href="./index.html">SAS 预习</a>
+    <span class="crumb">第 4 章 · 幂级数</span>
+    <div class="top-actions">
+      <div data-theme-control></div>
+      <button class="btn btn-small" type="button" data-ai-toggle aria-controls="ai-panel" aria-expanded="false">AI 助教</button>
+    </div>
+  </header>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="课程导航"></aside>
+    <main id="content">
+
+      <div class="measure">
+      <section class="chapter" id="overview" data-section="overview">
+        <div class="page-head">
+          <div class="kicker">第 4 章　讲义 §4.1–§4.7，p.41–48</div>
+          <h1>幂级数</h1>
+          <div class="en-title en-only" lang="en">Power series</div>
+          <p class="lede">本章研究幂级数：收敛半径与 Cauchy–Hadamard 公式、逐项运算，以及可微性与 Taylor / Maclaurin 展开。</p>
+          <p class="help">本章共 12 张卡：3 定义，6 定理，1 引理，另有 2 张未编号正文卡。编号与讲义一致。每张卡的顺序是：精讲 → 例题原文 → 例题分析 → 五问。</p>
+        </div>
+        <div class="ov-st"><a href="#radius">16　收敛半径与 Cauchy–Hadamard 公式</a><ul class="card-index"><li><a href="#lemma-6">Lemma 6</a></li><li><a href="#thm-37">Thm 37</a></li><li><a href="#thm-38">Thm 38</a></li><li><a href="#thm-39">Thm 39</a></li><li><a href="#thm-40">Thm 40</a></li></ul></div>
+        <div class="ov-st"><a href="#power-ops">17　在一点处展开；逐项加减与乘法</a><ul class="card-index"><li><a href="#note-power-ops">§4.3 正文</a></li></ul></div>
+        <div class="ov-st"><a href="#taylor-maclaurin">18　可微性、Taylor 与 Maclaurin 级数</a><ul class="card-index"><li><a href="#def-24">Def 24</a></li><li><a href="#thm-41">Thm 41</a></li><li><a href="#def-25">Def 25</a></li><li><a href="#thm-42">Thm 42</a></li><li><a href="#def-26">Def 26</a></li><li><a href="#note-common">§4.6 正文</a></li></ul></div>
+      </section>
+      <section class="chapter" id="radius" data-section="radius">
+        <header class="station-head">
+          <div class="meta"><span>站 16</span><span>§4.1–§4.2</span><span>p.41–43</span></div>
+          <h2>收敛半径与 Cauchy–Hadamard 公式</h2>
+          <div class="en-title en-only" lang="en">Radius of convergence and Cauchy–Hadamard</div>
+          <p class="station-q">幂级数在哪些 \(x\) 处收敛？</p>
+        </header>
+<article class="card card-kind-Lemma" id="lemma-6" data-card="lemma-6">
+<header class="card-head"><span class="card-label">Lemma 6</span><h3 class="card-title">在 \(y\) 收敛 ⇒ 内部绝对收敛</h3><div class="card-title-en en-only" lang="en">Convergence at y forces absolute convergence inside</div><div class="card-src">讲义 §4.1，p.41</div></header>
+<section class="blk"><div class="blk-h"><h4>引理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider the power series \(\sum_{n=0}^{\infty}a_nx^n\). If for some \(y\neq0\), \(\sum_{n=0}^{\infty}a_ny^n\) converges, then for all \(x\) satisfying \(|x|\lt|y|\), \(\sum_{n=0}^{\infty}a_nx^n\) absolutely converges.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若幂级数 \(\sum a_nx^n\) 在某个 \(y\neq0\) 处收敛，则对所有 \(|x|\lt|y|\)，它绝对收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>在 \(y\) 收敛 ⇒ \(a_ny^n\to0\) ⇒ 有界 \(|a_ny^n|\le M\)；于是 \(|a_nx^n|\le M|\frac xy|^n\)，与几何级数比较。这条引理是“收敛集合是区间”的根源，直接引出 Thm 37。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">由“在 \(y\) 收敛”首先得到什么？</span></summary><p class="a">\(a_ny^n\to0\)，所以 \(|a_ny^n|\le M\)。</p></details></li>
+<li><details><summary><span class="q a-hint">关键放缩是什么？</span></summary><p class="a">\(|a_nx^n|=|a_ny^n||\frac xy|^n\le M|\frac xy|^n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么得到的是<strong>绝对</strong>收敛？</span></summary><p class="a">比较的对象是非负的几何级数。</p></details></li>
+<li><details><summary><span class="q a-hint">在 \(|x|=|y|\) 处能得出什么？</span></summary><p class="a">什么也得不出，边界要单独检查。</p></details></li>
+<li><details><summary><span class="q a-hint">它推出了哪条定理？</span></summary><p class="a">收敛半径存在（Thm 37）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="lemma-6">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-37" data-card="thm-37">
+<header class="card-head"><span class="card-label">Thm 37</span><h3 class="card-title">收敛半径</h3><div class="card-title-en en-only" lang="en">Radius of convergence</div><div class="card-src">讲义 §4.1，p.42</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Given a power series \(\sum_{n=0}^{\infty}a_nx^n\), there is always a (unique) constant \(R\in[0,\infty]\) such that for all \(x\), if \(|x|\lt R\), then \(\sum a_nx^n\) converges (in fact, absolutely converges), whereas if \(|x|\gt R\), \(\sum a_nx^n\) diverges.
+We refer to \(R\) as the Radius of Convergence of the power series \(\sum_{n=0}^{\infty}a_nx^n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>对任意幂级数 \(\sum a_nx^n\)，存在唯一的 \(R\in[0,\infty]\)，使 \(|x|\lt R\) 时级数（绝对）收敛，\(|x|\gt R\) 时发散。\(R\) 称为收敛半径。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义分三种情形：只在 \(0\) 收敛（\(R=0\)）；\(E=\{|y|:y\neq0,\ \sum a_ny^n\text{ 收敛}\}\) 无界（\(R=\infty\)）；\(E\) 有界（\(R=\sup E\)）。定理对 \(|x|=R\) 不作任何断言（例 47）。</div>
+<div class="remark en-only" lang="en">Remark 5 (Convergence interval) (p.42). It follows from the above theorem that \((-R,R)\subseteq S\subseteq[-R,R]\) and the power series converges absolutely in \((-R,R)\). In particular we see that \(S\) is always an interval (in the extended real line), and therefore, it is also called the convergence interval of the underlying power series. It can happen that the inclusions in the above remark hold strictly.</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-46"><div class="ex-head">Example 46 <span class="muted">（p.41）</span></div><div class="orig" lang="en">For the power series \(\sum_{n=0}^{\infty}x^n\), \(S=(-1,1)\).</div></div>
+<div class="ex-item" id="ex-47"><div class="ex-head">Example 47 <span class="muted">（p.42）</span></div><div class="orig" lang="en">(Everything can happen at boundary) Consider the power series \(\sum_{n=1}^{\infty}\frac{x^n}n\).
+When \(|x|\gt1\) the general term \(\frac{x^n}n\not\to0\), and so the series diverges for \(|x|\gt1\) by the null test.
+When \(0\lt|x|\lt1\) the series converges (absolutely) by the comparison test because \(|\frac{x^n}n|\le|x|^n\) for all \(n\in\mathbb N\). It follows that \(R=1\).
+For \(x=1\) we have the harmonic series \(\sum\frac1n\), which diverges. For \(x=-1\) we have the alternating series \(\sum(-1)^n\frac1n\), which conditionally converges. It follows that \(S=[-1,1)\) for this particular power series.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 46</div><div class="analysis">几何级数：\(|x|\lt1\) 收敛，\(|x|\ge1\) 时通项不趋于 0。两个端点都发散，所以 \(S\) 是开区间。</div></div>
+<div class="ex-item"><div class="ex-head">Example 47</div><div class="analysis">先定 \(R=1\)，再分别看两个端点：\(x=1\) 发散，\(x=-1\) 条件收敛。说明端点处三种情况（绝对收敛、条件收敛、发散）都可能出现，必须单独检查。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(R\) 的取值范围？</span></summary><p class="a">\([0,\infty]\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(|x|=R\) 时怎么办？</span></summary><p class="a">定理不管，需单独检验（例 47）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(E\) 有界时 \(R\) 等于什么？</span></summary><p class="a">\(\sup E\)。</p></details></li>
+<li><details><summary><span class="q a-hint">收敛集合 \(S\) 与 \(R\) 的关系？</span></summary><p class="a">\((-R,R)\subseteq S\subseteq[-R,R]\)（Remark 5）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\sum x^n\) 的 \(R\) 和 \(S\)？</span></summary><p class="a">\(R=1\)，\(S=(-1,1)\)（例 46）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-37">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-38" data-card="thm-38">
+<header class="card-head"><span class="card-label">Thm 38</span><h3 class="card-title">Cauchy–Hadamard 定理</h3><div class="card-title-en en-only" lang="en">Cauchy–Hadamard</div><div class="card-src">讲义 §4.2，p.42</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider a power series \(\sum_{n=0}^{\infty}a_nx^n\). Then its radius of convergence is given by \(R=\frac1\rho\), where \(\rho=\limsup_{n\to\infty}(|a_n|)^{1/n}\). Here we put \(\frac10=\infty\) and \(\frac1\infty=0\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>幂级数 \(\sum a_nx^n\) 的收敛半径为 \(R=\frac1\rho\)，其中 \(\rho=\limsup|a_n|^{1/n}\)，约定 \(\frac10=\infty\)，\(\frac1\infty=0\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>这是收敛半径的“万能公式”，对任何系数都成立（因为用的是 \(\limsup\)，它总存在）。证明分 \(\rho=0,\infty,\in(0,\infty)\) 三种情形，用 Cauchy 根值判别法（Thm 33）和通项不趋于 0。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">为什么用 \(\limsup\) 而不是 \(\lim\)？</span></summary><p class="a">\(\limsup\) 总存在（Thm 21），公式对任意系数都适用。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\rho=0\) 时 \(R\) 是多少？</span></summary><p class="a">\(\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">证明 \(|x|\lt\frac1\rho\) 时收敛用的哪条判别法？</span></summary><p class="a">Cauchy 根值判别法（Thm 33）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(|x|\gt\frac1\rho\) 时怎样证明发散？</span></summary><p class="a">有子列使 \(|a_{n_i}x^{n_i}|\gt1\)，通项不趋于 0。</p></details></li>
+<li><details><summary><span class="q a-hint">它推出的两个实用版本？</span></summary><p class="a">根值形式（Thm 39）和比值形式（Thm 40）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-38">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-39" data-card="thm-39">
+<header class="card-head"><span class="card-label">Thm 39</span><h3 class="card-title">幂级数的根值公式</h3><div class="card-title-en en-only" lang="en">Root test for power series</div><div class="card-src">讲义 §4.2，p.43</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider the power series \(\sum_{n=0}^{\infty}a_nx^n\). Suppose that \(|a_n|^{\frac1n}\to\rho\) as \(n\to\infty\). Then \(R=\frac1\rho\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(|a_n|^{1/n}\to\rho\)，则收敛半径 \(R=\frac1\rho\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>当极限存在时，\(\limsup\) 就等于极限，直接由 Thm 38 得到。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-48"><div class="ex-head">Example 48 <span class="muted">（p.43）</span></div><div class="orig" lang="en">Find the radius of convergence of the power series \(\sum_{n=0}^{\infty}(-1)^nn^2x^n\). What is the convergence interval \(S\) for this power series?</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 48</div><div class="analysis">\(|a_n|^{1/n}=(n^2)^{1/n}\to1\)，\(R=1\)。端点 \(x=\pm1\) 时通项 \(|n^2x^n|=n^2\not\to0\)，都发散，所以 \(S=(-1,1)\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">它和 Thm 38 的关系？</span></summary><p class="a">极限存在时 \(\limsup=\lim\)，是 Thm 38 的特例。</p></details></li>
+<li><details><summary><span class="q a-hint">例 48 中 \(|a_n|^{1/n}\) 的极限？</span></summary><p class="a">\((n^2)^{1/n}\to1\)，所以 \(R=1\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\rho=\infty\) 时？</span></summary><p class="a">\(R=0\)，只在 \(x=0\) 收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">求出 \(R\) 后还要做什么？</span></summary><p class="a">单独检查 \(x=\pm R\)。</p></details></li>
+<li><details><summary><span class="q a-hint">什么系数适合用根值公式？</span></summary><p class="a">形如 \((\cdots)^n\) 或 \(n^k\) 的系数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-39">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-40" data-card="thm-40">
+<header class="card-head"><span class="card-label">Thm 40</span><h3 class="card-title">幂级数的比值公式</h3><div class="card-title-en en-only" lang="en">Ratio test for power series</div><div class="card-src">讲义 §4.2，p.43</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider the power series \(\sum_{n=0}^{\infty}a_nx^n\), where \(a_n\neq0\) for all \(n\ge0\). Suppose that \(\frac{|a_{n+1}|}{|a_n|}\to\rho\) as \(n\to\infty\). Then \(R=\frac1\rho\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(a_n\neq0\)，若 \(\frac{|a_{n+1}|}{|a_n|}\to\rho\)，则 \(R=\frac1\rho\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>由 Lemma 5：比值极限存在时 \(|a_n|^{1/n}\) 也趋于同一个 \(\rho\)，再用 Thm 39。适合含阶乘的系数。注意是 \(\frac{|a_{n+1}|}{|a_n|}\)，不是倒过来。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-49"><div class="ex-head">Example 49 <span class="muted">（p.43）</span></div><div class="orig" lang="en">Find the radius of convergence of the power series \(\sum_{n=0}^{\infty}\frac{x^n}{n!}\). What is the convergence interval \(S\) for this power series?</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 49</div><div class="analysis">\(\frac{|a_{n+1}|}{|a_n|}=\frac1{n+1}\to0\)，\(R=\infty\)，\(S=(-\infty,\infty)\)。这就是 \(e^x\) 的展开。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">为什么要求 \(a_n\neq0\)？</span></summary><p class="a">比值要有意义。</p></details></li>
+<li><details><summary><span class="q a-hint">由哪个引理归结到 Thm 39？</span></summary><p class="a">Lemma 5。</p></details></li>
+<li><details><summary><span class="q a-hint">例 49 中 \(\rho\) 是多少？</span></summary><p class="a">\(\frac{1/(n+1)!}{1/n!}=\frac1{n+1}\to0\)，\(R=\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\sum n!x^n\) 的收敛半径？</span></summary><p class="a">\(\rho=\lim(n+1)=\infty\)，\(R=0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">缺项幂级数（如只有偶次项）能直接用吗？</span></summary><p class="a">不能，\(a_n\) 有零；可换元或直接对级数用比值判别法。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-40">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="radius" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="power-ops" data-section="power-ops">
+        <header class="station-head">
+          <div class="meta"><span>站 17</span><span>§4.3</span><span>p.44</span></div>
+          <h2>在一点处展开；逐项加减与乘法</h2>
+          <div class="en-title en-only" lang="en">Series about a point; termwise addition and multiplication</div>
+          <p class="station-q">两个幂级数怎样相加或相乘？</p>
+        </header>
+<article class="card card-kind-Note" id="note-power-ops" data-card="note-power-ops">
+<header class="card-head"><span class="card-label">§4.3 正文</span><h3 class="card-title">以 \(c\) 为中心的幂级数；逐项加法与乘法</h3><div class="card-title-en en-only" lang="en">Power series about a point; term-by-term addition and multiplication</div><div class="card-src">讲义 §4.3，p.44（未编号内容）</div></header>
+<section class="blk"><div class="blk-h"><h4>正文精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>We call the series \(\sum_{n=0}^{\infty}a_n(x-c)^n\) a power series about the point \(c\). If \(\sum a_nx^n\) has the radius of convergence \(R\), then \(\sum a_n(x-c)^n\) (absolutely) converges when \(|x-c|\lt R\) and diverges when \(|x-c|\gt R\).
+Let \(\sum a_n(x-c)^n\) have radius of convergence \(R_1\gt0\) and \(\sum b_n(x-c)^n\) have radius of convergence \(R_2\gt0\). Then \(\sum(a_n+b_n)(x-c)^n=\sum a_n(x-c)^n+\sum b_n(x-c)^n\) for all \(x\) satisfying \(|x-c|\lt\min\{R_1,R_2\}\). In general, it can happen that the radius of convergence \(R\) for \(\sum(a_n+b_n)(x-c)^n\) is strictly bigger than \(\min\{R_1,R_2\}\).
+For all \(x\) satisfying \(|x-c|\lt\min\{R_1,R_2\}\), it holds that \(\left(\sum a_nx^n\right)\left(\sum b_nx^n\right)=\sum c_nx^n\), where \(c_n=a_0b_n+a_1b_{n-1}+\cdots+a_{n-1}b_1+a_nb_0\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>\(\sum a_n(x-c)^n\) 称为以 \(c\) 为中心的幂级数，收敛半径与 \(\sum a_nx^n\) 相同。两个幂级数在 \(|x-c|\lt\min\{R_1,R_2\}\) 内可以逐项相加、按 Cauchy 乘积相乘，\(c_n=\sum_{k=0}^n a_kb_{n-k}\)。和的收敛半径可能严格大于 \(\min\{R_1,R_2\}\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义未编号的内容。逐项乘法本质上是 Cauchy 乘积（Def 23）在幂级数中的版本，在收敛区间内部幂级数绝对收敛，所以 Thm 30 适用。例 50 给出和的收敛半径变大的极端例子。<br>（讲义乘法公式里写的是 \(\sum a_nx^n\)，按上下文应为 \(\sum a_n(x-c)^n\)。）</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-50"><div class="ex-head">Example 50 <span class="muted">（p.44）</span></div><div class="orig" lang="en">Consider \(\sum_{n=0}^{\infty}n!x^n\) and \(\sum_{n=0}^{\infty}(-n!)x^n\). Thus, \(a_n=n!\), \(b_n=(-n!)\). Then \(R_1=R_2=0\). However, \(\sum_{n=0}^{\infty}(a_n+b_n)x^n=\sum_{n=0}^{\infty}0x^n\), with \(R=\infty\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 50</div><div class="analysis">两个级数都只在 \(0\) 收敛，相加后系数全为 0，处处收敛。说明和的收敛半径可以严格大于 \(\min\{R_1,R_2\}\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">中心为 \(c\) 的幂级数在哪里收敛？</span></summary><p class="a">\(|x-c|\lt R\) 内绝对收敛，\(|x-c|\gt R\) 时发散。</p></details></li>
+<li><details><summary><span class="q a-hint">逐项相加在什么范围内成立？</span></summary><p class="a">\(|x-c|\lt\min\{R_1,R_2\}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">乘积系数 \(c_n\) 的公式？</span></summary><p class="a">\(c_n=a_0b_n+a_1b_{n-1}+\cdots+a_nb_0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">和的收敛半径一定等于 \(\min\{R_1,R_2\}\) 吗？</span></summary><p class="a">不一定，可能更大（例 50：\(R_1=R_2=0\)，和的 \(R=\infty\)）。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么乘法在收敛区间内部可行？</span></summary><p class="a">内部绝对收敛，可用 Cauchy 乘积定理（Thm 30）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="note-power-ops">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="power-ops" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="taylor-maclaurin" data-section="taylor-maclaurin">
+        <header class="station-head">
+          <div class="meta"><span>站 18</span><span>§4.4–§4.7</span><span>p.44–48</span></div>
+          <h2>可微性、Taylor 与 Maclaurin 级数</h2>
+          <div class="en-title en-only" lang="en">Differentiability, Taylor and Maclaurin series</div>
+          <p class="station-q">幂级数怎样对应到函数的导数数据？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-24" data-card="def-24">
+<header class="card-head"><span class="card-label">Def 24</span><h3 class="card-title">无穷次可微函数</h3><div class="card-title-en en-only" lang="en">Infinitely many times differentiable function</div><div class="card-src">讲义 §4.4，p.45</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If for each \(n\in\mathbb N\), \(f^{(n)}\) exists on \(I\), then \(f\) is said to be infinitely many times differentiable on \(I\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若对每个 \(n\in\mathbb N\)，\(f^{(n)}\) 在 \(I\) 上都存在，称 \(f\) 在 \(I\) 上无穷次可微。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义在此之前用 Heine 的数列方式说明导数极限：\(\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h=A\) 当且仅当对每个趋于 0 的非零数列 \(h_n\) 都有相应数列极限为 \(A\)。无穷次可微是写出 Taylor 级数的前提。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(f^{(n)}\) 是怎样递归定义的？</span></summary><p class="a">\(f^{(0)}=f\)，\(f^{(n)}\) 是 \(f^{(n-1)}\) 的导数。</p></details></li>
+<li><details><summary><span class="q a-hint">讲义用谁的定义理解导数中的极限？</span></summary><p class="a">Heine 的数列定义。</p></details></li>
+<li><details><summary><span class="q a-hint">举一个无穷次可微的函数？</span></summary><p class="a">\(e^x\)、\(\sin x\)、多项式。</p></details></li>
+<li><details><summary><span class="q a-hint">无穷次可微能保证 Taylor 级数等于函数吗？</span></summary><p class="a">不能（讲义 p.46 指出可能不等，甚至不收敛）。</p></details></li>
+<li><details><summary><span class="q a-hint">幂级数的和函数是否无穷次可微？</span></summary><p class="a">是，在 \((-R,R)\) 内（Thm 41）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-24">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-41" data-card="thm-41">
+<header class="card-head"><span class="card-label">Thm 41</span><h3 class="card-title">幂级数逐项求导</h3><div class="card-title-en en-only" lang="en">Differentiability of power series</div><div class="card-src">讲义 §4.4，p.45</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \(\sum_{n=0}^{\infty}a_nx^n\) is a power series with radius of convergence \(R\). Then, the power series \(\sum_{n=1}^{\infty}na_nx^{n-1}\) has radius of \(R\), too. Moreover, the function \(f:(-R,R)\to\mathbb R\) given by \(f(x)=\sum_{n=0}^{\infty}a_nx^n\) is infinitely many times differentiable on \((-R,R)\). In particular, \(f^{(1)}(x)=\sum_{n=1}^{\infty}na_nx^{n-1}\) for all \(x\in(-R,R)\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\sum a_nx^n\) 的收敛半径为 \(R\)，则逐项求导所得 \(\sum na_nx^{n-1}\) 的收敛半径也是 \(R\)；和函数 \(f\) 在 \((-R,R)\) 内无穷次可微，且 \(f^{(1)}(x)=\sum na_nx^{n-1}\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>半径不变的原因：\((n|a_n|)^{1/n}\) 与 \(|a_n|^{1/n}\) 的 \(\limsup\) 相同（\(n^{1/n}\to1\)）。反复用就得到任意阶导数，进而推出系数公式（Thm 42）。端点处的行为可能改变。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">逐项求导后半径为什么不变？</span></summary><p class="a">\(n^{1/n}\to1\)，Cauchy–Hadamard 公式中的 \(\limsup\) 不变。</p></details></li>
+<li><details><summary><span class="q a-hint">结论在哪个范围内成立？</span></summary><p class="a">开区间 \((-R,R)\)。</p></details></li>
+<li><details><summary><span class="q a-hint">端点 \(\pm R\) 的收敛性会变吗？</span></summary><p class="a">可能会变，如 \(\sum\frac{x^n}{n}\) 在 \(x=-1\) 收敛，求导后 \(\sum x^{n-1}\) 在 \(x=-1\) 发散。</p></details></li>
+<li><details><summary><span class="q a-hint">\(f^{(2)}(0)\) 等于什么？</span></summary><p class="a">\(2a_2\)。</p></details></li>
+<li><details><summary><span class="q a-hint">这条定理马上推出什么？</span></summary><p class="a">系数公式 \(a_n=\frac{f^{(n)}(c)}{n!}\)（Thm 42）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-41">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-25" data-card="def-25">
+<header class="card-head"><span class="card-label">Def 25</span><h3 class="card-title">Taylor 级数</h3><div class="card-title-en en-only" lang="en">Taylor series</div><div class="card-src">讲义 §4.5，p.45</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>For a function \(f\), if \(f^{(n)}(c)\) is defined for all \(n\in\{0,1,\dots\}\), then the power series
+\[\sum_{n=0}^{\infty}\frac{f^{(n)}(c)}{n!}(x-c)^n=f(c)+\frac{f^{(1)}(c)}{1!}(x-c)+\frac{f^{(2)}(c)}{2!}(x-c)^2+\frac{f^{(3)}(c)}{3!}(x-c)^3+\cdots\]
+is called the Taylor series of the function \(f\) about \(c\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(f\) 在 \(c\) 处各阶导数都存在，则幂级数 \(\sum\frac{f^{(n)}(c)}{n!}(x-c)^n\) 称为 \(f\) 在 \(c\) 处的 Taylor 级数。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>Taylor 级数只是由导数“写出来”的形式幂级数，它不一定收敛，收敛也不一定等于 \(f(x)\)。讲义说明：若余项 \(r_n(x)\to0\)，则 \(f\) 等于其 Taylor 级数（余项理论不在本课范围）。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-54"><div class="ex-head">Example 54 <span class="muted">（p.48）</span></div><div class="orig" lang="en">(a) Find the Taylor series for \(f(x)=e^x\) about \(1\). (b) Calculate the Taylor series of \(f(x)=\frac1{3x+2}\) about \(-2\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 54</div><div class="analysis">(a) \(e^x=e\cdot e^{x-1}=\sum\frac{e}{n!}(x-1)^n\)，对所有 \(x\) 成立。(b) 写 \(3x+2=-4\left(1-\frac{3(x+2)}4\right)\)，用 \(\frac1{1-t}=\sum t^n\)：\(\frac1{3x+2}=-\sum\frac{3^n}{4^{n+1}}(x+2)^n\)，成立范围 \(|x+2|\lt\frac43\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">写出 Taylor 级数需要什么？</span></summary><p class="a">\(f\) 在 \(c\) 处所有阶导数存在。</p></details></li>
+<li><details><summary><span class="q a-hint">Taylor 级数一定收敛到 \(f\) 吗？</span></summary><p class="a">不一定，可能不收敛或收敛到别的值。</p></details></li>
+<li><details><summary><span class="q a-hint">什么条件下等于 \(f\)？</span></summary><p class="a">余项 \(r_n(x)\to0\)（讲义只指出方向）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(e^x\) 在 \(c=1\) 处的 Taylor 级数？</span></summary><p class="a">\(\sum\frac{e}{n!}(x-1)^n\)（例 54(a)）。</p></details></li>
+<li><details><summary><span class="q a-hint">常用的求法？</span></summary><p class="a">由已知展开式代换，而不是逐个求导（例 51–54）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-25">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-42" data-card="thm-42">
+<header class="card-head"><span class="card-label">Thm 42</span><h3 class="card-title">幂级数系数公式</h3><div class="card-title-en en-only" lang="en">Coefficients of a power series</div><div class="card-src">讲义 §4.5，p.45</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(c\in\mathbb R\) be fixed. Consider the function \(f\) defined on \((c-R,c+R)\) by \(f(x):=\sum_{n=0}^{\infty}a_n(x-c)^n\), where \(R\in(0,\infty]\) is a possibly infinite constant. Then \(a_n=\frac{f^{(n)}(c)}{n!}\) for each \(n\in\mathbb N\cup\{0\}\).
+Consequently, if the values of a function \(f\) equal the values of a power series over \((c-R,c+R)\), in which case we say \(f\) has the power series representation or expansion about \(c\), then that power series must be the Taylor series of \(f\) about \(c\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(f(x)=\sum a_n(x-c)^n\) 在 \((c-R,c+R)\) 上成立，则 \(a_n=\frac{f^{(n)}(c)}{n!}\)。因此，函数的幂级数展开若存在，必定是它的 Taylor 级数（展开唯一）。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>逐项求导 \(m\) 次（Thm 41）后令 \(x=c\)，只剩 \(m!a_m\)。实用意义：用任何方法（代换、相加、相乘）得到的展开式，都就是 Taylor 级数。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">证明的步骤？</span></summary><p class="a">逐项求导 \(m\) 次，再代入 \(x=c\)，得 \(f^{(m)}(c)=m!a_m\)。</p></details></li>
+<li><details><summary><span class="q a-hint">依赖哪条定理？</span></summary><p class="a">Thm 41（逐项求导）。</p></details></li>
+<li><details><summary><span class="q a-hint">“展开唯一”是什么意思？</span></summary><p class="a">同一函数在同一点的幂级数展开只有一个，就是 Taylor 级数。</p></details></li>
+<li><details><summary><span class="q a-hint">由此怎样求 \(f^{(n)}(c)\)？</span></summary><p class="a">先求展开式，读出系数 \(a_n\)，则 \(f^{(n)}(c)=n!a_n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么例 52、53 可以直接相加相乘？</span></summary><p class="a">得到的幂级数就是函数的展开式，由唯一性即为 Maclaurin 级数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-42">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-26" data-card="def-26">
+<header class="card-head"><span class="card-label">Def 26</span><h3 class="card-title">Maclaurin 级数</h3><div class="card-title-en en-only" lang="en">Maclaurin series</div><div class="card-src">讲义 §4.5，p.46</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>For a function \(f\), if \(f^{(n)}(0)\) is defined for all \(n\in\{0,1,\dots\}\), then the power series
+\[\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n=f(0)+\frac{f^{(1)}(0)}{1!}x+\frac{f^{(2)}(0)}{2!}x^2+\frac{f^{(3)}(0)}{3!}x^3+\cdots\]
+is called the Maclaurin series of the function \(f\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(f\) 在 \(0\) 处各阶导数都存在，则 \(\sum\frac{f^{(n)}(0)}{n!}x^n\) 称为 \(f\) 的 Maclaurin 级数。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>就是 \(c=0\) 时的 Taylor 级数。§4.6 列出常用函数的 Maclaurin 展开，§4.7 的例题都是用它们代换组合。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">Maclaurin 级数和 Taylor 级数的关系？</span></summary><p class="a">\(c=0\) 时的 Taylor 级数。</p></details></li>
+<li><details><summary><span class="q a-hint">\(x^n\) 的系数公式？</span></summary><p class="a">\(\frac{f^{(n)}(0)}{n!}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(e^{-3x}\) 的 Maclaurin 级数怎样快速得到？</span></summary><p class="a">在 \(e^t\) 的展开中令 \(t=-3x\)（例 51）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\cos x\) 的展开只有偶次项，说明什么？</span></summary><p class="a">\(\cos\) 的奇数阶导数在 \(0\) 处为 0（它是偶函数）。</p></details></li>
+<li><details><summary><span class="q a-hint">需要记住哪些展开？</span></summary><p class="a">\(e^x,\sin x,\cos x,(1+x)^\alpha,\frac1{1\pm x},\ln(1+x)\)（§4.6）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-26">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Note" id="note-common" data-card="note-common">
+<header class="card-head"><span class="card-label">§4.6 正文</span><h3 class="card-title">常用函数的展开式</h3><div class="card-title-en en-only" lang="en">Taylor and Maclaurin series of common functions</div><div class="card-src">讲义 §4.6，p.46–47（未编号内容） <span class="pending" title="§4.6 sin/cos 展开中符号的排版，需对照原 PDF">待确认</span></div></header>
+<section class="blk"><div class="blk-h"><h4>正文精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>1. For any \(x\in\mathbb R\): \(e^x=1+x+\frac{x^2}2+\cdots+\frac{x^n}{n!}+\cdots=\sum_{n=0}^{\infty}\frac{x^n}{n!}\).
+2. For any \(x\in\mathbb R\): \(\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots+(-1)^n\frac{x^{2n+1}}{(2n+1)!}+\cdots\).
+3. For any \(x\in\mathbb R\): \(\cos x=1-\frac{x^2}2+\frac{x^4}{4!}+\cdots+(-1)^n\frac{x^{2n}}{(2n)!}+\cdots\).
+4. For any \(\alpha\in\mathbb R\) and \(|x|\lt1\): \((1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+\cdots\).
+5. For \(|x|\lt1\): \(\frac1{1-x}=\sum_{n=0}^{\infty}x^n\); \(\frac1{1+x}=\sum_{n=0}^{\infty}(-x)^n\).
+6. For \(-1\lt x\le1\): \(\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\cdots=\sum_{n\ge1}(-1)^{n-1}\frac{x^n}n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>六个常用展开：\(e^x,\sin x,\cos x\) 对所有 \(x\) 成立；\((1+x)^\alpha\) 与 \(\frac1{1\pm x}\) 在 \(|x|\lt1\) 成立；\(\ln(1+x)\) 在 \(-1\lt x\le1\) 成立。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义未编号的列表。<span class="pending">待确认</span> PDF 文本中 \(\sin x\)、\(\cos x\) 展开第三项前写作“+”，按交错规律应为 \(-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\)，通项公式 \((-1)^n\) 是对的。每个展开都要连同成立范围一起记。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-51"><div class="ex-head">Example 51 <span class="muted">（p.47）</span></div><div class="orig" lang="en">(a) Calculate the Maclaurin series of \(f(x)=e^{-3x}\). (b) Calculate the Maclaurin series of \(f(x)=\cos(2x)\).</div></div>
+<div class="ex-item" id="ex-52"><div class="ex-head">Example 52 <span class="muted">（p.47）</span></div><div class="orig" lang="en">Calculate the Maclaurin series of \(f(x)=e^{-3x}-\cos(2x)\) as far as terms involving \(x^4\).</div></div>
+<div class="ex-item" id="ex-53"><div class="ex-head">Example 53 <span class="muted">（p.48）</span></div><div class="orig" lang="en">Calculate the Maclaurin series of \(f(x)=e^{-3x}\cos(2x)\) as far as terms involving \(x^4\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 51</div><div class="analysis">(a) 在 \(e^t=\sum\frac{t^n}{n!}\) 中令 \(t=-3x\)：\(e^{-3x}=1-3x+\frac92x^2-\frac92x^3+\cdots+\frac{(-3)^n}{n!}x^n+\cdots\)。(b) 在 \(\cos\) 的展开中把 \(x\) 换成 \(2x\)：\(1-\frac{4x^2}2+\frac{16x^4}{4!}-\cdots\)。两者对所有 \(x\) 成立；由 Thm 42 它们就是 Maclaurin 级数。</div></div>
+<div class="ex-item"><div class="ex-head">Example 52</div><div class="analysis">用例 51 的两个展开逐项相减：\(-3x+\frac{13}2x^2-\frac92x^3+\frac{65}{24}x^4+\cdots\)（讲义结果）。常数项 \(1-1=0\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 53</div><div class="analysis">两个展开相乘，只收集到 \(x^4\)：按 \(c_n=\sum a_kb_{n-k}\) 逐次计算，讲义结果为 \(1-3x+\frac52x^2+\frac32x^3-\frac{119}{24}x^4+\cdots\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">哪些展开对所有实数成立？</span></summary><p class="a">\(e^x,\sin x,\cos x\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\ln(1+x)\) 的成立范围？</span></summary><p class="a">\(-1\lt x\le1\)（\(x=1\) 处是交错调和级数）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\frac1{1+x}\) 怎样由 \(\frac1{1-x}\) 得到？</span></summary><p class="a">把 \(x\) 换成 \(-x\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\((1+x)^\alpha\) 中 \(\alpha\) 为正整数时？</span></summary><p class="a">级数在有限项后为 0，就是二项式定理。</p></details></li>
+<li><details><summary><span class="q a-hint">求复合函数展开的通用方法？</span></summary><p class="a">在这些展开中做代换，再相加或相乘（例 51–53）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="note-common">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="taylor-maclaurin" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="practice" data-section="practice">
+        <header class="station-head"><div class="meta"><span>练习</span><span>3 题</span></div><h2>练习与复盘</h2></header>
+        <div class="prac"><h3>14. 幂级数的端点</h3><div class="src">Remark 5 · Example 47 · p.42</div>
+          <p class="p-en en-only" lang="en">For \(\sum x^{n}/n\), what are \(R\) and \(S\)? What lesson does the example draw about endpoints?</p><p class="zh-only">对 \(\sum x^{n}/n\)，\(R\) 和 \(S\) 各是什么？这个例子对端点说明了什么？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">\(R=1\) and \(S=[-1,1)\). At \(x=1\) one has the harmonic series (divergent); at \(x=-1\) the series converges conditionally. The notes reiterate that, when \(0\lt R\lt \infty\), absolute convergence, conditional convergence, or divergence can all occur at \(|x|=R\), so endpoints must be checked separately.</p><p class="zh-only">\(R=1\)，\(S=[-1,1)\)。\(x=1\) 处是发散的调和级数，\(x=-1\) 处条件收敛。讲义重申：当 \(0\lt R\lt \infty\) 时，\(|x|=R\) 处三种情况都可能发生，端点必须单独检查。</p></details></div>
+        <div class="prac"><h3>15. 第 44 页的例 50</h3><div class="src">Example 50 · §4.3.1 · p.44</div>
+          <p class="p-en en-only" lang="en">What are the radii of \(\sum n! x^{n}\) and \(\sum (-n!) x^{n}\), and of their termwise sum? What general warning does this illustrate?</p><p class="zh-only">\(\sum n! x^{n}\) 与 \(\sum (-n!) x^{n}\) 以及它们逐项和的半径各是多少？这件事说明了哪条一般警告？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">Both original radii are 0, but \(a_{n}+b_{n}=0\), so the termwise sum is \(\sum 0\cdot x^{n}\) and has radius \(\infty\). The notes use this to show that the radius of a sum may be strictly larger than \(\min \{R_{1},R_{2}\}\).</p><p class="zh-only">两个原来的半径都是 0，但 \(a_{n}+b_{n}=0\)，逐项和是 \(\sum 0\cdot x^{n}\)，半径为 \(\infty\)。讲义用它说明：和的半径可以严格大于 \(\min \{R_{1},R_{2}\}\)。</p></details></div>
+        <div class="prac"><h3>16. Taylor 系数与余项</h3><div class="src">Theorem 42 · Definition 26 · p.45–46</div>
+          <p class="p-en en-only" lang="en">If \(f(x)=\sum a_{n} (x-c)^{n}\) on \((c-R,c+R)\), what are the coefficients? Does writing the Taylor or Maclaurin series automatically give \(f\) equal to that series?</p><p class="zh-only">若 \(f(x)=\sum a_{n} (x-c)^{n}\) 在 \((c-R,c+R)\) 上成立，系数是什么？写出 Taylor 或 Maclaurin 级数是否自动意味着 \(f\) 等于这个级数？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">Theorem 42 gives \(a_{n}=f^{(n)}(c)/n!\), so the expansion must be the Taylor series (the Maclaurin series if \(c=0)\). Writing the series does not automatically yield equality with \(f\); the notes say that the series may fail to converge, and that when the remainder tends to 0 is beyond the scope of the module.</p><p class="zh-only">定理 42 给出 \(a_{n}=f^{(n)}(c)/n!\)，因此该展开必须是 Taylor 级数（若 \(c=0\) 则是 Maclaurin 级数）。写出级数并不自动等于 \(f\)；讲义指出它可能不收敛，并且余项何时趋于 0 超出本课程范围。</p></details></div>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="practice-ch4" aria-pressed="false">标记练习已完成</button></div>
+      </section>
+      </div>
+      <footer class="footer measure">讲义：Yi Zhang, Sequences and Series（J1SASZhang202425）。衬线字体的段落是讲义原文；中文、精讲、例题分析和五问是学习层（自编），以 PDF 为准。学习进度、AI 设置和提问记录只保存在当前浏览器。</footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-CN" data-language-mode="bilingual">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <title>第 2 章 数列 · SAS 预习</title>
+  <link rel="stylesheet" href="./assets/katex/katex.min.css?v=20261203-1">
+  <link rel="stylesheet" href="./assets/sas-v3.css?v=20261203-1">
+  <script>window.SAS_CHAPTER_ID = "ch2";</script>
+  <script src="./assets/courses.js?v=20261203-1"></script>
+  <script src="./assets/sas.js?v=20261203-1"></script>
+  <script src="./assets/katex/katex.min.js?v=20261203-1"></script>
+  <script src="./assets/katex/auto-render.min.js?v=20261203-1"></script>
+  <script src="./assets/math.js?v=20261203-1"></script>
+  <script src="./data/cards.js?v=20261203-1"></script>
+  <script src="./data/notes-text.js?v=20261203-1"></script>
+  <script src="./assets/nav.js?v=20261203-1"></script>
+  <script src="./assets/chapter.js?v=20261203-1"></script>
+  <script src="./assets/ai.js?v=20261203-1"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <button class="btn btn-small" id="drawer-toggle" type="button" aria-controls="rail" aria-expanded="false">目录</button>
+    <a class="brand" href="./index.html">SAS 预习</a>
+    <span class="crumb">第 2 章 · 数列</span>
+    <div class="top-actions">
+      <div data-theme-control></div>
+      <button class="btn btn-small" type="button" data-ai-toggle aria-controls="ai-panel" aria-expanded="false">AI 助教</button>
+    </div>
+  </header>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="课程导航"></aside>
+    <main id="content">
+
+      <div class="measure">
+      <section class="chapter" id="overview" data-section="overview">
+        <div class="page-head">
+          <div class="kicker">第 2 章　讲义 §2.1–§2.12，p.15–27</div>
+          <h1>数列</h1>
+          <div class="en-title en-only" lang="en">Sequences</div>
+          <p class="lede">本章用 ε–N 语言研究数列：极限的定义与性质，夹逼、单调有界、Stolz，再到子列、Cauchy 列与上下极限。</p>
+          <p class="help">本章共 28 张卡：7 定义，13 定理，3 引理，2 推论，另有 3 张未编号正文卡。编号与讲义一致。每张卡的顺序是：精讲 → 例题原文 → 例题分析 → 五问。</p>
+        </div>
+        <div class="ov-st"><a href="#seq-limits">05　极限与发散到无穷</a><ul class="card-index"><li><a href="#note-seq">§2.1 正文</a></li><li><a href="#def-13">Def 13</a></li><li><a href="#def-14">Def 14</a></li></ul></div>
+        <div class="ov-st"><a href="#seq-properties">06　唯一性、有界性与四则运算</a><ul class="card-index"><li><a href="#thm-10">Thm 10</a></li><li><a href="#def-15">Def 15</a></li><li><a href="#thm-11">Thm 11</a></li><li><a href="#cor-2">Cor 2</a></li><li><a href="#thm-12">Thm 12</a></li></ul></div>
+        <div class="ov-st"><a href="#squeeze-null">07　夹逼定理与常用无穷小列</a><ul class="card-index"><li><a href="#lemma-3">Lemma 3</a></li><li><a href="#cor-3">Cor 3</a></li><li><a href="#thm-13">Thm 13</a></li><li><a href="#note-null">§2.5 正文</a></li></ul></div>
+        <div class="ov-st"><a href="#monotone-e">08　单调收敛与自然常数 e</a><ul class="card-index"><li><a href="#def-16">Def 16</a></li><li><a href="#def-17">Def 17</a></li><li><a href="#thm-14">Thm 14</a></li><li><a href="#thm-15">Thm 15</a></li><li><a href="#def-18">Def 18</a></li><li><a href="#lemma-4">Lemma 4</a></li></ul></div>
+        <div class="ov-st"><a href="#stolz">09　Stolz 定理</a><ul class="card-index"><li><a href="#thm-16">Thm 16</a></li></ul></div>
+        <div class="ov-st"><a href="#subsequences">10　子列与 Bolzano–Weierstrass 定理</a><ul class="card-index"><li><a href="#def-19">Def 19</a></li><li><a href="#thm-17">Thm 17</a></li><li><a href="#thm-18">Thm 18</a></li><li><a href="#thm-19">Thm 19</a></li></ul></div>
+        <div class="ov-st"><a href="#cauchy-limsup">11　Cauchy 列与上、下极限</a><ul class="card-index"><li><a href="#thm-20">Thm 20</a></li><li><a href="#note-limsup">§2.12 正文</a></li><li><a href="#thm-21">Thm 21</a></li><li><a href="#thm-22">Thm 22</a></li><li><a href="#lemma-5">Lemma 5</a></li></ul></div>
+      </section>
+      <section class="chapter" id="seq-limits" data-section="seq-limits">
+        <header class="station-head">
+          <div class="meta"><span>站 05</span><span>§2.1–§2.2</span><span>p.15–16</span><span>课件 L2 p.14, p.16</span></div>
+          <h2>极限与发散到无穷</h2>
+          <div class="en-title en-only" lang="en">Limits and divergence to infinity</div>
+          <p class="station-q">怎样用误差带子抓住数列的尾巴？</p>
+        </header>
+<article class="card card-kind-Note" id="note-seq" data-card="note-seq">
+<header class="card-head"><span class="card-label">§2.1 正文</span><h3 class="card-title">数列</h3><div class="card-title-en en-only" lang="en">Sequence</div><div class="card-src">讲义 §2.1，p.15（未编号内容）</div></header>
+<section class="blk"><div class="blk-h"><h4>正文精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A sequence say \(\{a_n\}\) of real numbers is a function \(f\), whose domain is \(\mathbb N\) and whose codomain is \(\mathbb R\) such that for each \(n\in\mathbb N\), \(f(n)=a_n\). Other commonly used notation for a sequence \(\{a_n\}\) is \((a_n)\). We call \(a_n\) the \(n\)th term of the sequence.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>实数列 \(\{a_n\}\) 就是定义域为 \(\mathbb N\)、取值于 \(\mathbb R\) 的函数 \(f\)，\(f(n)=a_n\)。也记作 \((a_n)\)，\(a_n\) 叫第 \(n\) 项。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义 §2.1 开头的未编号定义（Xiong 课件 L2 第 13 页对应这里）。把数列看成函数，后面“子列”就是复合上一个严格递增的下标函数。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">数列作为函数，定义域和取值范围是什么？</span></summary><p class="a">定义域 \(\mathbb N\)，取值于 \(\mathbb R\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\{a_n\}\) 和 \(a_n\) 有什么区别？</span></summary><p class="a">\(\{a_n\}\) 是整个数列，\(a_n\) 是第 \(n\) 项；语境清楚时讲义也用 \(a_n\) 指数列。</p></details></li>
+<li><details><summary><span class="q a-hint">数列 \(\{(-1)^n\}\) 对应的函数是什么？</span></summary><p class="a">\(f(n)=(-1)^n\)，取值在 \(\{-1,1\}\) 中。</p></details></li>
+<li><details><summary><span class="q a-hint">“数列的集合 \(\{a_n:n\in\mathbb N\}\)”和数列本身一样吗？</span></summary><p class="a">不一样：数列记录顺序和重复，值集不记。\(\{(-1)^n\}\) 的值集只有两个元素。</p></details></li>
+<li><details><summary><span class="q a-hint">这个定义和后面哪个概念直接相关？</span></summary><p class="a">子列（Def 19）：在下标上复合一个严格递增函数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="note-seq">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-13" data-card="def-13">
+<header class="card-head"><span class="card-label">Def 13</span><h3 class="card-title">数列极限</h3><div class="card-title-en en-only" lang="en">Limit of a sequence</div><div class="card-src">讲义 §2.1，p.15</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A sequence \(\{a_n\}\) converges to a number \(l\in\mathbb R\) if for every \(\epsilon\gt0\), there exists a natural number \(N\) such that \(|a_n-l|\lt\epsilon\) whenever \(n\ge N\). In this case, we call the sequence \(\{a_n\}\) convergent with the limit \(l\), and write \(a_n\to l\) as \(n\to\infty\) or \(\lim_{n\to\infty}a_n=l\).
+A sequence that fails to converge is said to diverge.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若对每个 \(\varepsilon\gt0\)，存在自然数 \(N\)，使得当 \(n\ge N\) 时 \(|a_n-l|\lt\varepsilon\)，则称 \(\{a_n\}\) 收敛于 \(l\in\mathbb R\)，记 \(\lim_{n\to\infty}a_n=l\)。不收敛的数列称为发散。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>量词顺序是“任意 \(\varepsilon\)，存在 \(N\)，对所有 \(n\ge N\)”：\(N\) 可以依赖 \(\varepsilon\)。写证明时通常先在草稿上从 \(|a_n-l|\lt\varepsilon\) 反推出 \(n\) 需要多大，再正式写出 \(N\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-15"><div class="ex-head">Example 15 <span class="muted">（p.15）</span></div><div class="orig" lang="en">Assume that \(a_n=C\) for all \(n\in\mathbb N\), where \(C\) is a constant. Show that \(\lim_{n\to\infty}a_n=C\).</div></div>
+<div class="ex-item" id="ex-16"><div class="ex-head">Example 16 <span class="muted">（p.15）</span></div><div class="orig" lang="en">Prove that \(\lim_{n\to\infty}\frac1n=0\) from the definition.</div></div>
+<div class="ex-item" id="ex-17"><div class="ex-head">Example 17 <span class="muted">（p.15）</span></div><div class="orig" lang="en">Show that \(\lim_{n\to\infty}\frac1{\ln n}=0\).</div></div>
+<div class="ex-item" id="ex-18"><div class="ex-head">Example 18 <span class="muted">（p.16）</span></div><div class="orig" lang="en">Show that the sequence \(\{(-1)^n\}\) diverges.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 15</div><div class="analysis">\(|a_n-C|=0\lt\varepsilon\) 对所有 \(n\) 成立，任取 \(N=1\)。说明 \(N\) 有时根本不依赖 \(\varepsilon\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 16</div><div class="analysis">草稿：要 \(\frac1n\lt\varepsilon\)，即 \(n\gt\frac1\varepsilon\)。正式写：由阿基米德性质取 \(N\gt\frac1\varepsilon\)，则 \(n\ge N\) 时 \(|\frac1n-0|\le\frac1N\lt\varepsilon\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 17</div><div class="analysis">要 \(\frac1{\ln n}\lt\varepsilon\)，即 \(n\gt e^{1/\varepsilon}\)。取 \(N\gt e^{1/\varepsilon}\)（且 \(N\ge2\) 保证 \(\ln n\gt0\)）。</div></div>
+<div class="ex-item"><div class="ex-head">Example 18</div><div class="analysis">反证：设极限为 \(l\)，取 \(\varepsilon=1\)，则相邻两项 \(1\) 和 \(-1\) 都在 \((l-1,l+1)\) 内，得 \(2=|1-(-1)|\lt2\)，矛盾。也可用例 31 的子列方法。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">定义里 \(N\) 可以依赖什么？</span></summary><p class="a">可以依赖 \(\varepsilon\)（以及数列和 \(l\)），但不能依赖 \(n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">“\(a_n\) 不收敛于 \(l\)”怎么写？</span></summary><p class="a">存在 \(\varepsilon_0\gt0\)，对每个 \(N\) 都有某个 \(n\ge N\) 使 \(|a_n-l|\ge\varepsilon_0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">证明 \(\frac1n\to0\) 时怎样选 \(N\)？</span></summary><p class="a">由阿基米德性质取 \(N\gt\frac1\varepsilon\)，则 \(n\ge N\) 时 \(\frac1n\le\frac1N\lt\varepsilon\)。</p></details></li>
+<li><details><summary><span class="q a-hint">改变数列的前有限项会影响极限吗？</span></summary><p class="a">不会，定义只关心 \(n\ge N\) 的项。</p></details></li>
+<li><details><summary><span class="q a-hint">“发散”包括哪些情况？</span></summary><p class="a">所有不收敛的情况，包括发散到 \(\pm\infty\)（Def 14）和像 \((-1)^n\) 那样振荡。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-13">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-14" data-card="def-14">
+<header class="card-head"><span class="card-label">Def 14</span><h3 class="card-title">发散到 \(\infty\)</h3><div class="card-title-en en-only" lang="en">Divergence to ∞</div><div class="card-src">讲义 §2.2，p.16</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(\{a_n\}\) be a sequence of real numbers. We say that \(\{a_n\}\) diverges to \(\infty\) and write \(\lim_{n\to\infty}a_n=\infty\) or \(a_n\to\infty\) as \(n\to\infty\), if for every positive number \(M\) there is a natural number \(N\) such that \(x_n\gt M\) for all \(n\ge N\). Likewise, we say that \(\{a_n\}\) diverges to \(-\infty\) and write \(\lim_{n\to\infty}a_n=-\infty\) or \(a_n\to-\infty\) as \(n\to\infty\), if for every negative number \(M\) there is a natural number \(N\) such that \(x_n\lt M\) for all \(n\ge N\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若对每个正数 \(M\) 存在 \(N\)，使 \(n\ge N\) 时 \(a_n\gt M\)，称 \(\{a_n\}\) 发散到 \(\infty\)；若对每个负数 \(M\) 存在 \(N\)，使 \(n\ge N\) 时 \(a_n\lt M\)，称发散到 \(-\infty\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>结构与 Def 13 相同，只是把“\(|a_n-l|\lt\varepsilon\)”换成“\(a_n\gt M\)”。注意讲义原文在这里混用了 \(a_n\) 和 \(x_n\)，指的是同一个数列。发散到 \(\infty\) 仍属于“发散”，不是收敛。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-19"><div class="ex-head">Example 19 <span class="muted">（p.16）</span></div><div class="orig" lang="en">Prove \(\frac{n^2+1}{n+1}\to\infty\) as \(n\to\infty\) from the definition.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 19</div><div class="analysis">放缩：\(n\ge1\) 时 \(\frac{n^2+1}{n+1}\gt\frac{n^2}{2n}=\frac n2\)。对任意 \(M\gt0\) 取 \(N\gt2M\)，则 \(n\ge N\) 时该项 \(\gt M\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(a_n\to\infty\) 的量词结构？</span></summary><p class="a">\(\forall M\gt0\ \exists N\ \forall n\ge N:\ a_n\gt M\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(a_n\to\infty\) 算收敛吗？</span></summary><p class="a">不算。\(\infty\) 不是实数，这是发散的一种。</p></details></li>
+<li><details><summary><span class="q a-hint">无界数列一定发散到 \(\infty\) 吗？</span></summary><p class="a">不一定，例如 \(0,2,0,4,0,6,\dots\)（例 30）无界但不趋于 \(\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">证明 \(\frac{n^2+1}{n+1}\to\infty\) 的常用手法？</span></summary><p class="a">放缩：\(\frac{n^2+1}{n+1}\ge\frac{n^2}{2n}=\frac n2\)，取 \(N\gt2M\)。</p></details></li>
+<li><details><summary><span class="q a-hint">原文中的 \(x_n\) 是什么？</span></summary><p class="a">就是 \(a_n\)，讲义在这条定义里换了字母。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-14">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="seq-limits" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="seq-properties" data-section="seq-properties">
+        <header class="station-head">
+          <div class="meta"><span>站 06</span><span>§2.3</span><span>p.16–18</span><span>课件 L2 p.18, p.19, p.20</span></div>
+          <h2>唯一性、有界性与四则运算</h2>
+          <div class="en-title en-only" lang="en">Uniqueness, boundedness and arithmetic</div>
+          <p class="station-q">收敛列还具有哪些运算性质？</p>
+        </header>
+<article class="card card-kind-Theorem" id="thm-10" data-card="thm-10">
+<header class="card-head"><span class="card-label">Thm 10</span><h3 class="card-title">极限唯一</h3><div class="card-title-en en-only" lang="en">Uniqueness</div><div class="card-src">讲义 §2.3，p.16</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If \(\lim_{n\to\infty}x_n=A\) and \(\lim_{n\to\infty}x_n=B\) for some real numbers \(A,B\), then \(A=B\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\lim x_n=A\) 且 \(\lim x_n=B\)（\(A,B\in\mathbb R\)），则 \(A=B\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>标准证法：任取 \(\varepsilon\gt0\)，对 \(\frac\varepsilon2\) 分别取 \(N_1,N_2\)，当 \(n\ge\max\{N_1,N_2\}\) 时 \(|A-B|\le|A-x_n|+|x_n-B|\lt\varepsilon\)；\(\varepsilon\) 任意，所以 \(A=B\)。这是“\(\varepsilon/2\) 技巧”的第一次出现。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">为什么要取 \(\max\{N_1,N_2\}\)？</span></summary><p class="a">让两个不等式同时成立。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么各取 \(\frac\varepsilon2\)？</span></summary><p class="a">三角不等式把两段相加，总和才能小于 \(\varepsilon\)。</p></details></li>
+<li><details><summary><span class="q a-hint">由“\(|A-B|\lt\varepsilon\) 对所有 \(\varepsilon\gt0\)”怎样得到 \(A=B\)？</span></summary><p class="a">若 \(A\neq B\)，取 \(\varepsilon=|A-B|\) 得矛盾。</p></details></li>
+<li><details><summary><span class="q a-hint">这条定理保证了什么记号合法？</span></summary><p class="a">\(\lim x_n\) 指的是唯一的数，所以可以写等号。</p></details></li>
+<li><details><summary><span class="q a-hint">对发散到 \(\infty\) 的数列有类似结论吗？</span></summary><p class="a">有：一个数列不能同时趋于 \(\infty\) 和某个实数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-10">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-15" data-card="def-15">
+<header class="card-head"><span class="card-label">Def 15</span><h3 class="card-title">有界数列</h3><div class="card-title-en en-only" lang="en">Bounded sequence</div><div class="card-src">讲义 §2.3，p.17</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A sequence \(\{a_n\}\) is bounded if there is a real number \(M\gt0\) such that \(|a_n|\le M\ \forall n\in\mathbb N\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若存在实数 \(M\gt0\) 使所有 \(n\) 满足 \(|a_n|\le M\)，称 \(\{a_n\}\) 有界。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>有界 = 同时有上界和下界；一个 \(M\) 管住全部项。否定形式：对任意 \(M\gt0\)，存在 \(n\) 使 \(|a_n|\gt M\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">有界的量词结构？</span></summary><p class="a">\(\exists M\gt0\ \forall n:\ |a_n|\le M\)。</p></details></li>
+<li><details><summary><span class="q a-hint">无界怎么写？</span></summary><p class="a">\(\forall M\gt0\ \exists n:\ |a_n|\gt M\)。</p></details></li>
+<li><details><summary><span class="q a-hint">有界与“有上界且有下界”等价吗？</span></summary><p class="a">等价：若 \(m\le a_n\le K\)，取 \(M=\max\{|m|,|K|,1\}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\{(-1)^n\}\) 有界吗？</span></summary><p class="a">有界（\(M=1\)），但不收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">这个概念下一步用在哪？</span></summary><p class="a">收敛必有界（Thm 11），以及单调收敛定理（Thm 14）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-15">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-11" data-card="thm-11">
+<header class="card-head"><span class="card-label">Thm 11</span><h3 class="card-title">收敛数列有界</h3><div class="card-title-en en-only" lang="en">Boundedness property</div><div class="card-src">讲义 §2.3，p.17</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Every convergent sequence is bounded.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>每个收敛数列都有界。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>取 \(\varepsilon=1\)：存在 \(N\)，\(n\ge N\) 时 \(|a_n|\lt|l|+1\)；前面有限项 \(a_1,\dots,a_{N-1}\) 取最大绝对值。令 \(M\) 为这些数的最大值即可。逆命题不成立。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">证明中为什么取 \(\varepsilon=1\)？</span></summary><p class="a">任意固定的正数都可以，1 最方便。</p></details></li>
+<li><details><summary><span class="q a-hint">前有限项怎么处理？</span></summary><p class="a">有限个数总有最大绝对值，并入 \(M\)。</p></details></li>
+<li><details><summary><span class="q a-hint">逆命题成立吗？</span></summary><p class="a">不成立：\((-1)^n\) 有界但发散。</p></details></li>
+<li><details><summary><span class="q a-hint">它的逆否命题是什么？</span></summary><p class="a">无界数列必发散，即 Cor 2。</p></details></li>
+<li><details><summary><span class="q a-hint">哪里会用到“收敛则有界”？</span></summary><p class="a">Thm 12(b) 乘积极限的证明里需要 \(\{x_n\}\) 有界。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-11">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Corollary" id="cor-2" data-card="cor-2">
+<header class="card-head"><span class="card-label">Cor 2</span><h3 class="card-title">无界必发散</h3><div class="card-title-en en-only" lang="en">Unbounded ⇒ divergent</div><div class="card-src">讲义 §2.3，p.17</div></header>
+<section class="blk"><div class="blk-h"><h4>推论精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>An unbounded sequence must diverge.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>无界数列一定发散。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>Thm 11 的逆否命题。判断发散时，若能证明无界，就不用找“极限是什么”。例 20 用它证明调和部分和发散。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-20"><div class="ex-head">Example 20 <span class="muted">（p.17）</span></div><div class="orig" lang="en">Show the sequence \(\{s_n\}\) defined by \(s_n=\sum_{k=1}^{n}\frac1k\ \forall n\in\mathbb N\) diverges.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 20</div><div class="analysis">分组：\(\frac13+\frac14\ge2\cdot\frac14\)，\(\frac15+\cdots+\frac18\ge4\cdot\frac18\)……得 \(s_{2^n}\ge1+\frac n2\)，所以 \(\{s_n\}\) 无界，由 Cor 2 发散。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">它与 Thm 11 的逻辑关系？</span></summary><p class="a">逆否命题，二者等价。</p></details></li>
+<li><details><summary><span class="q a-hint">例 20 是怎样用它的？</span></summary><p class="a">证明 \(s_{2^n}\ge1+\frac n2\)，所以 \(\{s_n\}\) 无界，从而发散。</p></details></li>
+<li><details><summary><span class="q a-hint">“发散”能推出“无界”吗？</span></summary><p class="a">不能，\((-1)^n\) 是反例。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样证明一个数列无界？</span></summary><p class="a">对任意 \(M\) 找到一项 \(|a_n|\gt M\)，常用一串子列的下界放缩。</p></details></li>
+<li><details><summary><span class="q a-hint">无界数列一定发散到 \(\infty\) 或 \(-\infty\) 吗？</span></summary><p class="a">不一定，见例 30。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="cor-2">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-12" data-card="thm-12">
+<header class="card-head"><span class="card-label">Thm 12</span><h3 class="card-title">极限的四则运算</h3><div class="card-title-en en-only" lang="en">Arithmetic operations on limits</div><div class="card-src">讲义 §2.3，p.18</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose that \(\{x_n\}\) and \(\{y_n\}\) are convergent sequences and \(C\) is a real number.
+(a) \(\lim_{n\to\infty}(x_n+y_n)=\lim_{n\to\infty}x_n+\lim_{n\to\infty}y_n\).
+(b) \(\lim_{n\to\infty}(x_ny_n)=(\lim_{n\to\infty}x_n)\times(\lim_{n\to\infty}y_n)\). In particular, we have, for any constant \(C\), \(\lim_{n\to\infty}(Cx_n)=C\left(\lim_{n\to\infty}x_n\right)\) and \(\lim_{n\to\infty}(x_n-y_n)=\lim_{n\to\infty}x_n-\lim_{n\to\infty}y_n\).
+(c) If \(y_n\neq0\) for all \(n\in\mathbb N\) and \(\lim_{n\to\infty}y_n\neq0\), then \(\lim_{n\to\infty}\frac{x_n}{y_n}=\frac{\lim_{n\to\infty}x_n}{\lim_{n\to\infty}y_n}\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\{x_n\},\{y_n\}\) 收敛，\(C\) 为实数。(a) 和的极限等于极限的和；(b) 积的极限等于极限的积，特别地 \(\lim Cx_n=C\lim x_n\)，\(\lim(x_n-y_n)=\lim x_n-\lim y_n\)；(c) 若 \(y_n\neq0\) 且 \(\lim y_n\neq0\)，商的极限等于极限的商。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>前提是两个数列都<strong>收敛</strong>。(b) 的证明要把 \(x_ny_n-AB\) 拆成 \(x_n(y_n-B)+B(x_n-A)\)，并用 Thm 11 的有界性。(c) 要求分母极限非零。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-21"><div class="ex-head">Example 21 <span class="muted">（p.18）</span></div><div class="orig" lang="en">Find the limit of the sequence \(\left\{\frac{3n^2+2n+9}{6n^2+4n+6}\right\}\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 21</div><div class="analysis">分子分母同除以 \(n^2\)：\(\frac{3+\frac2n+\frac9{n^2}}{6+\frac4n+\frac6{n^2}}\)，各部分都收敛且分母极限 \(6\neq0\)，由 Thm 12 得极限 \(\frac12\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">使用本定理前必须先确认什么？</span></summary><p class="a">\(\{x_n\},\{y_n\}\) 都收敛（极限是实数）。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 的关键拆分是什么？</span></summary><p class="a">\(x_ny_n-AB=x_n(y_n-B)+B(x_n-A)\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 的证明为什么要用 Thm 11？</span></summary><p class="a">需要 \(|x_n|\le M\) 来控制 \(x_n(y_n-B)\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(c) 为什么要求 \(\lim y_n\neq0\)？</span></summary><p class="a">否则商的极限可能不存在或不是有限数。</p></details></li>
+<li><details><summary><span class="q a-hint">\(x_n=n,\ y_n=-n\) 能用 (a) 吗？</span></summary><p class="a">不能，它们不收敛；虽然 \(x_n+y_n=0\to0\)，但不能写成“\(\infty-\infty\)”。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-12">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="seq-properties" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="squeeze-null" data-section="squeeze-null">
+        <header class="station-head">
+          <div class="meta"><span>站 07</span><span>§2.4–§2.5</span><span>p.19–21</span></div>
+          <h2>夹逼定理与常用无穷小列</h2>
+          <div class="en-title en-only" lang="en">The squeeze theorem and null sequences</div>
+          <p class="station-q">怎样用两边的共同极限迫使中间列就范？</p>
+        </header>
+<article class="card card-kind-Lemma" id="lemma-3" data-card="lemma-3">
+<header class="card-head"><span class="card-label">Lemma 3</span><h3 class="card-title">极限保号</h3><div class="card-title-en en-only" lang="en">Limits preserve non-negativity</div><div class="card-src">讲义 §2.4，p.19</div></header>
+<section class="blk"><div class="blk-h"><h4>引理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose that \(\{a_n\}\) is convergent sequence and \(a_n\ge0\) for all \(n\). Then \(\lim_{n\to\infty}a_n\ge0\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\{a_n\}\) 收敛且所有 \(a_n\ge0\)，则 \(\lim a_n\ge0\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>反证：若 \(l\lt0\)，取 \(\varepsilon=-l\gt0\)，则足够大的 \(n\) 满足 \(a_n\lt l+\varepsilon=0\)，矛盾。注意严格不等号不保留：\(a_n=\frac1n\gt0\)，极限却是 \(0\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">反证时取什么 \(\varepsilon\)？</span></summary><p class="a">\(\varepsilon=-l\)（或 \(\frac{-l}{2}\)）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(a_n\gt0\) 能推出 \(\lim a_n\gt0\) 吗？</span></summary><p class="a">不能，\(\frac1n\) 是反例。</p></details></li>
+<li><details><summary><span class="q a-hint">条件“所有 \(n\)”可以放宽吗？</span></summary><p class="a">可以放宽为“从某项起 \(a_n\ge0\)”，前有限项不影响极限。</p></details></li>
+<li><details><summary><span class="q a-hint">它推出了哪个推论？</span></summary><p class="a">Cor 3：\(x_n\le y_n\Rightarrow\lim x_n\le\lim y_n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么要假设收敛？</span></summary><p class="a">本引理只比较极限的符号，极限必须先存在。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="lemma-3">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Corollary" id="cor-3" data-card="cor-3">
+<header class="card-head"><span class="card-label">Cor 3</span><h3 class="card-title">极限保序</h3><div class="card-title-en en-only" lang="en">Order is preserved in the limit</div><div class="card-src">讲义 §2.4，p.19</div></header>
+<section class="blk"><div class="blk-h"><h4>推论精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose that \(\{x_n\}\) and \(\{y_n\}\) are convergent sequences and \(x_n\le y_n\) for all \(n\). Then \(\lim_{n\to\infty}x_n\le\lim_{n\to\infty}y_n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(\{x_n\},\{y_n\}\) 收敛且 \(x_n\le y_n\)，则 \(\lim x_n\le\lim y_n\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>对 \(a_n=y_n-x_n\ge0\) 用 Lemma 3，并用 Thm 12 的减法法则。同样，严格不等号在极限下可能变成等号。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">怎样由 Lemma 3 推出？</span></summary><p class="a">令 \(a_n=y_n-x_n\ge0\)，\(\lim a_n=\lim y_n-\lim x_n\ge0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">用到了 Thm 12 的哪部分？</span></summary><p class="a">差的极限等于极限的差。</p></details></li>
+<li><details><summary><span class="q a-hint">\(x_n\lt y_n\) 能推出 \(\lim x_n\lt\lim y_n\) 吗？</span></summary><p class="a">不能，例如 \(x_n=0,\ y_n=\frac1n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">和夹逼定理（Thm 13）的区别？</span></summary><p class="a">本推论要求两个数列都已收敛；夹逼定理可以推出中间数列收敛。</p></details></li>
+<li><details><summary><span class="q a-hint">常见用法？</span></summary><p class="a">在不等式两边取极限，比较极限大小。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="cor-3">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-13" data-card="thm-13">
+<header class="card-head"><span class="card-label">Thm 13</span><h3 class="card-title">夹逼定理</h3><div class="card-title-en en-only" lang="en">Sandwich / Squeeze</div><div class="card-src">讲义 §2.4，p.19</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose that \(\{x_n\}\) and \(\{y_n\}\) are convergent sequences such that \(\lim_{n\to\infty}x_n=\lim_{n\to\infty}y_n\) and \(x_n\le z_n\le y_n\) for all \(n\). Then \(\{z_n\}\) converges, and \(\lim_{n\to\infty}x_n=\lim_{n\to\infty}z_n=\lim_{n\to\infty}y_n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\{x_n\},\{y_n\}\) 收敛且极限相同，\(x_n\le z_n\le y_n\)，则 \(\{z_n\}\) 收敛，且三者极限相等。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>和 Cor 3 不同，这里<strong>不需要</strong>事先知道 \(z_n\) 收敛，这是结论的一部分。证法：\(l-\varepsilon\lt x_n\le z_n\le y_n\lt l+\varepsilon\)。用法上关键是找上下两条“夹板”。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-22"><div class="ex-head">Example 22 <span class="muted">（p.19）</span></div><div class="orig" lang="en">Let \(\theta\) be some real number. Find the limit of the sequence \(\{x_n\}\), where \(x_n=\frac{\sin n\theta}{n}\).</div></div>
+<div class="ex-item" id="ex-23"><div class="ex-head">Example 23 <span class="muted">（p.19）</span></div><div class="orig" lang="en">Find the limit \(\lim_{n\to\infty}\frac{2^n}{n!}\).</div></div>
+<div class="ex-item" id="ex-24"><div class="ex-head">Example 24 <span class="muted">（p.20）</span></div><div class="orig" lang="en">Let \(x_n=\frac{n!}{n^n}\). Find \(\lim_{n\to\infty}x_n\).</div></div>
+<div class="ex-item" id="ex-25"><div class="ex-head">Example 25 <span class="muted">（p.20）</span></div><div class="orig" lang="en">Let \(x_n=\sqrt[n]{n}\). Find the limit \(\lim_{n\to\infty}x_n\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 22</div><div class="analysis">\(|\sin n\theta|\le1\)，所以 \(-\frac1n\le x_n\le\frac1n\)，两边都趋于 \(0\)，由夹逼定理极限为 \(0\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 23</div><div class="analysis">\(\frac{2^n}{n!}=\frac21\cdot\frac22\cdot\frac23\cdots\frac2n\le2\cdot\frac2n=\frac4n\)（\(n\ge2\)），夹在 \(0\) 和 \(\frac4n\) 之间，极限为 \(0\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 24</div><div class="analysis">\(\frac{n!}{n^n}=\frac1n\cdot\frac2n\cdots\frac nn\le\frac1n\)，所以 \(0\lt x_n\le\frac1n\)，极限为 \(0\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 25</div><div class="analysis">令 \(x_n=1+h_n\)，\(h_n\ge0\)。二项式展开 \(n=(1+h_n)^n\ge\frac{n(n-1)}2h_n^2\)，得 \(0\le h_n\le\sqrt{\frac2{n-1}}\)，夹逼得 \(x_n\to1\)。讲义还指出由此可得 \(a^{1/n}\to1\)（\(a\gt0\)）。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">定理的三个前提？</span></summary><p class="a">\(x_n,y_n\) 收敛；极限相等；\(x_n\le z_n\le y_n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">需要先知道 \(z_n\) 收敛吗？</span></summary><p class="a">不需要，这正是结论。</p></details></li>
+<li><details><summary><span class="q a-hint">证明的核心不等式？</span></summary><p class="a">\(l-\varepsilon\lt x_n\le z_n\le y_n\lt l+\varepsilon\)，对 \(n\) 足够大。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\frac{\sin n\theta}{n}\) 用什么夹？</span></summary><p class="a">\(-\frac1n\le\frac{\sin n\theta}{n}\le\frac1n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">若两边极限不相等会怎样？</span></summary><p class="a">只能推出 \(z_n\) 的极限（若存在）介于两者之间，不能保证收敛。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-13">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Note" id="note-null" data-card="note-null">
+<header class="card-head"><span class="card-label">§2.5 正文</span><h3 class="card-title">零数列</h3><div class="card-title-en en-only" lang="en">Null sequences</div><div class="card-src">讲义 §2.5，p.20（未编号内容）</div></header>
+<section class="blk"><div class="blk-h"><h4>正文精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A sequence \(\{a_n\}\) of real numbers is called a null sequence if \(a_n\to0\) as \(n\to\infty\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(a_n\to0\)，称 \(\{a_n\}\) 为零数列（无穷小数列）。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义未编号的定义。例 26 列出六个常用零数列，结论是增长速度：阶乘 \(\gg\) 指数 \(\gg\) 多项式。这些结论在比较判别法、比值判别法中反复使用。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-26"><div class="ex-head">Example 26 <span class="muted">（p.20）</span></div><div class="orig" lang="en">(Common null sequences) Prove the following assertions.
+(i) If \(s\gt0\) then \(\frac1{n^s}\to0\) as \(n\to\infty\).
+(ii) If \(|\lambda|\lt1\) then \(\lambda^n\to0\) as \(n\to\infty\).
+(iii) If \(s\in\mathbb R\) and \(|\lambda|\gt1\) then \(\frac{n^s}{\lambda^n}\to0\) as \(n\to\infty\).
+(iv) If \(s\in\mathbb R\) then \(\frac{n^s}{n!}\to0\) as \(n\to\infty\).
+(v) If \(\lambda\in\mathbb R\) then \(\frac{\lambda^n}{n!}\to0\) as \(n\to\infty\).
+(vi) We have \(\frac{n!}{n^n}\to0\) as \(n\to\infty\).
+The above example asserts that the factorial growth (\(n!\)) beats the exponential growth (\(\lambda^n\) for some \(\lambda\gt0\)), which beats the polynomial growth (\(n^s\) for some \(s\gt0\)).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 26</div><div class="analysis">(i) 取 \(N\gt\varepsilon^{-1/s}\)；(ii) 写 \(|\lambda|=\frac1{1+h}\)，用 Bernoulli 不等式；(iii) 见例 27；(iv)(v) 与例 23 同样的“后面因子越来越小”放缩；(vi) 即例 24。记住结论比记住每个证明更重要。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">零数列的定义？</span></summary><p class="a">极限为 \(0\) 的数列。</p></details></li>
+<li><details><summary><span class="q a-hint">\(a_n\to l\) 能和零数列联系起来吗？</span></summary><p class="a">可以：\(a_n\to l\) 当且仅当 \(a_n-l\) 是零数列。</p></details></li>
+<li><details><summary><span class="q a-hint">例 26 的结论如何概括增长速度？</span></summary><p class="a">\(n!\) 快于 \(\lambda^n\)（\(\lambda\gt0\)），\(\lambda^n\)（\(|\lambda|\gt1\)）快于 \(n^s\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(|\lambda|\lt1\) 时 \(\lambda^n\) 的极限？</span></summary><p class="a">\(0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">这些结论之后在哪里用？</span></summary><p class="a">级数判别（比值、根值）、幂级数收敛半径。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="note-null">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="squeeze-null" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="monotone-e" data-section="monotone-e">
+        <header class="station-head">
+          <div class="meta"><span>站 08</span><span>§2.6–§2.7</span><span>p.21–23</span></div>
+          <h2>单调收敛与自然常数 e</h2>
+          <div class="en-title en-only" lang="en">Monotone convergence and the constant e</div>
+          <p class="station-q">怎样不预先猜出极限值就断定收敛？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-16" data-card="def-16">
+<header class="card-head"><span class="card-label">Def 16</span><h3 class="card-title">严格递增 / 递减</h3><div class="card-title-en en-only" lang="en">Strictly increasing / decreasing</div><div class="card-src">讲义 §2.6，p.21</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A sequence \(\{x_n\}\) is (strictly) increasing if \(x_n\lt x_{n+1}\) holds for all \(n\in\mathbb N\). A sequence \(\{y_n\}\) is (strictly) decreasing if \(y_n\gt y_{n+1}\) holds for all \(n\in\mathbb N\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若对所有 \(n\) 有 \(x_n\lt x_{n+1}\)，称 \(\{x_n\}\) （严格）递增；若 \(y_n\gt y_{n+1}\)，称（严格）递减。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义的“increasing”指<strong>严格</strong>递增；“不减”另有名字（Def 17）。判断时常看 \(x_{n+1}-x_n\) 的符号，或正数列看 \(\frac{x_{n+1}}{x_n}\) 与 \(1\) 的大小。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">讲义的 increasing 是严格的吗？</span></summary><p class="a">是，要求 \(x_n\lt x_{n+1}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">常用的判断方法？</span></summary><p class="a">看 \(x_{n+1}-x_n\) 的符号，或对正数列看比值与 \(1\) 的大小。</p></details></li>
+<li><details><summary><span class="q a-hint">常数列是递增的吗？</span></summary><p class="a">不是（不严格），但它是不减的（Def 17）。</p></details></li>
+<li><details><summary><span class="q a-hint">严格递增和单调的关系？</span></summary><p class="a">严格递增一定不减，因此是单调数列。</p></details></li>
+<li><details><summary><span class="q a-hint">Stolz 定理对 \(y_n\) 要求什么？</span></summary><p class="a">严格递增且趋于 \(\infty\)（Thm 16）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-16">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-17" data-card="def-17">
+<header class="card-head"><span class="card-label">Def 17</span><h3 class="card-title">不减、不增、单调</h3><div class="card-title-en en-only" lang="en">Non-decreasing, non-increasing, monotone</div><div class="card-src">讲义 §2.6，p.21</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A sequence \(\{x_n\}\) is non-decreasing if \(x_n\le x_{n+1}\) holds for all \(n\in\mathbb N\). A sequence \(\{y_n\}\) is non-increasing if \(y_n\ge y_{n+1}\) holds for all \(n\in\mathbb N\). Non-increasing sequences and non-decreasing sequences are both referred to as monotone sequences.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(x_n\le x_{n+1}\) 对所有 \(n\) 成立，称不减；若 \(y_n\ge y_{n+1}\)，称不增。不减与不增的数列统称单调数列。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>“单调”在讲义里是不严格的：允许相邻项相等。单调收敛定理（Thm 14）就是对这种单调数列说的。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">单调数列包括哪两类？</span></summary><p class="a">不减数列和不增数列。</p></details></li>
+<li><details><summary><span class="q a-hint">常数列单调吗？</span></summary><p class="a">单调，它既不减也不增。</p></details></li>
+<li><details><summary><span class="q a-hint">严格递增数列是单调的吗？</span></summary><p class="a">是，它是不减的。</p></details></li>
+<li><details><summary><span class="q a-hint">\((-1)^n\) 单调吗？</span></summary><p class="a">不单调。</p></details></li>
+<li><details><summary><span class="q a-hint">这个定义最直接用在哪？</span></summary><p class="a">单调收敛定理（Thm 14）和 Thm 18（每个数列有单调子列）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-17">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-14" data-card="thm-14">
+<header class="card-head"><span class="card-label">Thm 14</span><h3 class="card-title">单调收敛定理</h3><div class="card-title-en en-only" lang="en">Monotone convergence theorem</div><div class="card-src">讲义 §2.6，p.21</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose that \(\{x_n\}\) is a monotone sequence. Then, \(\{x_n\}\) is convergent if and only if \(\{x_n\}\) is bounded.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\{x_n\}\) 是单调数列，则 \(\{x_n\}\) 收敛当且仅当它有界。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>“当且仅当”有前提：数列<strong>单调</strong>。必要性就是 Thm 11；充分性用最小上界性质：不减有界时 \(x_n\to\sup_n x_n\)。好处是不必先知道极限的值。<br>注：v2 中“monotone + bounded ⇔ convergent”的压缩写法遗漏了“单调”这一前提，这里按讲义原文陈述。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-27"><div class="ex-head">Example 27 <span class="muted">（p.21）</span></div><div class="orig" lang="en">Show that if \(s\in\mathbb R\) and \(|\lambda|\gt1\) then \(\frac{n^s}{\lambda^n}\to0\) as \(n\to\infty\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 27</div><div class="analysis">讲义思路：只需对大于 \(s\) 的正整数 \(M\) 证明。令 \(\mu=|\lambda|\)，\(a_n=\frac{n^M}{\mu^n}\)，则 \(\frac{a_{n+1}}{a_n}=\frac1\mu(1+\frac1n)^M\)，从某个 \(N\) 起小于 \(1\)，所以 \(\{a_n\}_{n\gt N}\) 递减且有下界 \(0\)，由单调收敛定理收敛到某个 \(a\)；在 \(a_{n+1}=\frac1\mu\frac{(n+1)^M}{n^M}a_n\) 两边取极限得 \(a=\frac a\mu\)，故 \(a=0\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">定理的前提是什么？</span></summary><p class="a">数列单调。</p></details></li>
+<li><details><summary><span class="q a-hint">不减有界时极限是什么？</span></summary><p class="a">\(\sup\{x_n:n\in\mathbb N\}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">充分性的证明用到哪条公理性质？</span></summary><p class="a">\(\mathbb R\) 的最小上界性质。</p></details></li>
+<li><details><summary><span class="q a-hint">去掉“单调”还成立吗？</span></summary><p class="a">“收敛 ⇒ 有界”成立，“有界 ⇒ 收敛”不成立，如 \((-1)^n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">它在讲义里马上用于什么？</span></summary><p class="a">证明 \((1+\frac1n)^n\) 收敛（Thm 15），从而定义 \(e\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-14">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-15" data-card="thm-15">
+<header class="card-head"><span class="card-label">Thm 15</span><h3 class="card-title">\((1+\frac1n)^n\) 收敛</h3><div class="card-title-en en-only" lang="en">Convergence of (1+1/n)^n</div><div class="card-src">讲义 §2.7，p.21</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>The sequence \(\{x_n\}\) defined by \(x_n=\left(1+\frac1n\right)^n\ \forall n\in\mathbb N\) is convergent.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>数列 \(x_n=(1+\frac1n)^n\) 收敛。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义证法：用 Bernoulli 不等式证明 \(x_n\) 递增、\(y_n=(1+\frac1n)^{n+1}\) 递减，且 \(2=x_1\le x_n\le y_n\le y_1=4\)；由单调收敛定理二者都收敛，又 \(y_n=x_n(1+\frac1n)\)，极限相同。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">辅助数列 \(y_n\) 是什么？</span></summary><p class="a">\(y_n=(1+\frac1n)^{n+1}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">证明单调性用到哪个不等式？</span></summary><p class="a">Bernoulli 不等式。</p></details></li>
+<li><details><summary><span class="q a-hint">\(x_n\) 的上界是多少？</span></summary><p class="a">\(x_n\le y_n\le y_1=4\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(x_n,y_n\) 极限相同？</span></summary><p class="a">\(y_n=x_n(1+\frac1n)\)，而 \(1+\frac1n\to1\)。</p></details></li>
+<li><details><summary><span class="q a-hint">这个极限后来叫什么？</span></summary><p class="a">自然常数 \(e\)（Def 18）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-15">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-18" data-card="def-18">
+<header class="card-head"><span class="card-label">Def 18</span><h3 class="card-title">自然常数 \(e\)</h3><div class="card-title-en en-only" lang="en">Natural exponent e</div><div class="card-src">讲义 §2.7，p.22</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>The limit \(e:=\lim_{n\to\infty}\left(1+\frac1n\right)^n\) is called the natural exponent (or exponential constant).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>极限 \(e:=\lim_{n\to\infty}(1+\frac1n)^n\) 称为自然常数（指数常数）。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义用复利解释：年利率 100%，一年复利 \(n\) 次，年底本息为 \((1+\frac1n)^n\)；连续复利对应 \(e\)。由 Thm 15 的证明还得到 \((1+\frac1n)^n\lt e\lt(1+\frac1n)^{n+1}\)，进而得 Lemma 4。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">为什么这个定义是合法的？</span></summary><p class="a">因为 Thm 15 已证明极限存在。</p></details></li>
+<li><details><summary><span class="q a-hint">复利解释中 \(n\) 表示什么？</span></summary><p class="a">一年内计息的次数。</p></details></li>
+<li><details><summary><span class="q a-hint">\(e\) 介于哪两个数之间？</span></summary><p class="a">\(2\lt e\le 4\)；更精确地 \(x_n\lt e\lt y_n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(e\) 和 Lemma 4 的关系？</span></summary><p class="a">由 \(x_n\lt e\lt y_n\) 取对数得 \(\frac1{n+1}\lt\ln(1+\frac1n)\lt\frac1n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">按月复利的值大约是多少？</span></summary><p class="a">\((1+\frac1{12})^{12}\approx2.613\)（讲义数值）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-18">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Lemma" id="lemma-4" data-card="lemma-4">
+<header class="card-head"><span class="card-label">Lemma 4</span><h3 class="card-title">\(\ln(1+\frac1n)\) 的估计</h3><div class="card-title-en en-only" lang="en">Bounds for ln(1+1/n)</div><div class="card-src">讲义 §2.7，p.22</div></header>
+<section class="blk"><div class="blk-h"><h4>引理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>For \(n\in\mathbb N\), \(\frac1{n+1}\lt\ln\left(1+\frac1n\right)\lt\frac1n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>对 \(n\in\mathbb N\)，\(\frac1{n+1}\lt\ln(1+\frac1n)\lt\frac1n\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义说由 Thm 15 的证明推出：\((1+\frac1n)^n\lt e\lt(1+\frac1n)^{n+1}\)，两边取自然对数即得。它常用来估计调和数 \(\sum\frac1k\) 与 \(\ln n\) 的差。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">从哪个不等式取对数？</span></summary><p class="a">\((1+\frac1n)^n\lt e\lt(1+\frac1n)^{n+1}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">取对数后左边得到什么？</span></summary><p class="a">\(n\ln(1+\frac1n)\lt1\)，即 \(\ln(1+\frac1n)\lt\frac1n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">右边得到什么？</span></summary><p class="a">\(1\lt(n+1)\ln(1+\frac1n)\)。</p></details></li>
+<li><details><summary><span class="q a-hint">对 \(k=1,\dots,n\) 求和可以得到什么？</span></summary><p class="a">\(\ln(n+1)\lt\sum_{k=1}^n\frac1k\)，再次说明调和级数发散。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么不等号是严格的？</span></summary><p class="a">因为 \(x_n\) 严格递增、\(y_n\) 严格递减，\(e\) 严格夹在中间。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="lemma-4">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="monotone-e" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="stolz" data-section="stolz">
+        <header class="station-head">
+          <div class="meta"><span>站 09</span><span>§2.8</span><span>p.23</span></div>
+          <h2>Stolz 定理</h2>
+          <div class="en-title en-only" lang="en">The Stolz theorem</div>
+          <p class="station-q">趋向无穷的商怎样化成相邻差商？</p>
+        </header>
+<article class="card card-kind-Theorem" id="thm-16" data-card="thm-16">
+<header class="card-head"><span class="card-label">Thm 16</span><h3 class="card-title">Stolz 定理</h3><div class="card-title-en en-only" lang="en">Stolz theorem</div><div class="card-src">讲义 §2.8，p.23</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \((y_n)\) is strictly increasing and diverges to \(\infty\). Let \((x_n)\) be another sequence in \(\mathbb R\). Suppose \(\lim_{n\to\infty}\frac{x_{n+1}-x_n}{y_{n+1}-y_n}=l\in\mathbb R\), then \(\frac{x_n}{y_n}\to l\) as \(n\to\infty\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \((y_n)\) 严格递增且趋于 \(\infty\)，\((x_n)\) 为实数列。若 \(\lim\frac{x_{n+1}-x_n}{y_{n+1}-y_n}=l\in\mathbb R\)，则 \(\frac{x_n}{y_n}\to l\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>可看作数列版的洛必达法则：比“差分之比”代替比“原来之比”。\(y_n=n\) 的特例由 Cauchy 得到：若 \(a_n\to a\)，则 \(\frac1n\sum_{k=1}^n a_k\to a\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-28"><div class="ex-head">Example 28 <span class="muted">（p.23）</span></div><div class="orig" lang="en">For each \(\alpha\gt0\), show that \(\lim_{n\to\infty}\frac{(\ln n)^\alpha}{n}=0\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 28</div><div class="analysis">讲义思路：由夹逼定理只需对 \(\alpha=k\in\mathbb N\) 证明。取 \(y_n=n\) 用 Stolz 定理，考察差分 \((\ln(n+1))^k-(\ln n)^k\)：用 \(a^k-b^k\) 的因式分解和 Lemma 4 的 \(\ln(1+\frac1n)\le\frac1n\)，把它放缩到 \(\frac kn(\frac1n+\ln n)^{k-1}\)，它趋于 \(0\)，于是原极限为 \(0\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">对 \(y_n\) 的两个要求？</span></summary><p class="a">严格递增；趋于 \(\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">它和洛必达法则的类比？</span></summary><p class="a">用差分代替导数。</p></details></li>
+<li><details><summary><span class="q a-hint">取 \(y_n=n\) 得到什么结论？</span></summary><p class="a">算术平均：\(a_n\to a\Rightarrow\frac{a_1+\cdots+a_n}{n}\to a\)。</p></details></li>
+<li><details><summary><span class="q a-hint">差分比的极限不存在时能下结论吗？</span></summary><p class="a">不能，本定理给的是充分条件。</p></details></li>
+<li><details><summary><span class="q a-hint">例 28 怎样用它？</span></summary><p class="a">处理 \(\frac{(\ln n)^\alpha}{n}\) 这类 \(\frac{\infty}{\infty}\) 型。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-16">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="stolz" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="subsequences" data-section="subsequences">
+        <header class="station-head">
+          <div class="meta"><span>站 10</span><span>§2.9–§2.10</span><span>p.24–25</span></div>
+          <h2>子列与 Bolzano–Weierstrass 定理</h2>
+          <div class="en-title en-only" lang="en">Subsequences and Bolzano–Weierstrass</div>
+          <p class="station-q">怎样从一般有界列里抽出收敛子列？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-19" data-card="def-19">
+<header class="card-head"><span class="card-label">Def 19</span><h3 class="card-title">子列</h3><div class="card-title-en en-only" lang="en">Subsequence</div><div class="card-src">讲义 §2.9，p.24</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(\{x_n\}\) be a sequence. Then a subsequence of this sequence is a sequence \(\{x_{n_i}\}_{i=1}^{\infty}\) with \(\{n_i\}\) being a strictly increasing sequence of positive integers.
+It is useful to note the following: if \(\{x_{n_k}\}\) is a subsequence of \(\{x_n\}\), then \(n_k\ge k\) for each \(k\in\mathbb N\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\{x_n\}\) 为数列，若 \(\{n_i\}\) 是严格递增的正整数列，则 \(\{x_{n_i}\}_{i=1}^\infty\) 称为子列。并且总有 \(n_k\ge k\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>子列 = 按原顺序挑出无穷多项，不能回头、不能重复。\(n_k\ge k\) 是常用的小事实（归纳可证），在 Thm 17 的证明中直接用到。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-29"><div class="ex-head">Example 29 <span class="muted">（p.24）</span></div><div class="orig" lang="en">Consider the sequence \(\{x_n\}=\{(-1)^n\}\). We can take \(n_i=2i\) for all \(i\in\mathbb N\), and form the corresponding subsequence \(\{x_{n_i}\}\) given by \(x_{n_i}=1\) for all \(i\in\mathbb N\).</div></div>
+<div class="ex-item" id="ex-30"><div class="ex-head">Example 30 <span class="muted">（p.24）</span></div><div class="orig" lang="en">The unbounded sequence \(\{x_n\}\) with \(x_n=\begin{cases}0,&amp;\text{for odd }n;\\ n,&amp;\text{for even }n\end{cases}\) has a subsequence \(\{x_{2k-1}\}_{k=1}^{\infty}\) with \(n_k=2k-1\) and \(x_{n_k}=0\) for all \(k\in\mathbb N\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 29</div><div class="analysis">发散数列也可以有收敛子列。下标 \(n_i=2i\) 严格递增，符合 Def 19。</div></div>
+<div class="ex-item"><div class="ex-head">Example 30</div><div class="analysis">无界数列也可以有收敛子列；同时它也不趋于 \(\infty\)。说明“无界”“趋于无穷”“有收敛子列”是三件不同的事。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">下标 \(n_i\) 必须满足什么？</span></summary><p class="a">严格递增的正整数列。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(n_k\ge k\)？</span></summary><p class="a">\(n_1\ge1\)，且每次至少加 1（归纳）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(x_2,x_1,x_3,\dots\) 是子列吗？</span></summary><p class="a">不是，顺序被打乱了。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\{(-1)^n\}\) 的子列能收敛吗？</span></summary><p class="a">能：偶数项子列恒为 \(1\)（例 29）。</p></details></li>
+<li><details><summary><span class="q a-hint">子列在后面的核心用途？</span></summary><p class="a">判断发散（Thm 17 + 例 31）和 Bolzano–Weierstrass 定理。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-19">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-17" data-card="thm-17">
+<header class="card-head"><span class="card-label">Thm 17</span><h3 class="card-title">收敛数列的子列</h3><div class="card-title-en en-only" lang="en">Subsequences of a convergent sequence</div><div class="card-src">讲义 §2.9，p.24</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If \(\{x_n\}\) is a sequence of real numbers converging to \(l\in\mathbb R\), then every subsequence of \(\{x_n\}\) converges to \(l\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(x_n\to l\in\mathbb R\)，则 \(\{x_n\}\) 的每个子列都收敛于 \(l\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>证明用 \(n_k\ge k\)：\(k\ge N\) 时 \(n_k\ge N\)，所以 \(|x_{n_k}-l|\lt\varepsilon\)。讲义指出对发散到 \(\pm\infty\) 同样成立。常用其逆否形式：两个子列极限不同 ⇒ 原数列发散。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-31"><div class="ex-head">Example 31 <span class="muted">（p.24）</span></div><div class="orig" lang="en">Prove that the sequence \(\{a_n\}\) given by \(a_n=(-1)^n\) does not converge, by using the above observation.</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 31</div><div class="analysis">偶数项子列 \(\to1\)，奇数项子列 \(\to-1\)。若原数列收敛，由 Thm 17 两个子列极限应相同，矛盾。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">证明的关键事实？</span></summary><p class="a">\(n_k\ge k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">对 \(x_n\to\infty\) 是否也成立？</span></summary><p class="a">成立，每个子列都趋于 \(\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样用它证明发散？</span></summary><p class="a">找两个子列收敛到不同的极限。</p></details></li>
+<li><details><summary><span class="q a-hint">\((-1)^n\) 用哪两个子列？</span></summary><p class="a">偶数项（极限 \(1\)）和奇数项（极限 \(-1\)）。</p></details></li>
+<li><details><summary><span class="q a-hint">一个子列收敛能推出原数列收敛吗？</span></summary><p class="a">不能，\((-1)^n\) 是反例。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-17">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-18" data-card="thm-18">
+<header class="card-head"><span class="card-label">Thm 18</span><h3 class="card-title">单调子列存在</h3><div class="card-title-en en-only" lang="en">Monotone subsequence</div><div class="card-src">讲义 §2.10，p.24</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Every sequence of real numbers has a monotone subsequence.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>每个实数列都有单调子列。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>常见证法是“峰点”论证：若有无穷多个峰点（比后面所有项都大的项），它们构成不增子列；否则从最后一个峰点之后可以不断找到更大的项，构成递增子列。它是 Bolzano–Weierstrass 定理的关键一步。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">需要数列有界吗？</span></summary><p class="a">不需要，对任意实数列成立。</p></details></li>
+<li><details><summary><span class="q a-hint">“峰点”指什么？</span></summary><p class="a">满足 \(x_m\ge x_n\) 对所有 \(n\gt m\) 的下标 \(m\)。</p></details></li>
+<li><details><summary><span class="q a-hint">无穷多个峰点时得到什么子列？</span></summary><p class="a">不增子列。</p></details></li>
+<li><details><summary><span class="q a-hint">只有有限个峰点时呢？</span></summary><p class="a">可以逐步构造递增子列。</p></details></li>
+<li><details><summary><span class="q a-hint">它加上哪条定理就得到 B–W？</span></summary><p class="a">单调收敛定理（Thm 14）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-18">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-19" data-card="thm-19">
+<header class="card-head"><span class="card-label">Thm 19</span><h3 class="card-title">Bolzano–Weierstrass 定理</h3><div class="card-title-en en-only" lang="en">Bolzano–Weierstrass theorem</div><div class="card-src">讲义 §2.10，p.25</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Every bounded sequence has a convergent subsequence.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>每个有界数列都有收敛子列。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>由 Thm 18 取单调子列，它仍然有界，再由 Thm 14 收敛。这是 Cauchy 准则（Thm 20）证明中“Cauchy ⇒ 收敛”方向的关键。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">前提是什么？</span></summary><p class="a">数列有界。</p></details></li>
+<li><details><summary><span class="q a-hint">证明分哪两步？</span></summary><p class="a">先取单调子列（Thm 18），再用单调收敛定理（Thm 14）。</p></details></li>
+<li><details><summary><span class="q a-hint">无界数列一定没有收敛子列吗？</span></summary><p class="a">不一定，例 30 无界但有恒为 \(0\) 的子列。</p></details></li>
+<li><details><summary><span class="q a-hint">收敛子列的极限唯一吗？</span></summary><p class="a">不同子列可以收敛到不同值，如 \((-1)^n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">后面在哪里用？</span></summary><p class="a">Cauchy 准则证明、上下极限的存在（Thm 21）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-19">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="subsequences" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="cauchy-limsup" data-section="cauchy-limsup">
+        <header class="station-head">
+          <div class="meta"><span>站 11</span><span>§2.11–§2.12</span><span>p.25–27</span></div>
+          <h2>Cauchy 列与上、下极限</h2>
+          <div class="en-title en-only" lang="en">Cauchy sequences and limit superior</div>
+          <p class="station-q">不预先知道极限值时，怎样判断收敛？</p>
+        </header>
+<article class="card card-kind-Theorem" id="thm-20" data-card="thm-20">
+<header class="card-head"><span class="card-label">Thm 20</span><h3 class="card-title">Cauchy 收敛准则</h3><div class="card-title-en en-only" lang="en">Bolzano–Cauchy criterion</div><div class="card-src">讲义 §2.11，p.25</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A sequence \(\{x_n\}\) of real numbers is convergent if and only if for each \(\epsilon\gt0\), there exists a natural number \(N\) such that \(|x_n-x_m|\lt\epsilon\) for all \(n\ge N\) and \(m\ge N\).
+A sequence \(\{x_n\}\) satisfying the condition in Theorem 20 is called fundamental or Cauchy.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>实数列收敛当且仅当：对每个 \(\varepsilon\gt0\) 存在 \(N\)，使 \(n,m\ge N\) 时 \(|x_n-x_m|\lt\varepsilon\)。满足此条件的数列称为基本列（Cauchy 列）。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>最大好处：不需要事先知道极限值。证明“Cauchy ⇒ 收敛”：Cauchy 列有界 → 由 B–W 有收敛子列 → 用 \(\frac\varepsilon2\) 技巧说明整个数列收敛到同一个极限。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">Cauchy 条件和极限定义的区别？</span></summary><p class="a">只比较数列自身的项，不出现极限值。</p></details></li>
+<li><details><summary><span class="q a-hint">“收敛 ⇒ Cauchy”怎么证？</span></summary><p class="a">\(|x_n-x_m|\le|x_n-l|+|l-x_m|\lt\frac\varepsilon2+\frac\varepsilon2\)。</p></details></li>
+<li><details><summary><span class="q a-hint">“Cauchy ⇒ 收敛”的三步？</span></summary><p class="a">有界；B–W 得收敛子列；整个数列收敛到子列的极限。</p></details></li>
+<li><details><summary><span class="q a-hint">\(|x_{n+1}-x_n|\to0\) 足够吗？</span></summary><p class="a">不够，例如调和部分和 \(s_n\) 相邻项差 \(\frac1{n+1}\to0\)，但发散。</p></details></li>
+<li><details><summary><span class="q a-hint">级数里怎样用它？</span></summary><p class="a">证明 \(\sum|a_k|\) 收敛 ⇒ \(\sum a_k\) 收敛（Thm 27）一类结论。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-20">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Note" id="note-limsup" data-card="note-limsup">
+<header class="card-head"><span class="card-label">§2.12 正文</span><h3 class="card-title">上极限与下极限</h3><div class="card-title-en en-only" lang="en">Upper limit and lower limit</div><div class="card-src">讲义 §2.12，p.25–26（未编号内容）</div></header>
+<section class="blk"><div class="blk-h"><h4>正文精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>We say \(\lim_{n\to\infty}a_n\) exists (or is defined) if either \(\{a_n\}\) converges, or it diverges to \(\infty\) or \(-\infty\). In the latter cases, we write \(\lim_{n\to\infty}a_n=\infty\) or \(-\infty\), respectively. So now, the limit of a sequence is allowed to be \(\infty\), \(-\infty\) or a real number. Then consider all the subsequences of \(\{a_n\}\), whose limit exists. The maximal one of all such limits is called the upper limit of \(\{a_n\}\), and is denoted by \(\limsup_{n\to\infty}a_n\); the minimal one of all such limits is called the lower limit of \(\{a_n\}\), and is denoted by \(\liminf_{n\to\infty}a_n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>允许极限取 \(\pm\infty\)。考虑所有极限存在的子列，这些子列极限中的最大者称为上极限 \(\limsup a_n\)，最小者称为下极限 \(\liminf a_n\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义未编号的定义，用“子列极限的最大 / 最小值”来定义。最大、最小值的存在性由 Thm 21 保证。之后 Cauchy–Hadamard 公式（Thm 38）用的就是 \(\limsup|a_n|^{1/n}\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">上极限是在哪些数里取最大？</span></summary><p class="a">所有极限存在（含 \(\pm\infty\)）的子列的极限。</p></details></li>
+<li><details><summary><span class="q a-hint">\((-1)^n\) 的上下极限？</span></summary><p class="a">\(\limsup=1\)，\(\liminf=-1\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么需要 Thm 21？</span></summary><p class="a">要保证“最大值 / 最小值”确实存在。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\liminf\) 和 \(\limsup\) 的大小关系？</span></summary><p class="a">\(\liminf a_n\le\limsup a_n\)。</p></details></li>
+<li><details><summary><span class="q a-hint">有上界时上极限的另一表达？</span></summary><p class="a">\(\limsup a_n=\lim_{n}\sup_{k\ge n}a_k=\inf_{n}\sup_{k\ge n}a_k\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="note-limsup">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-21" data-card="thm-21">
+<header class="card-head"><span class="card-label">Thm 21</span><h3 class="card-title">上下极限存在</h3><div class="card-title-en en-only" lang="en">Existence of upper and lower limits</div><div class="card-src">讲义 §2.12，p.26</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>For any sequence \(\{a_n\}\) of real numbers, \(\limsup_{n\to\infty}a_n\) and \(\liminf_{n\to\infty}a_n\) exist.
+From the proof: suppose \(\{a_n\}\) is bounded above. Then \(\limsup_{n\to\infty}a_n=\lim_{n\to\infty}\sup_{k\ge n}a_k=\inf_{n\ge1}\sup_{k\ge n}a_k\). Similarly, if \(\{a_n\}\) is bounded below, then \(\liminf_{n\to\infty}a_n=\lim_{n\to\infty}\inf_{k\ge n}a_k=\sup_{n\ge1}\inf_{k\ge n}a_k\). \(\limsup_{n\to\infty}a_n=\infty\) if and only if \(\{a_n\}\) is unbounded from above; \(\liminf_{n\to\infty}a_n=-\infty\) if and only if \(\{a_n\}\) is unbounded from below.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>对任意实数列，\(\limsup a_n\) 与 \(\liminf a_n\) 都存在（可为 \(\pm\infty\)）。有上界时 \(\limsup a_n=\inf_n\sup_{k\ge n}a_k\)；有下界时 \(\liminf a_n=\sup_n\inf_{k\ge n}a_k\)；\(\limsup=\infty\) 当且仅当无上界，\(\liminf=-\infty\) 当且仅当无下界。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>\(\sup_{k\ge n}a_k\) 随 \(n\) 不增，所以有极限（可能是 \(-\infty\)）；这个极限就是最大的子列极限。实际计算上下极限时几乎总用 \(\inf\sup\) 公式。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(\sup_{k\ge n}a_k\) 关于 \(n\) 有什么单调性？</span></summary><p class="a">不增（取上确界的范围越来越小）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\limsup a_n=\infty\) 的充要条件？</span></summary><p class="a">\(\{a_n\}\) 无上界。</p></details></li>
+<li><details><summary><span class="q a-hint">有上界时 \(\limsup\) 可能是 \(-\infty\) 吗？</span></summary><p class="a">可能，此时 \(a_n\to-\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">计算 \(\limsup\) 的常用公式？</span></summary><p class="a">\(\inf_{n\ge1}\sup_{k\ge n}a_k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">这个定理让什么定义变得合法？</span></summary><p class="a">§2.12 中“子列极限的最大 / 最小值”的定义。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-21">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-22" data-card="thm-22">
+<header class="card-head"><span class="card-label">Thm 22</span><h3 class="card-title">上下极限相等的条件</h3><div class="card-title-en en-only" lang="en">liminf = limsup iff the limit exists</div><div class="card-src">讲义 §2.12，p.27</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>\(\liminf_{n\to\infty}a_n=\limsup_{n\to\infty}a_n\) if and only if \(\lim_{n\to\infty}a_n\) exists; in that case, \(\lim_{n\to\infty}a_n=\liminf_{n\to\infty}a_n=\limsup_{n\to\infty}a_n\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>\(\liminf a_n=\limsup a_n\) 当且仅当 \(\lim a_n\) 存在（含 \(\pm\infty\)），此时三者相等。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>“极限存在”在这里包括 \(\pm\infty\)。直观：所有子列极限都挤到同一个值时，整个数列才有极限。可用 \(\inf_{k\ge n}a_k\le a_n\le\sup_{k\ge n}a_k\) 加夹逼证明。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">这里的“极限存在”包括 \(\pm\infty\) 吗？</span></summary><p class="a">包括（按 §2.12 的约定）。</p></details></li>
+<li><details><summary><span class="q a-hint">证明中夹逼用的两条“夹板”？</span></summary><p class="a">\(\inf_{k\ge n}a_k\) 和 \(\sup_{k\ge n}a_k\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\((-1)^n\) 为什么发散？</span></summary><p class="a">\(\liminf=-1\neq1=\limsup\)。</p></details></li>
+<li><details><summary><span class="q a-hint">收敛数列的 \(\limsup\) 是什么？</span></summary><p class="a">就是它的极限。</p></details></li>
+<li><details><summary><span class="q a-hint">这一定理和 Thm 17 的联系？</span></summary><p class="a">都在说“极限存在 ⇔ 所有子列极限一致”。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-22">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Lemma" id="lemma-5" data-card="lemma-5">
+<header class="card-head"><span class="card-label">Lemma 5</span><h3 class="card-title">比值与根值的大小关系</h3><div class="card-title-en en-only" lang="en">Ratio vs root bounds</div><div class="card-src">讲义 §2.12，p.27</div></header>
+<section class="blk"><div class="blk-h"><h4>引理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>For any sequence of (strictly) positive numbers \(\{c_n\}\),
+\[\liminf_{n\to\infty}\frac{c_{n+1}}{c_n}\le\liminf_{n\to\infty}(c_n)^{1/n}\le\limsup_{n\to\infty}(c_n)^{1/n}\le\limsup_{n\to\infty}\frac{c_{n+1}}{c_n}.\]</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>对任意正数列 \(\{c_n\}\)：\(\liminf\frac{c_{n+1}}{c_n}\le\liminf c_n^{1/n}\le\limsup c_n^{1/n}\le\limsup\frac{c_{n+1}}{c_n}\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>推论：若比值 \(\frac{c_{n+1}}{c_n}\) 有极限 \(\rho\)，则 \(c_n^{1/n}\) 也趋于 \(\rho\)。所以比值判别法能判的，根值判别法都能判；讲义说这一事实“later”会用到（幂级数部分 Thm 40）。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">中间的不等号为什么显然？</span></summary><p class="a">\(\liminf\le\limsup\) 总成立。</p></details></li>
+<li><details><summary><span class="q a-hint">若 \(\frac{c_{n+1}}{c_n}\to\rho\)，能推出什么？</span></summary><p class="a">\(c_n^{1/n}\to\rho\)。</p></details></li>
+<li><details><summary><span class="q a-hint">根值和比值哪个“更强”？</span></summary><p class="a">根值判别法适用范围更广。</p></details></li>
+<li><details><summary><span class="q a-hint">用它算 \(\lim(n!)^{1/n}\)？</span></summary><p class="a">\(\frac{(n+1)!}{n!}=n+1\to\infty\)，所以 \((n!)^{1/n}\to\infty\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么要求 \(c_n\gt0\)？</span></summary><p class="a">保证比值有定义且 \(n\) 次根是正实数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="lemma-5">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="cauchy-limsup" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="practice" data-section="practice">
+        <header class="station-head"><div class="meta"><span>练习</span><span>4 题</span></div><h2>练习与复盘</h2></header>
+        <div class="prac"><h3>4. \(\varepsilon \text{–}N\) 定义</h3><div class="src">Definition 13 · p.15</div>
+          <p class="p-en en-only" lang="en">State the quantifier order in Definition 13 for \(a_{n}\to \ell\).</p><p class="zh-only">写出定义 13 中 \(a_{n}\to \ell\) 的量词顺序。</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">First an arbitrary \(\varepsilon \gt 0\) is given; then a natural number \(N\) must be found so that \(|a_{n}-\ell |\lt \varepsilon\) for every \(n\ge N\).</p><p class="zh-only">先任意给定 \(\varepsilon \gt 0\)，再找出自然数 \(N\)，使所有 \(n\ge N\) 都满足 \(|a_{n}-\ell |\lt \varepsilon\)。</p></details></div>
+        <div class="prac"><h3>5. 为什么 \(n!/n^{n}\to 0\)</h3><div class="src">Example 24 · Theorem 13 · p.20</div>
+          <p class="p-en en-only" lang="en">How does Example 24 use the squeeze theorem to show \(n!/n^{n}\to 0\)?</p><p class="zh-only">例 24 怎样用夹逼定理得到 \(n!/n^{n}\to 0\)？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">The notes use \(0\lt n!/n^{n}\le 1/n\). Since \(1/n\to 0\), the squeeze theorem yields the limit 0.</p><p class="zh-only">讲义用 \(0\lt n!/n^{n}\le 1/n\)。因为 \(1/n\to 0\)，夹逼定理给出极限 0。</p></details></div>
+        <div class="prac"><h3>6. \(e\) 的定义</h3><div class="src">Definition 18 · Theorem 15 · p.21–22</div>
+          <p class="p-en en-only" lang="en">How is the constant \(e\) defined in the notes, and what does Theorem 15 contribute?</p><p class="zh-only">讲义怎样定义 \(e\)，定理 15 起什么作用？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">Theorem 15 first proves that \((1+1/n)^{n}\) converges. Definition 18 then sets \(e\) equal to that limit: \(e:=\lim_{n\to \infty} (1+1/n)^{n}\).</p><p class="zh-only">定理 15 先证明 \((1+1/n)^{n}\) 收敛。定义 18 再把 \(e\) 规定为这个极限：\(e:=\lim_{n\to \infty} (1+1/n)^{n}\)。</p></details></div>
+        <div class="prac"><h3>7. BW 定理与自身收敛</h3><div class="src">Theorem 19 · Example 31 · p.24–25</div>
+          <p class="p-en en-only" lang="en">Does Bolzano–Weierstrass say that every bounded sequence converges? Use the alternating sequence as a check.</p><p class="zh-only">Bolzano–Weierstrass 是否断言每个有界列都收敛？用交替列检查。</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">No. Theorem 19 only guarantees a convergent subsequence. The sequence \((-1)^{n}\) is bounded and has convergent subsequences, but it diverges because the odd and even subsequence limits differ (Example 31).</p><p class="zh-only">不是。定理 19 只保证存在收敛子列。\((-1)^{n}\) 有界且有收敛子列，但奇偶子列极限不同，因此自身发散（例 31）。</p></details></div>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="practice-ch2" aria-pressed="false">标记练习已完成</button></div>
+      </section>
+      </div>
+      <footer class="footer measure">讲义：Yi Zhang, Sequences and Series（J1SASZhang202425）。衬线字体的段落是讲义原文；中文、精讲、例题分析和五问是学习层（自编），以 PDF 为准。学习进度、AI 设置和提问记录只保存在当前浏览器。</footer>
+    </main>
+  </div>
+</body>
+</html>

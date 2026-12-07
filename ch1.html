@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN" data-language-mode="bilingual">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <title>第 1 章 基础：集合、序、域与实数 · SAS 预习</title>
+  <link rel="stylesheet" href="./assets/katex/katex.min.css?v=20261203-1">
+  <link rel="stylesheet" href="./assets/sas-v3.css?v=20261203-1">
+  <script>window.SAS_CHAPTER_ID = "ch1";</script>
+  <script src="./assets/courses.js?v=20261203-1"></script>
+  <script src="./assets/sas.js?v=20261203-1"></script>
+  <script src="./assets/katex/katex.min.js?v=20261203-1"></script>
+  <script src="./assets/katex/auto-render.min.js?v=20261203-1"></script>
+  <script src="./assets/math.js?v=20261203-1"></script>
+  <script src="./data/cards.js?v=20261203-1"></script>
+  <script src="./data/notes-text.js?v=20261203-1"></script>
+  <script src="./assets/nav.js?v=20261203-1"></script>
+  <script src="./assets/chapter.js?v=20261203-1"></script>
+  <script src="./assets/ai.js?v=20261203-1"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <button class="btn btn-small" id="drawer-toggle" type="button" aria-controls="rail" aria-expanded="false">目录</button>
+    <a class="brand" href="./index.html">SAS 预习</a>
+    <span class="crumb">第 1 章 · 基础</span>
+    <div class="top-actions">
+      <div data-theme-control></div>
+      <button class="btn btn-small" type="button" data-ai-toggle aria-controls="ai-panel" aria-expanded="false">AI 助教</button>
+    </div>
+  </header>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="课程导航"></aside>
+    <main id="content">
+
+      <div class="measure">
+      <section class="chapter" id="overview" data-section="overview">
+        <div class="page-head">
+          <div class="kicker">第 1 章　讲义 §1.1–§1.4，p.5–14</div>
+          <h1>基础：集合、序、域与实数</h1>
+          <div class="en-title en-only" lang="en">Foundations: sets, order, fields and the real numbers</div>
+          <p class="lede">本章从集合出发，经过有序集、域，建立实数域与确界原理，是后面全部极限理论的底座。</p>
+          <p class="help">本章共 25 张卡：12 定义，9 定理，2 引理，1 推论，另有 1 张未编号正文卡。编号与讲义一致。每张卡的顺序是：精讲 → 例题原文 → 例题分析 → 五问。</p>
+        </div>
+        <div class="ov-st"><a href="#sets">01　集合、子集与运算</a><ul class="card-index"><li><a href="#def-1">Def 1</a></li><li><a href="#def-2">Def 2</a></li></ul></div>
+        <div class="ov-st"><a href="#ordered-sets">02　序、上下界与确界语言</a><ul class="card-index"><li><a href="#def-3">Def 3</a></li><li><a href="#def-4">Def 4</a></li><li><a href="#def-5">Def 5</a></li><li><a href="#def-6">Def 6</a></li><li><a href="#lemma-1">Lemma 1</a></li><li><a href="#def-7">Def 7</a></li><li><a href="#def-8">Def 8</a></li><li><a href="#def-9">Def 9</a></li><li><a href="#thm-1">Thm 1</a></li></ul></div>
+        <div class="ov-st"><a href="#fields">03　域与有序域</a><ul class="card-index"><li><a href="#def-10">Def 10</a></li><li><a href="#thm-2">Thm 2</a></li><li><a href="#thm-3">Thm 3</a></li><li><a href="#thm-4">Thm 4</a></li><li><a href="#def-11">Def 11</a></li><li><a href="#thm-5">Thm 5</a></li></ul></div>
+        <div class="ov-st"><a href="#real-field">04　实数域、根式与区间</a><ul class="card-index"><li><a href="#def-12">Def 12</a></li><li><a href="#thm-6">Thm 6</a></li><li><a href="#thm-7">Thm 7</a></li><li><a href="#cor-1">Cor 1</a></li><li><a href="#thm-8">Thm 8</a></li><li><a href="#thm-9">Thm 9</a></li><li><a href="#lemma-2">Lemma 2</a></li><li><a href="#note-intervals">§1.4 正文</a></li></ul></div>
+      </section>
+      <section class="chapter" id="sets" data-section="sets">
+        <header class="station-head">
+          <div class="meta"><span>站 01</span><span>§1.1</span><span>p.5–6</span></div>
+          <h2>集合、子集与运算</h2>
+          <div class="en-title en-only" lang="en">Sets, subsets and operations</div>
+          <p class="station-q">元素归属怎样决定子集和集合运算？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-1" data-card="def-1">
+<header class="card-head"><span class="card-label">Def 1</span><h3 class="card-title">子集、真子集与相等</h3><div class="card-title-en en-only" lang="en">Subset, proper subset, equality</div><div class="card-src">讲义 §1.1，p.5</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If \(A\) and \(B\) are sets with the property that every element of \(A\) belongs to \(B\); i.e.
+\[x\in A\Rightarrow x\in B,\]
+then we say that \(A\) is a subset of \(B\) (or \(A\) is contained in \(B\)). If \(A\) is a subset of \(B\) we often write \(A\subseteq B\). The empty set \(\varnothing\) is a subset of any nonempty set.
+If \(A\subseteq B\) and \(A\neq B\), then \(A\) is said to be a proper subset of \(B\), denoted as \(A\subset B\).
+By \(B\supseteq A\) we mean \(A\subseteq B\); by \(B\supset A\) we mean \(A\subset B\). We say \(A=B\) if \(A\subseteq B\) and \(B\subseteq A\). Thus, \(\{1,6,2\}=\{6,1,2\}\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(A\) 的每个元素都属于 \(B\)，即 \(x\in A\Rightarrow x\in B\)，则称 \(A\) 是 \(B\) 的子集，记 \(A\subseteq B\)。若 \(A\subseteq B\) 且 \(A\neq B\)，称 \(A\) 是 \(B\) 的真子集，记 \(A\subset B\)。\(A=B\) 定义为 \(A\subseteq B\) 且 \(B\subseteq A\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>子集只看“元素归属”这一条蕴含式，不看列举顺序和重复。证明两个集合相等，标准做法就是两个方向各证一次包含。注意讲义用 \(\subset\) 表示<strong>真</strong>子集，和有些教材不同。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">判断 \(A\subseteq B\) 时，要检验的到底是什么？</span></summary><p class="a">对任意 \(x\)，只要 \(x\in A\) 就有 \(x\in B\)。只需检验 \(A\) 里的元素，\(B\) 里多出来的元素不影响。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样证明 \(A=B\)？</span></summary><p class="a">分两步：先证 \(A\subseteq B\)，再证 \(B\subseteq A\)。这正是讲义里“相等”的定义。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(\{1,6,2\}=\{6,1,2\}\)？</span></summary><p class="a">两边每个元素都在另一边出现，两个方向的包含都成立；集合不记顺序。</p></details></li>
+<li><details><summary><span class="q a-hint">讲义里 \(A\subset B\) 和 \(A\subseteq B\) 有什么区别？</span></summary><p class="a">\(A\subset B\) 是真子集，要求 \(A\subseteq B\) 且 \(A\neq B\)；\(A\subseteq B\) 允许相等。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\varnothing\) 为什么是任何集合的子集？</span></summary><p class="a">“\(x\in\varnothing\Rightarrow x\in B\)”的前件永远不成立，蕴含式自动为真。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-1">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-2" data-card="def-2">
+<header class="card-head"><span class="card-label">Def 2</span><h3 class="card-title">并、交、差、补</h3><div class="card-title-en en-only" lang="en">Union, intersection, difference, complement</div><div class="card-src">讲义 §1.1，p.5</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider two subsets \(A,B\) of a set \(\Omega\).
+1. A union of two sets \(A\) and \(B\) is defined as \(A\cup B:=\{x\in\Omega: x\in A\text{ or }x\in B\}\).
+2. An intersection of two sets \(A\) and \(B\) is defined as \(A\cap B:=\{x\in\Omega: x\in A\text{ and }x\in B\}\).
+3. A complement of \(B\) relative to \(A\) (or set-theoretic difference of \(A\) and \(B\)) is defined as \(A\setminus B:=\{x\in A: x\in A\text{ and }x\notin B\}\).
+4. The set \(\Omega\setminus B=:B^{c}\) is called the complement of \(B\).
+5. We say sets \(A\) and \(B\) are disjoint if \(A\cap B=\varnothing\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(A,B\) 是全集 \(\Omega\) 的子集。并 \(A\cup B\)：属于 \(A\) 或属于 \(B\) 的元素；交 \(A\cap B\)：同时属于两者的元素；差 \(A\setminus B\)：属于 \(A\) 但不属于 \(B\) 的元素；补 \(B^{c}=\Omega\setminus B\)；若 \(A\cap B=\varnothing\)，称 \(A,B\) 不相交。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>四种运算都是在全集 \(\Omega\) 里按“或 / 且 / 非”筛选元素。补集依赖全集 \(\Omega\)，换了全集，补集就变了；差集 \(A\setminus B\) 只依赖 \(A\) 和 \(B\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(x\in A\cup B\) 的意思是什么？</span></summary><p class="a">\(x\in A\) 或 \(x\in B\)（可以两者都成立）。</p></details></li>
+<li><details><summary><span class="q a-hint">\(A\setminus B\) 和 \(B^{c}\) 有什么关系？</span></summary><p class="a">\(A\setminus B=A\cap B^{c}\)：在 \(A\) 中去掉属于 \(B\) 的元素。</p></details></li>
+<li><details><summary><span class="q a-hint">补集 \(B^{c}\) 为什么要先说清全集 \(\Omega\)？</span></summary><p class="a">因为 \(B^{c}=\Omega\setminus B\)，全集不同，补集就不同。</p></details></li>
+<li><details><summary><span class="q a-hint">\(A=\{1,2,3\},B=\{2,3,4\}\)，算 \(A\setminus B\) 和 \(A\cap B\)。</span></summary><p class="a">\(A\setminus B=\{1\}\)，\(A\cap B=\{2,3\}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">“不相交”怎么用符号写？</span></summary><p class="a">\(A\cap B=\varnothing\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-2">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="sets" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="ordered-sets" data-section="ordered-sets">
+        <header class="station-head">
+          <div class="meta"><span>站 02</span><span>§1.2</span><span>p.6–9</span><span>课件 L1 p.5, p.6, p.8–9</span></div>
+          <h2>序、上下界与确界语言</h2>
+          <div class="en-title en-only" lang="en">Order, bounds and completeness language</div>
+          <p class="station-q">怎样比较、怎样压住一个非空子集？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-3" data-card="def-3">
+<header class="card-head"><span class="card-label">Def 3</span><h3 class="card-title">序</h3><div class="card-title-en en-only" lang="en">Order</div><div class="card-src">讲义 §1.2，p.6</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(S\) be a set. A (strict total) order on \(S\) is a relation, denoted by \(\prec\), with the following properties:
+(i) For \(x,y\in S\), one and only one of the following holds: \(x\prec y\) (“\(x\) precedes \(y\)”), \(x=y\), \(y\prec x\) (“\(y\) precedes \(x\)”).
+(ii) For \(x,y,z\in S\), if \(x\prec y\) and \(y\prec z\), then \(x\prec z\).
+Here the order \(\prec\) is just a relation, does not necessarily mean “strictly smaller than”.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>集合 \(S\) 上的（严格全）序 \(\prec\) 是满足两条的关系：(i) 任意 \(x,y\)，\(x\prec y\)、\(x=y\)、\(y\prec x\) 三者<strong>恰有一个</strong>成立；(ii) 传递性：\(x\prec y\) 且 \(y\prec z\) 推出 \(x\prec z\)。\(\prec\) 只是一个关系，不一定是“小于”。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>第一条叫“三歧性”，要求“恰好一个”，所以 \(\le\) 不是序（\(x=y\) 时三条同时成立）。第二条是传递性。讲义的例 3、4、5 正好分别示范两条中哪条失败。</div>
+<div class="remark en-only" lang="en">Remark 1 (p.6). We assume that all the familiar arithmetics involving rational numbers are known, and will use (and in fact have used) them freely: e.g., \(\frac{m}{n}+\frac{p}{q}=\frac{mq+np}{nq}\) for integers \(m,n,p,q\) with \(n,q\neq 0\). We also assume that \(p\lt q,\ p\gt q,\ p\le q,\ p\ge q\) are understood for \(p,q\in\mathbb Q\).</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-1"><div class="ex-head">Example 1 <span class="muted">（p.6）</span></div><div class="orig" lang="en">Consider the set of rational numbers \(\mathbb Q\), and \(\gt\) means “(strictly) bigger than”. Then \(\gt\) is an order on \(\mathbb Q\). Indeed, for any \(x,y\in\mathbb Q\), either \(x\gt y\), or \(x=y\) or \(y\gt x\) holds, and only one of them holds; moreover, if \(x\gt y\) and \(y\gt z\) then \(x\gt z\).</div></div>
+<div class="ex-item" id="ex-2"><div class="ex-head">Example 2 <span class="muted">（p.6）</span></div><div class="orig" lang="en">Consider the set of rational numbers \(\mathbb Q\), and \(\lt\) means “smaller than”. Then \(\lt\) is an order on \(\mathbb Q\). Indeed, for any \(x,y\in\mathbb Q\), either \(x\lt y\), or \(x=y\) or \(y\lt x\) holds, and only one of them holds; moreover, if \(x\lt y\) and \(y\lt z\) then \(x\lt z\).</div></div>
+<div class="ex-item" id="ex-3"><div class="ex-head">Example 3 <span class="muted">（p.6）</span></div><div class="orig" lang="en">Consider the set of rational numbers \(\mathbb Q\). Then \(\le\) is not an order on \(\mathbb Q\). Indeed, for any \(x\in\mathbb Q\), take \(y=x\), all of the three assertions hold: \(x\le y\), \(x=y\), \(y\le x\), but the definition requires exactly one of the three holds.</div></div>
+<div class="ex-item" id="ex-4"><div class="ex-head">Example 4 <span class="muted">（p.6）</span></div><div class="orig" lang="en">Consider the set of rational numbers \(\mathbb Q\). Then \(\neq\) is not an order on \(\mathbb Q\). Indeed, if \(x\neq y\) and \(y\neq z\), it does not necessarily hold that \(x\neq z\). For example, take \(x=z=1\) and \(y=0\).</div></div>
+<div class="ex-item" id="ex-5"><div class="ex-head">Example 5 <span class="muted">（p.6）</span></div><div class="orig" lang="en">Let \(S=\mathcal P(\mathbb Q)\), which means the set of all subsets of \(\mathbb Q\). Then \(\subset\) is not an order on \(S\). Indeed, consider \(A=\{1,2\}\) and \(B=\{2,3\}\). Then \(A\subset B\) does not hold; \(B\subset A\) does not hold; and \(A=B\) does not hold. So the first requirement in the definition of an order is not satisfied by \(\subset\), despite the second requirement in the definition of an order holds for \(\subset\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 1</div><div class="analysis">验证一个关系是不是序，就逐条检查 Def 3：先查三歧性，再查传递性。这个例子提醒“序”不必是“小于”。</div></div>
+<div class="ex-item"><div class="ex-head">Example 2</div><div class="analysis">和例 1 对称。之后讲义默认在 \((\mathbb Q,\lt)\)、\((\mathbb R,\lt)\) 中讨论上界与确界。</div></div>
+<div class="ex-item"><div class="ex-head">Example 3</div><div class="analysis">失败的是三歧性中的“恰有一个”。反例只需一个：取 \(y=x\)。</div></div>
+<div class="ex-item"><div class="ex-head">Example 4</div><div class="analysis">失败的是传递性。给出具体的 \(x,y,z\) 就足以否定一个“对所有”的命题。</div></div>
+<div class="ex-item"><div class="ex-head">Example 5</div><div class="analysis">传递性成立，但三歧性失败：存在“互相比不了”的两个元素。这类关系叫偏序，不是讲义意义下的序。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">序的两条要求是什么？</span></summary><p class="a">三歧性（恰有一个成立）和传递性。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(\le\) 不是讲义意义下的序？</span></summary><p class="a">取 \(y=x\)，\(x\le y\)、\(x=y\)、\(y\le x\) 三者同时成立，违反“恰有一个”。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\neq\) 违反哪一条？</span></summary><p class="a">传递性：\(1\neq 0\)、\(0\neq 1\)，但 \(1\neq 1\) 不成立。</p></details></li>
+<li><details><summary><span class="q a-hint">集合包含 \(\subset\) 在 \(\mathcal P(\mathbb Q)\) 上为什么不是序？</span></summary><p class="a">有些集合互不包含，比如 \(\{1,2\}\) 与 \(\{2,3\}\)，三种情况一个都不成立，三歧性失败。</p></details></li>
+<li><details><summary><span class="q a-hint">\(&gt;\) 是 \(\mathbb Q\) 上的序吗？</span></summary><p class="a">是。三歧性和传递性都成立；序不必是“小于”。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-3">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-4" data-card="def-4">
+<header class="card-head"><span class="card-label">Def 4</span><h3 class="card-title">有序集</h3><div class="card-title-en en-only" lang="en">Ordered set</div><div class="card-src">讲义 §1.2，p.6–7</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A set \(S\) endowed with an order \(\prec\) is called an ordered set, denoted as \((S,\prec)\). When the order is clear, simply call \(S\) an ordered set.
+Notations: \(x\preceq y\) if and only if \(x\prec y\) or \(x=y\); \(y\succ x\) (\(y\) succeeds \(x\)) if and only if \(x\prec y\); \(y\succeq x\) if and only if \(y\succ x\) or \(y=x\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>配有序 \(\prec\) 的集合称为有序集，记 \((S,\prec)\)。并约定记号：\(x\preceq y\) 表示 \(x\prec y\) 或 \(x=y\)；\(y\succ x\) 表示 \(x\prec y\)；\(y\succeq x\) 表示 \(y\succ x\) 或 \(y=x\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>有序集 = 集合 + 一个序。\(\preceq\) 只是“\(\prec\) 或等于”的简写，不是新的序。之后的上界、上确界都在某个有序集里谈。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">有序集由哪两部分组成？</span></summary><p class="a">一个集合 \(S\) 和其上的一个序 \(\prec\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(x\preceq y\) 是什么意思？</span></summary><p class="a">\(x\prec y\) 或 \(x=y\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(y\succ x\) 和 \(x\prec y\) 有区别吗？</span></summary><p class="a">没有，是同一件事的两种写法。</p></details></li>
+<li><details><summary><span class="q a-hint">\((\mathbb Q,\lt)\) 和 \((\mathbb Q,\gt)\) 是同一个有序集吗？</span></summary><p class="a">不是。集合相同，序不同，“上界”“上确界”的含义会对调。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么后面的定义都要先说“在有序集 \(S\) 中”？</span></summary><p class="a">因为上界、确界都依赖序 \(\prec\)，也依赖在哪个集合里找。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-4">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-5" data-card="def-5">
+<header class="card-head"><span class="card-label">Def 5</span><h3 class="card-title">上界</h3><div class="card-title-en en-only" lang="en">Upper bound</div><div class="card-src">讲义 §1.2，p.7</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider an ordered set \(S\) and \(\varnothing\neq E\subseteq S\). If there is \(y\in S\) such that for all \(x\in E\), it holds that \(x\preceq y\), then \(E\) is said to be bounded above, and \(y\) is called an upper bound of \(E\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(S\) 是有序集，\(\varnothing\neq E\subseteq S\)。若存在 \(y\in S\) 使得对所有 \(x\in E\) 都有 \(x\preceq y\)，则称 \(E\) 有上界，\(y\) 是 \(E\) 的一个上界。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>上界要在 \(S\) 里找，但不必属于 \(E\)。上界一旦存在就有很多个（比它更大的都是）。量词顺序是“存在 \(y\)，对所有 \(x\)”：同一个 \(y\) 要压住 \(E\) 的全部元素。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-6"><div class="ex-head">Example 6 <span class="muted">（p.7）</span></div><div class="orig" lang="en">Consider the ordered set \((\mathbb Q,\lt)\). Then \(\{0,1,2\}\) is bounded from above, with an upper bound e.g., \(3\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 6</div><div class="analysis">上界只要压住所有元素即可，不必在集合里，也不必是最小的；\(2\)、\(3\)、\(100\) 都是上界。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">上界必须属于 \(E\) 吗？</span></summary><p class="a">不必。只要求 \(y\in S\)。例如 \(3\) 是 \(\{0,1,2\}\) 的上界。</p></details></li>
+<li><details><summary><span class="q a-hint">“\(E\) 有上界”用量词怎么写？</span></summary><p class="a">\(\exists y\in S\ \forall x\in E:\ x\preceq y\)。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样说明 \(E\) <strong>没有</strong>上界？</span></summary><p class="a">对每个 \(y\in S\)，都存在 \(x\in E\) 使 \(x\succ y\)。</p></details></li>
+<li><details><summary><span class="q a-hint">如果 \(y\) 是上界，\(y\) 之后的元素呢？</span></summary><p class="a">都是上界（由传递性）。所以上界通常不唯一。</p></details></li>
+<li><details><summary><span class="q a-hint">定义为什么要求 \(E\neq\varnothing\)？</span></summary><p class="a">讲义只对非空集合讨论上界和确界；空集的情形不在这里定义。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-5">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-6" data-card="def-6">
+<header class="card-head"><span class="card-label">Def 6</span><h3 class="card-title">最小上界（上确界）</h3><div class="card-title-en en-only" lang="en">Least upper bound (supremum)</div><div class="card-src">讲义 §1.2，p.7</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \(S\) is an ordered set, and \(\varnothing\neq E\subseteq S\) is bounded above. Suppose there exists some \(\alpha\in S\) such that
+(i) \(\alpha\) is an upper bound of \(E\);
+(ii) for any \(\gamma\prec\alpha\), \(\gamma\) is not an upper bound of \(E\).
+Then \(\alpha\) is called the least upper bound of \(E\) (in \(S\)), or the supremum of \(E\), denoted as \(\alpha=\sup E\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\varnothing\neq E\subseteq S\) 有上界。若 \(\alpha\in S\) 满足：(i) \(\alpha\) 是 \(E\) 的上界；(ii) 任何 \(\gamma\prec\alpha\) 都不是 \(E\) 的上界，则称 \(\alpha\) 为 \(E\) 在 \(S\) 中的最小上界（上确界），记 \(\alpha=\sup E\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>两个条件缺一不可：(i) 说它“压得住”，(ii) 说它“再往前一点就压不住”。讲义随后证明：上确界若存在则唯一，并且就是全体上界构成的集合中的最小元。上确界可以不属于 \(E\)（见例 11）。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-7"><div class="ex-head">Example 7 <span class="muted">（p.7）</span></div><div class="orig" lang="en">Consider the ordered set \((\mathbb Q,\lt)\). The set \(\{0,1,2\}\subset\mathbb Q\) has the least upper bound \(2\). Indeed, the set of upper bounds of \(\{0,1,2\}\) in \(\mathbb Q\) is \(\{x\in\mathbb Q:x\ge2\}\), and the smallest element of this set is given by \(2\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 7</div><div class="analysis">先写出全体上界构成的集合，再找它的最小元。有限集的上确界就是最大元。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">上确界的两个条件分别管什么？</span></summary><p class="a">(i) 它是上界；(ii) 任何更靠前的元素都不是上界。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样把条件 (ii) 改写成可操作的形式？</span></summary><p class="a">对任意 \(\gamma\prec\alpha\)，存在 \(x\in E\) 使 \(\gamma\prec x\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么上确界唯一？</span></summary><p class="a">若 \(\alpha,\beta\) 都是：若 \(\alpha\prec\beta\)，则 \(\alpha\) 不是上界，矛盾；反之亦然；只剩 \(\alpha=\beta\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\sup E\) 一定属于 \(E\) 吗？</span></summary><p class="a">不一定。\(E=\{x\in\mathbb Q:x\lt 1\}\) 的上确界是 \(1\notin E\)（例 11）。</p></details></li>
+<li><details><summary><span class="q a-hint">“在 \(S\) 中”为什么要强调？</span></summary><p class="a">同一个 \(E\) 在 \(\mathbb Q\) 中可能没有上确界，在 \(\mathbb R\) 中却有（例 8 与 Def 12）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-6">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Lemma" id="lemma-1" data-card="lemma-1">
+<header class="card-head"><span class="card-label">Lemma 1</span><h3 class="card-title">\(\sqrt 2\) 不是有理数</h3><div class="card-title-en en-only" lang="en">No rational square root of 2</div><div class="card-src">讲义 §1.2，p.7</div></header>
+<section class="blk"><div class="blk-h"><h4>引理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>There is no rational number \(x\in\mathbb Q\) satisfying \(x^{2}=2\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>不存在有理数 \(x\in\mathbb Q\) 使 \(x^{2}=2\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>讲义的证明是经典反证：设 \(x=\frac mn\) 且 \(m,n\) 互素，由 \(m^{2}=2n^{2}\) 推出 \(m\)、\(n\) 都是偶数，矛盾。这个引理是例 8 的准备：它说明 \(\mathbb Q\) 里有“洞”。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">证明的出发点是什么假设？</span></summary><p class="a">设 \(x=\frac mn\in\mathbb Q\)，\(m,n\) 互素，且 \(x^{2}=2\)。</p></details></li>
+<li><details><summary><span class="q a-hint">由 \(m^{2}=2n^{2}\) 怎样推出 \(m\) 是偶数？</span></summary><p class="a">\(m^{2}\) 是偶数；若 \(m\) 为奇数则 \(m^{2}\) 为奇数，所以 \(m\) 为偶数。</p></details></li>
+<li><details><summary><span class="q a-hint">矛盾出在哪里？</span></summary><p class="a">写 \(m=2k\) 得 \(n^{2}=2k^{2}\)，\(n\) 也是偶数，和互素矛盾。</p></details></li>
+<li><details><summary><span class="q a-hint">这个引理在后面起什么作用？</span></summary><p class="a">用于例 8：集合 \(\{p\in\mathbb Q:p\gt0,p^{2}\lt2\}\) 在 \(\mathbb Q\) 中没有上确界。</p></details></li>
+<li><details><summary><span class="q a-hint">在 \(\mathbb R\) 里方程 \(x^{2}=2\) 有正解吗？</span></summary><p class="a">有，且唯一（Thm 8），记为 \(\sqrt2\)，它是无理数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="lemma-1">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-7" data-card="def-7">
+<header class="card-head"><span class="card-label">Def 7</span><h3 class="card-title">最小上界性质</h3><div class="card-title-en en-only" lang="en">Least upper bound property</div><div class="card-src">讲义 §1.2，p.8</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>An ordered set \(S\) is said to have the least upper bound property if any nonempty bounded above \(E\subseteq S\) has a least upper bound in \(S\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(S\) 的每个非空、有上界的子集 \(E\) 都在 \(S\) 中有上确界，则称 \(S\) 具有最小上界性质。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>这是“完备性”的讲义版本。讲义紧接着指出：例 8 说明 \((\mathbb Q,\lt)\) 不具有这个性质。实数域正是把这条性质写进定义的有序域（Def 12）。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-8"><div class="ex-head">Example 8 <span class="muted">（p.7，节选）</span></div><div class="orig" lang="en">Consider the ordered set \((\mathbb Q,\lt)\), and let \(E=\{p\in\mathbb Q:p\gt0,\ p^{2}\lt2\}\). Then \(E\neq\varnothing\) as \(1\in E\). Moreover, \(E\) is bounded above by e.g., \(4\). Indeed, if there is some \(p\in E\) such that \(4\lt p\), then \(16=4^{2}\lt p^{2}\lt4\), which yields a contradiction. The collection of the upper bounds of \(E\) in \(\mathbb Q\) is given by \(F=\{p\in\mathbb Q:p\gt0,\ p^{2}\gt2\}\), because no positive rational number \(p\) satisfies \(p^{2}=2\). We will show that \(F\) does not have a smallest element. That means, for any \(p\in F\), we can find some \(q\in F\) such that \(q\lt p\). This would in turn imply that \(E\) does not have a least upper bound in \(\mathbb Q\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 8</div><div class="analysis">结构：先证 \(E\) 非空、有上界；再说明上界集合 \(F\) 没有最小元，于是 \(E\) 在 \(\mathbb Q\) 中没有上确界。讲义构造了比 \(p\) 更小的 \(q\in F\)（具体公式见讲义 p.7–8 的证明）。结论：\(\mathbb Q\) 不具有最小上界性质（Def 7）。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">最小上界性质对哪些子集提出要求？</span></summary><p class="a">所有非空且有上界的子集。</p></details></li>
+<li><details><summary><span class="q a-hint">要说明某个 \(S\) 不具有该性质，需要找什么？</span></summary><p class="a">一个非空、有上界、但在 \(S\) 中没有上确界的子集。</p></details></li>
+<li><details><summary><span class="q a-hint">\((\mathbb Q,\lt)\) 为什么不具有？</span></summary><p class="a">例 8：\(E=\{p\in\mathbb Q:p\gt0,p^{2}\lt2\}\) 有上界但在 \(\mathbb Q\) 中无上确界。</p></details></li>
+<li><details><summary><span class="q a-hint">这条性质和下确界有什么关系？</span></summary><p class="a">由 Thm 1，有最小上界性质就自动有最大下界性质。</p></details></li>
+<li><details><summary><span class="q a-hint">它在实数的定义里扮演什么角色？</span></summary><p class="a">Def 12 把 \(\mathbb R\) 定义为具有最小上界性质、且含 \(\mathbb Q\) 为子域的有序域。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-7">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-8" data-card="def-8">
+<header class="card-head"><span class="card-label">Def 8</span><h3 class="card-title">下界</h3><div class="card-title-en en-only" lang="en">Lower bound</div><div class="card-src">讲义 §1.2，p.8</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Consider an ordered set \(S\) and \(\varnothing\neq E\subseteq S\). If there is \(y\in S\) such that for all \(x\in E\), it holds that \(x\succeq y\), then \(E\) is said to be bounded below, and \(y\) is called a lower bound of \(E\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\varnothing\neq E\subseteq S\)。若存在 \(y\in S\) 使所有 \(x\in E\) 满足 \(x\succeq y\)，则称 \(E\) 有下界，\(y\) 为 \(E\) 的一个下界。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>和 Def 5 完全对称：把 \(\preceq\) 换成 \(\succeq\)。下界同样不必属于 \(E\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">下界的量词结构是什么？</span></summary><p class="a">\(\exists y\in S\ \forall x\in E:\ y\preceq x\)。</p></details></li>
+<li><details><summary><span class="q a-hint">下界与上界的定义如何对应？</span></summary><p class="a">把 \(x\preceq y\) 换成 \(x\succeq y\) 即可。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\{0,1,2\}\subset\mathbb Q\) 的下界有哪些？</span></summary><p class="a">所有 \(\le 0\) 的有理数。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样否定“有下界”？</span></summary><p class="a">对每个 \(y\in S\)，都存在 \(x\in E\) 使 \(x\prec y\)。</p></details></li>
+<li><details><summary><span class="q a-hint">下界一定唯一吗？</span></summary><p class="a">不唯一，比它更靠前的元素也都是下界。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-8">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-9" data-card="def-9">
+<header class="card-head"><span class="card-label">Def 9</span><h3 class="card-title">最大下界（下确界）</h3><div class="card-title-en en-only" lang="en">Greatest lower bound (infimum)</div><div class="card-src">讲义 §1.2，p.8</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \(S\) is an ordered set, and \(\varnothing\neq E\subseteq S\) is bounded below. Suppose there exists some \(\alpha\in S\) such that
+(i) \(\alpha\) is a lower bound of \(E\);
+(ii) for any \(\gamma\succ\alpha\), \(\gamma\) is not a lower bound of \(E\).
+Then \(\alpha\) is called the greatest lower bound of \(E\), or the infimum of \(E\), denoted as \(\alpha=\inf E\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(\varnothing\neq E\subseteq S\) 有下界。若 \(\alpha\in S\) 满足：(i) \(\alpha\) 是下界；(ii) 任何 \(\gamma\succ\alpha\) 都不是下界，则 \(\alpha=\inf E\) 称为下确界（最大下界）。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>与 Def 6 对称：下确界是“最靠后”的下界。条件 (ii) 可操作地写成：对任意 \(\gamma\succ\alpha\)，存在 \(x\in E\) 使 \(x\prec\gamma\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">下确界的两个条件是什么？</span></summary><p class="a">(i) 是下界；(ii) 任何更靠后的元素都不是下界。</p></details></li>
+<li><details><summary><span class="q a-hint">条件 (ii) 怎样落到具体元素上？</span></summary><p class="a">对任意 \(\gamma\succ\alpha\)，存在 \(x\in E\) 使 \(x\prec\gamma\)。</p></details></li>
+<li><details><summary><span class="q a-hint">下确界唯一吗？</span></summary><p class="a">唯一，论证与上确界相同。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\inf E\) 必须属于 \(E\) 吗？</span></summary><p class="a">不必，例如例 11 中 \(P=\{x\in\mathbb Q:x\ge0\}\) 的下确界 \(0\in P\)，但 \(\{x\in\mathbb Q:x\gt0\}\) 的下确界 \(0\) 不在其中。</p></details></li>
+<li><details><summary><span class="q a-hint">有了最小上界性质，下确界还需要单独假设吗？</span></summary><p class="a">不需要，Thm 1 保证它自动存在。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-9">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-1" data-card="thm-1">
+<header class="card-head"><span class="card-label">Thm 1</span><h3 class="card-title">最大下界性质</h3><div class="card-title-en en-only" lang="en">Greatest lower bound property</div><div class="card-src">讲义 §1.2，p.9</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \((S,\prec)\) is an ordered set and has the least upper bound property. Then for any nonempty \(B\subseteq S\), which is bounded below, it has the greatest lower bound in \(S\). Moreover, if \(L\) is the set of lower bounds of \(B\) in \(S\), then \(\sup L\) exists, and \(\sup L=\inf B\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若有序集 \((S,\prec)\) 具有最小上界性质，则 \(S\) 的每个非空、有下界的子集 \(B\) 都在 \(S\) 中有下确界；并且若 \(L\) 是 \(B\) 的全体下界，则 \(\sup L\) 存在且 \(\sup L=\inf B\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>思路：\(L\) 非空（\(B\) 有下界），且 \(B\) 的每个元素都是 \(L\) 的上界，所以 \(L\) 有上界，由最小上界性质得 \(\sup L\)；再验证它恰好是 \(B\) 的下确界。结论：“完备性”只需假设上确界一边。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">定理的前提是什么？</span></summary><p class="a">\(S\) 有最小上界性质；\(B\) 非空且有下界。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(L\) 有上界？</span></summary><p class="a">\(B\) 非空，任取 \(b\in B\)，每个下界 \(y\in L\) 都满足 \(y\preceq b\)，所以 \(b\) 是 \(L\) 的上界。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(L\neq\varnothing\)？</span></summary><p class="a">因为 \(B\) 有下界，下界就是 \(L\) 的元素。</p></details></li>
+<li><details><summary><span class="q a-hint">结论 \(\sup L=\inf B\) 怎样理解？</span></summary><p class="a">“最靠后的下界”恰好是“全体下界的上确界”。</p></details></li>
+<li><details><summary><span class="q a-hint">这个定理在 \(\mathbb R\) 中的用处？</span></summary><p class="a">保证 \(\mathbb R\) 中每个非空有下界的集合都有下确界，不必另加公理。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-1">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="ordered-sets" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="fields" data-section="fields">
+        <header class="station-head">
+          <div class="meta"><span>站 03</span><span>§1.3</span><span>p.9–11</span><span>课件 L1 p.3, p.4</span></div>
+          <h2>域与有序域</h2>
+          <div class="en-title en-only" lang="en">Fields and ordered fields</div>
+          <p class="station-q">算术运算需要哪些结构？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-10" data-card="def-10">
+<header class="card-head"><span class="card-label">Def 10</span><h3 class="card-title">域</h3><div class="card-title-en en-only" lang="en">Field</div><div class="card-src">讲义 §1.3，p.9</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>A field is a set \(F\) endowed with two operations: addition \(+\) and multiplication \(\cdot\) (also denoted as \(\times\)), which satisfy the following axioms:
+Axioms for addition: for any \(x,y\in F\), \(x+y\in F\); commutative: \(x+y=y+x\); associative: \((x+y)+z=x+(y+z)\); \(F\) contains an element \(0\) such that \(0+x=x\) for all \(x\in F\); for each \(x\in F\) there is \(-x\in F\) such that \(x+(-x)=0\).
+Axioms for multiplication: for any \(x,y\in F\), \(x\cdot y\in F\); commutative: \(x\cdot y=y\cdot x\); associative: \((x\cdot y)\cdot z=x\cdot(y\cdot z)\); \(F\) contains an element \(1\neq 0\) such that \(1\cdot x=x\) for all \(x\in F\); if \(x\in F\) and \(x\neq0\), then there is \(\frac1x\in F\) such that \(x\cdot\frac1x=1\).
+Distributive law: \(x\cdot(y+z)=x\cdot y+x\cdot z\) for all \(x,y,z\in F\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>域是带加法和乘法的集合 \(F\)，满足：加法封闭、交换、结合、有零元 \(0\)、每个元有负元；乘法封闭、交换、结合、有单位元 \(1\neq0\)、每个非零元有倒数；以及分配律。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>域公理就是“能做加减乘除”的最小清单。注意 \(1\neq 0\) 是公理的一部分，倒数只对非零元要求。\(\mathbb Q\) 是域，\(\mathbb N\) 不是（没有负元）；域也可以只有有限个元素（Remark 2、例 10）。</div>
+<div class="remark en-only" lang="en">Remark 2 (p.9). It is possible that a field \(F\) has finitely many elements.</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-9"><div class="ex-head">Example 9 <span class="muted">（p.9）</span></div><div class="orig" lang="en">\(\mathbb Q\) with the usual addition and multiplication is a field, where \(0,1,\frac1x\) are understood in the usual sense. The set of natural numbers \(\mathbb N\) with the usual addition and multiplication is, clearly, not a field.</div></div>
+<div class="ex-item" id="ex-10"><div class="ex-head">Example 10 <span class="muted">（p.10）</span></div><div class="orig" lang="en">Consider \(F=\{a,b\}\). Define \(+\) and \(\cdot\) on \(F\) as follows: \(a+a:=a,\ a+b:=b,\ b+a:=b,\ b+b:=a\); \(a\cdot a:=a,\ a\cdot b:=a,\ b\cdot a:=a,\ b\cdot b:=b\). Then \((F,+,\cdot)\) is a field. The \(0\) element is \(a\), and associated with \(b\), the \(-b\) element is \(b\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 9</div><div class="analysis">\(\mathbb Q\) 满足全部域公理；\(\mathbb N\) 缺零元和负元（也缺倒数），只要指出一条公理失败即可。</div></div>
+<div class="ex-item"><div class="ex-head">Example 10</div><div class="analysis">这里 \(a\) 扮演 \(0\)，\(b\) 扮演 \(1\)，运算就是“模 2”的加法和乘法。它说明域可以只有两个元素（Remark 2）。验证时逐条查公理即可，尤其是 \(b+b=a\) 给出 \(-b=b\)。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">加法公理有哪五条？</span></summary><p class="a">封闭、交换、结合、零元存在、负元存在。</p></details></li>
+<li><details><summary><span class="q a-hint">乘法公理里倒数对谁要求？</span></summary><p class="a">只对非零元 \(x\neq0\) 要求存在 \(\frac1x\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(\mathbb N\) 不是域？</span></summary><p class="a">例如 \(1\) 没有加法逆元：不存在 \(n\in\mathbb N\) 使 \(1+n=0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">连接加法和乘法的是哪条公理？</span></summary><p class="a">分配律 \(x(y+z)=xy+xz\)。</p></details></li>
+<li><details><summary><span class="q a-hint">域一定是无限集吗？</span></summary><p class="a">不一定。Remark 2 和例 10 给出只有两个元素的域。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-10">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-2" data-card="thm-2">
+<header class="card-head"><span class="card-label">Thm 2</span><h3 class="card-title">加法公理的推论</h3><div class="card-title-en en-only" lang="en">Consequences of axioms of addition</div><div class="card-src">讲义 §1.3，p.10</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Axioms of addition imply: for \(x,y,z\in F\) where \(F\) is a field,
+(a) If \(x+y=x+z\), then \(y=z\).
+(b) If \(x+y=x\), then \(y=0\). (So \(0\) is unique in \(F\).)
+(c) If \(x+y=0\), then \(y=-x\). (So \(-x\) is unique in \(F\) corresponding to \(x\).)
+(d) \(-(-x)=x\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>由加法公理可推出：(a) 消去律 \(x+y=x+z\Rightarrow y=z\)；(b) \(x+y=x\Rightarrow y=0\)，故零元唯一；(c) \(x+y=0\Rightarrow y=-x\)，故负元唯一；(d) \(-(-x)=x\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>所有结论都只用加法公理：两边同加 \(-x\)，再用结合律、负元、零元化简。(a) 是关键，(b)(c)(d) 都是 (a) 的特例。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">(a) 的证明第一步做什么？</span></summary><p class="a">两边同时加上 \(-x\)（由负元公理存在）。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 如何从 (a) 得到？</span></summary><p class="a">\(x+y=x=x+0\)，由 (a) 得 \(y=0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">“零元唯一”是什么意思？</span></summary><p class="a">满足 \(0+x=x\) 对所有 \(x\) 成立的元素只有一个。</p></details></li>
+<li><details><summary><span class="q a-hint">(d) 为什么成立？</span></summary><p class="a">\(-x+x=0\)，由 (c)（把 \(-x\) 看作“\(x\)”）得 \(x=-(-x)\)。</p></details></li>
+<li><details><summary><span class="q a-hint">这些结论用到乘法公理了吗？</span></summary><p class="a">没有，只用加法公理。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-2">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-3" data-card="thm-3">
+<header class="card-head"><span class="card-label">Thm 3</span><h3 class="card-title">乘法公理的推论</h3><div class="card-title-en en-only" lang="en">Consequences of axioms of multiplication</div><div class="card-src">讲义 §1.3，p.10</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Axioms of multiplication imply: for \(x,y,z\in F\) where \(F\) is a field,
+(a) If \(x\neq0\), \(x\cdot y=x\cdot z\), then \(y=z\).
+(b) If \(x\neq0\), \(x\cdot y=x\), then \(y=1\). (So \(1\) is unique in \(F\).)
+(c) If \(x\neq0\), \(x\cdot y=1\), then \(y=\frac1x\). (So \(\frac1x\) is unique in \(F\) corresponding to \(x\neq0\).)
+(d) If \(x\neq0\), then \(\frac{1}{1/x}=x\).
+The proof of this statement is left as an exercise.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>由乘法公理可推出（均设 \(x\neq0\)）：(a) 乘法消去律；(b) 单位元唯一；(c) 倒数唯一；(d) \(\frac{1}{1/x}=x\)。讲义把证明留作练习。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>与 Thm 2 完全平行，只是每条都要求 \(x\neq0\)，因为只有非零元才有倒数。证明方法：两边同乘 \(\frac1x\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">为什么每条都要求 \(x\neq0\)？</span></summary><p class="a">证明要乘 \(\frac1x\)，而倒数只对非零元存在。</p></details></li>
+<li><details><summary><span class="q a-hint">(a) 的证明思路？</span></summary><p class="a">两边同乘 \(\frac1x\)，用结合律和 \(x\cdot\frac1x=1\)。</p></details></li>
+<li><details><summary><span class="q a-hint">若 \(x=0\)，(a) 还成立吗？</span></summary><p class="a">不成立：\(0\cdot1=0\cdot2\)（由 Thm 4(a)），但 \(1\neq2\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(d) 和 Thm 2 的哪条对应？</span></summary><p class="a">对应 \(-(-x)=x\)。</p></details></li>
+<li><details><summary><span class="q a-hint">讲义对这条定理的证明怎么处理？</span></summary><p class="a">留作练习。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-3">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-4" data-card="thm-4">
+<header class="card-head"><span class="card-label">Thm 4</span><h3 class="card-title">域公理的推论</h3><div class="card-title-en en-only" lang="en">Consequences of axioms of field</div><div class="card-src">讲义 §1.3，p.10</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Axioms of field imply: for \(x,y,z\in F\) where \(F\) is a field,
+(a) \(0x=0\). In particular, if \(x\neq0\), then \(\frac1x\neq0\).
+(b) If \(x,y\neq0\), then \(xy\neq0\).
+(c) \((-x)y=-(xy)=x(-y)\).
+(d) \((-x)(-y)=xy\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>由全部域公理可推出：(a) \(0x=0\)，特别地 \(x\neq0\) 时 \(\frac1x\neq0\)；(b) 非零元之积非零；(c) \((-x)y=-(xy)=x(-y)\)；(d) \((-x)(-y)=xy\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>这些需要分配律把加法和乘法连起来，例如 \(0x=(0+0)x=0x+0x\)，再由 Thm 2(b) 得 \(0x=0\)。“负负得正”在这里是定理，不是公理。</div>
+<div class="remark en-only" lang="en">Remark 3 (p.10). When there is no danger of confusion, we write \(x\cdot y\) as \(xy\) in what follows.</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">\(0x=0\) 的关键一步是什么？</span></summary><p class="a">\(0x=(0+0)x=0x+0x\)，然后由 Thm 2(b) 得 \(0x=0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(b) 为什么成立？</span></summary><p class="a">若 \(xy=0\) 且 \(x\neq0\)，两边乘 \(\frac1x\) 得 \(y=0\)，矛盾。</p></details></li>
+<li><details><summary><span class="q a-hint">证明 (c) 要用哪条公理？</span></summary><p class="a">分配律：\(xy+(-x)y=(x+(-x))y=0y=0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(d) 怎样由 (c) 得到？</span></summary><p class="a">\((-x)(-y)=-(x(-y))=-(-(xy))=xy\)。</p></details></li>
+<li><details><summary><span class="q a-hint">这几条和 Thm 2、3 的区别？</span></summary><p class="a">它们同时用到加法和乘法（经由分配律）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-4">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Definition" id="def-11" data-card="def-11">
+<header class="card-head"><span class="card-label">Def 11</span><h3 class="card-title">有序域</h3><div class="card-title-en en-only" lang="en">Ordered field</div><div class="card-src">讲义 §1.3，p.10–11</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>An ordered field \(F\) is a field, on which an order \(\prec\) is endowed, and satisfies
+(i) If \(y\prec z\), then \(x+y\prec x+z\) for all \(x,y,z\in F\).
+(ii) If \(x,y\in F\), \(0\prec x\) and \(0\prec y\), then \(0\prec x\cdot y\).
+In an ordered field, if \(0\prec x\), then we call \(x\in F\) positive; and if \(x\prec 0\), then we call \(x\in F\) negative.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>有序域是带序 \(\prec\) 的域，满足：(i) 加法保序：\(y\prec z\Rightarrow x+y\prec x+z\)；(ii) 正数之积为正。\(0\prec x\) 称 \(x\) 为正，\(x\prec0\) 称为负。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>两条公理把“序”和“运算”绑在一起：两边同加一个数不改变大小；正乘正得正。不等式的所有常用变形（Thm 5）都由这两条推出。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">有序域比域多了什么？</span></summary><p class="a">一个序，以及序与加法、乘法相容的两条公理。</p></details></li>
+<li><details><summary><span class="q a-hint">公理 (i) 说了什么？</span></summary><p class="a">不等式两边同加一个数，方向不变。</p></details></li>
+<li><details><summary><span class="q a-hint">公理 (ii) 说了什么？</span></summary><p class="a">两个正数的乘积是正数。</p></details></li>
+<li><details><summary><span class="q a-hint">“正数”在这里怎么定义？</span></summary><p class="a">\(0\prec x\) 的元素 \(x\)。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\mathbb Q\) 带通常的 \(\lt\) 是有序域吗？</span></summary><p class="a">是；实数域也是有序域（Def 12）。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-11">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-5" data-card="thm-5">
+<header class="card-head"><span class="card-label">Thm 5</span><h3 class="card-title">有序域的性质</h3><div class="card-title-en en-only" lang="en">Properties of ordered field</div><div class="card-src">讲义 §1.3，p.11</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Let \(F\) be an ordered field with order \(\prec\) and \(x,y\in F\). Then the following hold.
+(a) If \(x\succ0\), then \(-x\prec0\) and vice versa.
+(b) If \(x\succ0\) and \(y\prec z\), then \(xy\prec xz\).
+(c) If \(x\prec0\) and \(y\prec z\), then \(xy\succ xz\).
+(d) If \(x\neq0\), then \(x^{2}\succ0\). (In particular, \(1\succ0\).)
+(e) If \(0\prec x\prec y\), then \(0\prec\frac1y\prec\frac1x\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>在有序域中：(a) \(x\) 为正当且仅当 \(-x\) 为负；(b) 乘正数保持不等号；(c) 乘负数反转不等号；(d) 非零元的平方为正，特别地 \(1\succ0\)；(e) \(0\prec x\prec y\Rightarrow0\prec\frac1y\prec\frac1x\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>这些就是中学里“不等式变形法则”的公理化来源。(d) 说明 \(1\succ0\) 是推出来的；(e) 说明正数取倒数会反转顺序。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">(b) 和 (c) 的区别？</span></summary><p class="a">乘正数不等号方向不变，乘负数方向反转。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(1\succ0\)？</span></summary><p class="a">\(1\neq0\)，由 (d) \(1=1^{2}\succ0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(d) 怎样证明？</span></summary><p class="a">若 \(x\succ0\)，由 Def 11(ii) \(x\cdot x\succ0\)；若 \(x\prec0\)，则 \(-x\succ0\)，\(x^{2}=(-x)(-x)\succ0\)。</p></details></li>
+<li><details><summary><span class="q a-hint">(e) 的直观含义？</span></summary><p class="a">两个正数，越大的倒数越小。</p></details></li>
+<li><details><summary><span class="q a-hint">这条定理在讲义中的位置？</span></summary><p class="a">§1.3 末尾（p.11），紧跟有序域的定义，是它的直接推论。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-5">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="fields" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="real-field" data-section="real-field">
+        <header class="station-head">
+          <div class="meta"><span>站 04</span><span>§1.4</span><span>p.11–14</span><span>课件 L1 p.7, p.10, p.11</span></div>
+          <h2>实数域、根式与区间</h2>
+          <div class="en-title en-only" lang="en">The real field, roots and intervals</div>
+          <p class="station-q">完备性带来哪些具体结论？</p>
+        </header>
+<article class="card card-kind-Definition" id="def-12" data-card="def-12">
+<header class="card-head"><span class="card-label">Def 12</span><h3 class="card-title">实数域</h3><div class="card-title-en en-only" lang="en">Real field</div><div class="card-src">讲义 §1.4，p.11</div></header>
+<section class="blk"><div class="blk-h"><h4>定义精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>An ordered (with the order \(\lt\)) field with the least upper bound property and contains \(\mathbb Q\) (endowed with the usual addition and multiplication) as a subfield is called the real field, denoted as \(\mathbb R\) or \((-\infty,\infty)\). Here by subfield we mean that applying the addition and multiplication to the elements of \(\mathbb Q\) is the same as applying the usual addition and multiplication to elements of \(\mathbb Q\).
+Any element of \(\mathbb R\) is called a real number. Of course, \(\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>具有最小上界性质、并以 \(\mathbb Q\)（通常运算）为子域的有序域（序记为 \(\lt\)）称为实数域，记 \(\mathbb R\) 或 \((-\infty,\infty)\)。其元素称为实数，且 \(\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>实数是用三条性质刻画的：有序域、最小上界性质（完备性）、包含 \(\mathbb Q\)。\(\mathbb Q\subset\mathbb R\) 是真包含，因为 \(\mathbb Q\) 没有最小上界性质。讲义提到实数域存在且在某种意义下唯一（例如用 Dedekind 分割构造），但不展开。</div>
+<div class="remark en-only" lang="en">Remark 4 (p.11). Below, unless specified otherwise, when we talk about least upper bound or greatest lower bound of a subset of \(\mathbb R\), we always mean them in \(\mathbb R\).</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">实数域的定义由哪三部分构成？</span></summary><p class="a">有序域；最小上界性质；含 \(\mathbb Q\) 为子域。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(\mathbb Q\subset\mathbb R\) 是真包含？</span></summary><p class="a">\(\mathbb Q\) 没有最小上界性质（例 8），所以 \(\mathbb Q\neq\mathbb R\)。</p></details></li>
+<li><details><summary><span class="q a-hint">“子域”在这里具体指什么？</span></summary><p class="a">在 \(\mathbb Q\) 的元素上做 \(\mathbb R\) 的加法乘法，结果与通常的有理数运算一致。</p></details></li>
+<li><details><summary><span class="q a-hint">之后谈 \(\sup E\)（\(E\subseteq\mathbb R\)）默认在哪里取？</span></summary><p class="a">在 \(\mathbb R\) 中取（Remark 4）。</p></details></li>
+<li><details><summary><span class="q a-hint">讲义怎样处理实数的存在性？</span></summary><p class="a">只说明实数域存在且在某种意义下唯一，可用 Dedekind 分割构造，不展开。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="def-12">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-6" data-card="thm-6">
+<header class="card-head"><span class="card-label">Thm 6</span><h3 class="card-title">阿基米德性质</h3><div class="card-title-en en-only" lang="en">Archimedean property</div><div class="card-src">讲义 §1.4，p.12</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \(x,y\in\mathbb R\) and \(x\gt0\). Then there is some positive integer \(n\) such that \(nx\gt y\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(x,y\in\mathbb R\) 且 \(x\gt0\)，则存在正整数 \(n\) 使 \(nx\gt y\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>直观：长度为 \(x\) 的小线段接上足够多份，总能超过长度 \(y\)。\(y\le0\) 时显然（取 \(n=1\)）。证明通常用反证 + 最小上界性质：若 \(\{nx\}\) 有上界，取上确界 \(\alpha\)，则 \(\alpha-x\) 不是上界，导出矛盾。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">前提里哪一条最关键？</span></summary><p class="a">\(x\gt0\)。若 \(x\le0\)，\(nx\) 不会变大。</p></details></li>
+<li><details><summary><span class="q a-hint">\(y\le0\) 时怎么办？</span></summary><p class="a">取 \(n=1\) 即可，\(x\gt0\ge y\)。</p></details></li>
+<li><details><summary><span class="q a-hint">常见证明思路？</span></summary><p class="a">反证：若所有 \(nx\le y\)，则 \(\{nx:n\in\mathbb N\}\) 有上界，取 \(\alpha=\sup\)；\(\alpha-x\) 不是上界，存在 \(mx\gt\alpha-x\)，于是 \((m+1)x\gt\alpha\)，矛盾。</p></details></li>
+<li><details><summary><span class="q a-hint">取 \(x=1\) 得到什么？</span></summary><p class="a">对任意实数 \(y\) 存在正整数 \(n\gt y\)：\(\mathbb N\) 在 \(\mathbb R\) 中无上界。</p></details></li>
+<li><details><summary><span class="q a-hint">后面在哪里常用？</span></summary><p class="a">取 \(N\gt\frac1\varepsilon\) 等，例如例 16、Cor 1 之后的说明。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-6">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-7" data-card="thm-7">
+<header class="card-head"><span class="card-label">Thm 7</span><h3 class="card-title">\(\mathbb Q\) 在 \(\mathbb R\) 中稠密</h3><div class="card-title-en en-only" lang="en">Denseness of Q in R</div><div class="card-src">讲义 §1.4，p.12</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \(x,y\in\mathbb R\), and \(x\lt y\). Then there is some rational number \(p\in\mathbb Q\) such that \(x\lt p\lt y\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(x,y\in\mathbb R\) 且 \(x\lt y\)，则存在有理数 \(p\) 使 \(x\lt p\lt y\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>任意两个不同实数之间都有有理数。常用证法：由阿基米德性质取 \(n\) 使 \(n(y-x)\gt1\)，则区间 \((nx,ny)\) 长度大于 \(1\)，其中含整数 \(m\)，令 \(p=\frac mn\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-11"><div class="ex-head">Example 11 <span class="muted">（p.12）</span></div><div class="orig" lang="en">(Supremum or infimum for \(E\) (even if they exist) need not be in \(E\).) For example, the set \(E:=\{x\in\mathbb Q:x\lt1\}\) has a least upper bound of \(1\). Indeed, \(1\) is clearly an upper bound of \(E\). Moreover, if \(y\in\mathbb R\) is such that \(y\lt1\), then by the denseness of \(\mathbb Q\) in \(\mathbb R\), there would be some \(z\in\mathbb Q\) such that \(y\lt z\lt1\). This rational number \(z\) is in \(E\), meaning that \(y\) cannot be an upper bound of \(E\). Therefore, \(1\) is the least upper bound of \(E\) (in \(\mathbb R\)). Note that \(1\) is not in the set \(E\).
+On the other hand, if we take \(G:=\{x\in\mathbb Q:x\le1\}\), then the least upper bound of \(G\) is clearly also \(1\), and in this case \(1\in G\).
+The set \(P:=\{x\in\mathbb Q:x\ge0\}\) has no upper bound. Indeed, for any positive real number \(y\gt0\), the Archimedean property of \(\mathbb R\) implies that for some positive integer \(n\), \(y\lt n\cdot1=n\). But \(n\in P\). This means, \(y\) cannot be an upper bound of \(P\). Therefore, \(P\) cannot have a least upper bound. On the other hand \(0\) is the greatest lower bound of \(P\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 11</div><div class="analysis">三个对照：\(E\) 的上确界 \(1\notin E\)；\(G\) 的上确界 \(1\in G\)；\(P\) 没有上界，用阿基米德性质说明。证明“\(1\) 是最小上界”的模板：先验证是上界，再对任意 \(y\lt1\) 用稠密性找到 \(E\) 中比 \(y\) 大的元素。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">前提是什么？</span></summary><p class="a">\(x,y\) 是实数且 \(x\lt y\)。</p></details></li>
+<li><details><summary><span class="q a-hint">证明里第一步通常用哪条定理？</span></summary><p class="a">阿基米德性质：取 \(n\) 使 \(n(y-x)\gt1\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么区间 \((nx,ny)\) 里有整数？</span></summary><p class="a">它的长度大于 1。</p></details></li>
+<li><details><summary><span class="q a-hint">两个实数之间有多少个有理数？</span></summary><p class="a">无穷多个：反复使用本定理即可。</p></details></li>
+<li><details><summary><span class="q a-hint">它在例 11 中怎么用？</span></summary><p class="a">说明 \(1\) 是 \(E=\{x\in\mathbb Q:x\lt1\}\) 的最小上界：任何 \(y\lt1\) 与 \(1\) 之间都有 \(E\) 的元素。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-7">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Corollary" id="cor-1" data-card="cor-1">
+<header class="card-head"><span class="card-label">Cor 1</span><h3 class="card-title">夹紧推出相等</h3><div class="card-title-en en-only" lang="en">Squeezing two reals together</div><div class="card-src">讲义 §1.4，p.12 <span class="pending" title="下标 a_ε, b_ε, a_n, b_n 为按上下文补出（PDF 文本提取丢失下标）">待确认</span></div></header>
+<section class="blk"><div class="blk-h"><h4>推论精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Suppose \(x,y\) are two real numbers satisfying: for each rational number \(\epsilon\gt0\), if there are two real numbers \(a_\varepsilon\) and \(b_\varepsilon\) such that \(b_\varepsilon-a_\varepsilon\lt\epsilon\) and \(a_\varepsilon\le x,y\le b_\varepsilon\), then \(x=y\).
+The following form of the above corollary is often used: Suppose \(x,y\) are two real numbers satisfying: for each natural number \(n\gt0\), if there are two real numbers \(a_n\) and \(b_n\) such that \(b_n-a_n\lt\frac1n\) and \(a_n\le x,y\le b_n\), then \(x=y\).
+In particular, if \(0\le x\lt\frac1n\) for all natural number \(n\gt0\), then \(x=0\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>设 \(x,y\) 是实数。若对每个有理数 \(\varepsilon\gt0\)，都有实数 \(a_\varepsilon,b_\varepsilon\) 满足 \(b_\varepsilon-a_\varepsilon\lt\varepsilon\) 且 \(a_\varepsilon\le x,y\le b_\varepsilon\)，则 \(x=y\)。常用形式：对每个正整数 \(n\) 都有 \(a_n\le x,y\le b_n\) 且 \(b_n-a_n\lt\frac1n\)，则 \(x=y\)。特别地，若 \(0\le x\lt\frac1n\) 对所有 \(n\) 成立，则 \(x=0\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>两个数如果能被任意短的区间同时夹住，它们只能相等。由 \(\frac1n\) 形式过渡到 \(\varepsilon\) 形式，用的是阿基米德性质（取 \(n\gt\frac1\varepsilon\)）。Thm 8 的证明就用它得到 \(\xi^{n}=x\)。<span class="pending">待确认</span> PDF 文本提取丢失了下标，这里按上下文补成 \(a_\varepsilon,b_\varepsilon,a_n,b_n\)。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">结论的核心想法是什么？</span></summary><p class="a">能被任意短的区间同时夹住的两个数只能相等。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么 \(|x-y|\le b_\varepsilon-a_\varepsilon\)？</span></summary><p class="a">\(x,y\) 都在 \([a_\varepsilon,b_\varepsilon]\) 中，两点距离不超过区间长度。</p></details></li>
+<li><details><summary><span class="q a-hint">怎样由此推出 \(x=y\)？</span></summary><p class="a">若 \(x\neq y\)，取有理数 \(\varepsilon\) 满足 \(0\lt\varepsilon\lt|x-y|\)（由稠密性），与 \(|x-y|\lt\varepsilon\) 矛盾。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\frac1n\) 形式怎样归结为 \(\varepsilon\) 形式？</span></summary><p class="a">对给定 \(\varepsilon\)，由阿基米德性质取 \(n\gt\frac1\varepsilon\)，则 \(\frac1n\lt\varepsilon\)。</p></details></li>
+<li><details><summary><span class="q a-hint">在哪里用到？</span></summary><p class="a">Thm 8（\(n\) 次方根存在）的证明中用来得到 \(\xi^{n}=x\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="cor-1">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-8" data-card="thm-8">
+<header class="card-head"><span class="card-label">Thm 8</span><h3 class="card-title">实数的 \(n\) 次方根</h3><div class="card-title-en en-only" lang="en">n-th root of a real number</div><div class="card-src">讲义 §1.4，p.12</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>For each positive real number \(x\gt0\), and positive integer \(n\), there is one and only one positive real number \(y\in\mathbb R\) satisfying \(y^{n}=x\). In this case, we denote \(y:=x^{\frac1n}\) or \(y:=\sqrt[n]{x}\). When \(n=2\), \(\sqrt[2]{x}\) is written as \(\sqrt x\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>对每个正实数 \(x\) 和正整数 \(n\)，存在唯一的正实数 \(y\) 满足 \(y^{n}=x\)，记 \(y=x^{1/n}=\sqrt[n]{x}\)；\(n=2\) 时记 \(\sqrt x\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>存在性来自完备性：令 \(A=\{p\in\mathbb Q:p\gt0,\ p^{n}\le x\}\)，取 \(\xi=\sup A\)，再用稠密性和 Cor 1 证明 \(\xi^{n}=x\)。唯一性：若 \(\eta\neq\xi\)，则 \(\eta^{n}\) 与 \(\xi^{n}\) 不等。特别地 \(\sqrt2\) 是实数但不是有理数。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-14"><div class="ex-head">Example 14 <span class="muted">（p.14）</span></div><div class="orig" lang="en">Let \(A=\{x\in\mathbb R:x\gt0,\ x^{2}\gt5\}\). Prove that \(A\) is non-empty, bounded below, and \(\inf A=\sqrt5\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 14</div><div class="analysis">三步：(1) 举一个元素（如 \(3\in A\)）说明非空；(2) \(0\) 是下界；(3) 证 \(\sqrt5\) 是下界（\(x^{2}\gt5\Rightarrow x\gt\sqrt5\)，用 Lemma 2），且任何 \(\gamma\gt\sqrt5\) 都不是下界（在 \(\sqrt5\) 与 \(\gamma\) 之间找 \(A\) 的元素）。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">存在性的候选数是怎么构造的？</span></summary><p class="a">取一个由 \(p^{n}\le x\) 的正有理数组成的集合 \(A\) 的上确界 \(\xi\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么必须用最小上界性质？</span></summary><p class="a">在 \(\mathbb Q\) 中这个上确界可能不存在（如 \(n=2,x=2\)）。</p></details></li>
+<li><details><summary><span class="q a-hint">证明 \(\xi^{n}=x\) 用到了哪些工具？</span></summary><p class="a">稠密性（Thm 7）和 Cor 1。</p></details></li>
+<li><details><summary><span class="q a-hint">唯一性怎么证？</span></summary><p class="a">若 \(\eta\gt\xi\) 则 \(\eta^{n}\gt\xi^{n}=x\)；若 \(\eta\lt\xi\) 则 \(\eta^{n}\lt x\)，都矛盾。</p></details></li>
+<li><details><summary><span class="q a-hint">这和 Lemma 1 有什么关系？</span></summary><p class="a">Lemma 1 说 \(\sqrt2\notin\mathbb Q\)；本定理说 \(\sqrt2\in\mathbb R\) 存在，所以 \(\sqrt2\) 是无理数。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-8">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Theorem" id="thm-9" data-card="thm-9">
+<header class="card-head"><span class="card-label">Thm 9</span><h3 class="card-title">积的方根</h3><div class="card-title-en en-only" lang="en">Root of a product</div><div class="card-src">讲义 §1.4，p.13</div></header>
+<section class="blk"><div class="blk-h"><h4>定理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>If \(a\) and \(b\) are positive real numbers and \(n\) is a positive integer, then \((a\cdot b)^{1/n}=a^{1/n}\cdot b^{1/n}\). When there is no confusion, we omit the \(\cdot\), and the above is written as \((ab)^{1/n}=a^{1/n}b^{1/n}\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>若 \(a,b\gt0\)，\(n\) 是正整数，则 \((ab)^{1/n}=a^{1/n}b^{1/n}\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>证明只需检验右边是正数且其 \(n\) 次方等于 \(ab\)：\((a^{1/n}b^{1/n})^{n}=ab\)（用乘法交换、结合律），再由 Thm 8 的唯一性得结论。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-12"><div class="ex-head">Example 12 <span class="muted">（p.13）</span></div><div class="orig" lang="en">Let \(b\gt0\) be a real number, \(m,n\) be two positive integers. Show \((b^{\frac1n})^{m}=(b^{m})^{\frac1n}\). We introduce notation \(b^{\frac mn}:=(b^{\frac1n})^{m}=(b^{m})^{\frac1n}\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 12</div><div class="analysis">思路：两边都是正数，比较它们的 \(n\) 次方：\(((b^{1/n})^{m})^{n}=((b^{1/n})^{n})^{m}=b^{m}\)，再由 Thm 8 的唯一性得相等。这为分数指数 \(b^{m/n}\) 提供了合法定义。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">前提是什么？</span></summary><p class="a">\(a,b\) 为正实数，\(n\) 为正整数。</p></details></li>
+<li><details><summary><span class="q a-hint">证明的关键工具是什么？</span></summary><p class="a">Thm 8 中 \(n\) 次方根的<strong>唯一性</strong>。</p></details></li>
+<li><details><summary><span class="q a-hint">要验证哪两件事？</span></summary><p class="a">\(a^{1/n}b^{1/n}\gt0\)，且 \((a^{1/n}b^{1/n})^{n}=ab\)。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么限制 \(a,b\gt0\)？</span></summary><p class="a">讲义只对正实数定义了 \(x^{1/n}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">例 12 引入了什么记号？</span></summary><p class="a">\(b^{m/n}:=(b^{1/n})^{m}=(b^{m})^{1/n}\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="thm-9">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Lemma" id="lemma-2" data-card="lemma-2">
+<header class="card-head"><span class="card-label">Lemma 2</span><h3 class="card-title">开方保序</h3><div class="card-title-en en-only" lang="en">Roots preserve order</div><div class="card-src">讲义 §1.4，p.14</div></header>
+<section class="blk"><div class="blk-h"><h4>引理精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>For positive real numbers \(b,c\), and positive integer \(n\), \(c\lt b\) if and only if \(c^{1/n}\lt b^{1/n}\).</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>对正实数 \(b,c\) 和正整数 \(n\)：\(c\lt b\) 当且仅当 \(c^{1/n}\lt b^{1/n}\)。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>“若”的方向：\(c^{1/n}\lt b^{1/n}\) 时逐次相乘得 \(c\lt b\)（讲义指出可在例 13 的证明中取 \(c^{1/n}=a\)）。“仅当”方向由例 13 得到。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4><span class="tag">讲义原文</span></div>
+<div class="ex-item" id="ex-13"><div class="ex-head">Example 13 <span class="muted">（p.14）</span></div><div class="orig" lang="en">If \(a,b\gt0\) are positive real numbers, \(n\) is a positive integer, such that \(a^{n}\gt b\), then \(a\gt b^{\frac1n}\).</div></div>
+</section>
+<section class="blk"><details class="fold"><summary><h4>例题分析</h4><span class="tag tag-self">自编</span></summary>
+<div class="ex-item"><div class="ex-head">Example 13</div><div class="analysis">反证：若 \(a\le b^{1/n}\)，逐次相乘得 \(a^{n}\le b\)，与 \(a^{n}\gt b\) 矛盾。这正是 Lemma 2“仅当”方向的来源。</div></div>
+</details></section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">“仅当”方向说的是什么？</span></summary><p class="a">由 \(c\lt b\) 推出 \(c^{1/n}\lt b^{1/n}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">“若”方向如何直接看出？</span></summary><p class="a">\(0\lt u\lt v\) 时 \(u^{n}\lt v^{n}\)，取 \(u=c^{1/n},v=b^{1/n}\)。</p></details></li>
+<li><details><summary><span class="q a-hint">哪个例子给出了另一方向？</span></summary><p class="a">例 13。</p></details></li>
+<li><details><summary><span class="q a-hint">为什么要求 \(b,c\gt0\)？</span></summary><p class="a">\(n\) 次方根只对正数定义，而且负数的情形不保序。</p></details></li>
+<li><details><summary><span class="q a-hint">它的用途？</span></summary><p class="a">比较方根大小，如例 14 中处理 \(\sqrt5\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="lemma-2">就这张卡问 AI</button></footer>
+</article>
+<article class="card card-kind-Note" id="note-intervals" data-card="note-intervals">
+<header class="card-head"><span class="card-label">§1.4 正文</span><h3 class="card-title">区间与扩充实数轴</h3><div class="card-title-en en-only" lang="en">Intervals and the extended real line</div><div class="card-src">讲义 §1.4，p.14（未编号内容）</div></header>
+<section class="blk"><div class="blk-h"><h4>正文精讲</h4></div>
+<div class="orig en-only" lang="en"><span class="src-line">讲义原文</span>Intervals take one of the following forms where \(a\) and \(b\) denote fixed real numbers: \((a,b)=\{x\in\mathbb R:a\lt x\lt b\}\), \([a,b)=\{x:a\le x\lt b\}\), \((a,b]=\{x:a\lt x\le b\}\), \([a,b]=\{x:a\le x\le b\}\), \((a,\infty)=\{x:a\lt x\}\), \((-\infty,b)=\{x:x\lt b\}\), \([a,\infty)=\{x:a\le x\}\), \((-\infty,b]=\{x:x\le b\}\). The sets with only round brackets are called open intervals, and the sets with only square brackets are called closed intervals.
+We call \(\mathbb R\cup\{\infty\}\cup\{-\infty\}=:[-\infty,\infty]\) the extended real line. We accept that \(a\lt\infty\) and \(b\gt-\infty\) for any real numbers \(a,b\), and remark that \(\infty\) and \(-\infty\) are not real numbers.</div>
+<div class="zh-stmt zh-only"><span class="src-line">中文学习层</span>区间有八种形式；只有圆括号的叫开区间，只有方括号的叫闭区间。\([-\infty,\infty]\) 称为扩充实数轴；约定任意实数小于 \(\infty\)、大于 \(-\infty\)，但 \(\pm\infty\) 不是实数。</div>
+<div class="jj"><span class="src-line">精讲 <span class="tag tag-self">自编</span></span>这是讲义未编号的正文。后面幂级数的收敛区间、级数的值 \(c\in[-\infty,\infty]\) 都会用到这些记号。</div>
+</section>
+<section class="blk"><div class="blk-h"><h4>例题原文</h4></div>
+<p class="none">讲义在这一条附近没有编号例题，这里不另编例题。</p>
+</section>
+<section class="blk"><details class="fold"><summary><h4>五问</h4><span class="tag tag-self">自编</span><span class="tag">先自己答，再展开</span></summary><ol class="five">
+<li><details><summary><span class="q a-hint">开区间与闭区间怎样区分？</span></summary><p class="a">只用圆括号的是开区间，只用方括号的是闭区间。</p></details></li>
+<li><details><summary><span class="q a-hint">\([a,b)\) 是开区间还是闭区间？</span></summary><p class="a">都不是，是半开区间。</p></details></li>
+<li><details><summary><span class="q a-hint">\(\infty\) 是实数吗？</span></summary><p class="a">不是。它只在扩充实数轴 \([-\infty,\infty]\) 中出现。</p></details></li>
+<li><details><summary><span class="q a-hint">\((a,\infty)\) 包含 \(\infty\) 吗？</span></summary><p class="a">不包含；\((a,\infty]\) 才包含。</p></details></li>
+<li><details><summary><span class="q a-hint">后面哪里会用到扩充实数轴？</span></summary><p class="a">级数的值（Def 20）、上下极限、收敛半径 \(R\in[0,\infty]\)。</p></details></li>
+</ol></details></section>
+<footer class="card-foot"><button class="btn btn-small" type="button" data-ask-card="note-intervals">就这张卡问 AI</button></footer>
+</article>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="real-field" aria-pressed="false">标记本站已读完</button></div>
+      </section>
+      <section class="chapter" id="practice" data-section="practice">
+        <header class="station-head"><div class="meta"><span>练习</span><span>3 题</span></div><h2>练习与复盘</h2></header>
+        <div class="prac"><h3>1. 子集与相等</h3><div class="src">Definition 1 · p.5</div>
+          <p class="p-en en-only" lang="en">Using Definition 1, explain why \(\{1,6,2\}=\{6,1,2\}\).</p><p class="zh-only">用定义 1 说明为什么 \(\{1,6,2\}=\{6,1,2\}\)。</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">Equality means mutual inclusion. Each element of either listing belongs to the other, so both inclusions hold. Listing order is not part of the definition.</p><p class="zh-only">相等就是双向包含。两种列举的每个元素都属于另一方，因此两边都是子集。列举顺序不进入集合的定义。</p></details></div>
+        <div class="prac"><h3>2. 为什么 \(\le\) 不是序</h3><div class="src">Example 3 · Definition 3 · p.6</div>
+          <p class="p-en en-only" lang="en">Why is \(\le\) not a (strict total) order on \(\mathbb{Q}\), according to the notes?</p><p class="zh-only">根据讲义，为什么 \(\le\) 不是 \(\mathbb{Q}\) 上的（严格全）序？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">Trichotomy fails: for any \(x\) one has both \(x\le x\) and \(x=x\). A strict total order requires exactly one of \(x\prec y\), \(x=y\), \(y\prec x\).</p><p class="zh-only">三分性失败：对任意 \(x\)，同时有 \(x\le x\) 和 \(x=x\)。严格全序要求 \(x\prec y\)、\(x=y\)、\(y\prec x\) 三者恰成立其一。</p></details></div>
+        <div class="prac"><h3>3. 例 14 的下确界</h3><div class="src">Example 14 · p.14</div>
+          <p class="p-en en-only" lang="en">What is \(\inf \{x\in \mathbb{R}:x\gt 0 \text{ and }x^{2}\gt 5\}\)? Why is the answer not 5?</p><p class="zh-only">\(\inf \{x\in \mathbb{R}:x\gt 0, x^{2}\gt 5\}\) 等于什么？为什么不是 5？</p>
+          <details class="fold"><summary><h4>参考答案</h4></summary><p class="p-en en-only" lang="en">The notes record that the infimum is \(\sqrt{5}\). The number 5 is only the threshold after squaring; every positive \(x\) with \(x^{2}\gt 5\) is already larger than \(\sqrt{5}\), and \(\sqrt{5}\) is the greatest lower bound.</p><p class="zh-only">讲义写明下确界是 \(\sqrt{5}\)。5 只是平方后的阈值；所有满足 \(x^{2}\gt 5\) 的正数都已经大于 \(\sqrt{5}\)，而 \(\sqrt{5}\) 才是最大的下界。</p></details></div>
+        <div class="station-foot"><button class="btn btn-done" type="button" data-complete="practice-ch1" aria-pressed="false">标记练习已完成</button></div>
+      </section>
+      </div>
+      <footer class="footer measure">讲义：Yi Zhang, Sequences and Series（J1SASZhang202425）。衬线字体的段落是讲义原文；中文、精讲、例题分析和五问是学习层（自编），以 PDF 为准。学习进度、AI 设置和提问记录只保存在当前浏览器。</footer>
+    </main>
+  </div>
+</body>
+</html>
